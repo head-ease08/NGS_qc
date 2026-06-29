@@ -1,0 +1,4 @@
+Config file config.yaml is extended by additional config specified via the command line.
+ValueError in file /media/genomed/DATA_15Tb/mmirny/QC_pipe/Snakefile, line 59:
+No samples found in /media/genomed/DATA_15Tb/emarenina/SRLSY/0406 matching *RnDD-SRSLY*
+  File "/media/genomed/DATA_15Tb/mmirny/QC_pipe/Snakefile", line 59, in <module>

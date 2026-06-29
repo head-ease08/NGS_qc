@@ -1,0 +1,44 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 64
+Rules claiming more threads will be scaled down.
+Provided resources: mosdepth_lock=1
+Job stats:
+job                 count
+----------------  -------
+alignment               1
+all                     1
+final_table             1
+flagstat                2
+flagstat_summary        1
+insert_size             1
+madp                    1
+wga_metrics             2
+wga_summary             1
+total                  11
+
+Select jobs to execute...
+
+[Wed May 27 12:30:51 2026]
+rule alignment:
+    input: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/RnDD_260518_1_RnD-SRSLY_n0/RnDD_260518_1_RnD-SRSLY_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/RnDD_260518_2_RnD-SRSLY_n0/RnDD_260518_2_RnD-SRSLY_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/RnDD_260518_1_RnD-SRSLY_n0/RnDD_260518_1_RnD-SRSLY_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/RnDD_260518_2_RnD-SRSLY_n0/RnDD_260518_2_RnD-SRSLY_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam.bai
+    jobid: 9
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam.bai
+    threads: 32
+    resources: tmpdir=/tmp
+
+
+        cd /media/genomed/DATA_15Tb/mmirny/SRSLY260518
+        bash ./scripts/run_alignment_4run_names.sh /media/genomed/DATA_15Tb/SPET/REF/ucsc.hg38.fa 32
+        
+Waiting at most 5 seconds for missing files.
+MissingOutputException in rule alignment in file /media/genomed/DATA_15Tb/mmirny/QC_pipe/workflow/rules/align.smk, line 14:
+Job 9  completed successfully, but some output files are missing. Missing files after 5 seconds. This might be due to filesystem latency. If that is the case, consider to increase the wait time with --latency-wait:
+/media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam
+/media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam
+/media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam.bai
+/media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam.bai
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look above for error message
+Complete log: .snakemake/log/2026-05-27T123051.036894.snakemake.log

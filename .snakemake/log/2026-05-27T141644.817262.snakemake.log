@@ -1,0 +1,209 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 64
+Rules claiming more threads will be scaled down.
+Provided resources: mosdepth_lock=1
+Job stats:
+job                 count
+----------------  -------
+alignment               1
+all                     1
+final_table             1
+flagstat                2
+flagstat_summary        1
+insert_size             1
+madp                    1
+wga_metrics             2
+wga_summary             1
+total                  11
+
+Select jobs to execute...
+
+[Wed May 27 14:16:45 2026]
+rule alignment:
+    input: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/RnDD_260518_1_RnD-SRSLY_n0/RnDD_260518_1_RnD-SRSLY_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/RnDD_260518_2_RnD-SRSLY_n0/RnDD_260518_2_RnD-SRSLY_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/RnDD_260518_1_RnD-SRSLY_n0/RnDD_260518_1_RnD-SRSLY_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/RnDD_260518_2_RnD-SRSLY_n0/RnDD_260518_2_RnD-SRSLY_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam.bai
+    jobid: 9
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam; Params have changed since last execution
+    threads: 32
+    resources: tmpdir=/tmp
+
+
+        cd /media/genomed/DATA_15Tb/mmirny/SRSLY260518
+        bash /media/genomed/DATA_15Tb/mmirny/QC_pipe/./scripts/run_alignment_4run_names.sh /media/genomed/DATA_15Tb/SPET/REF/ucsc.hg38.fa 32
+        
+[Wed May 27 14:53:10 2026]
+Finished job 9.
+1 of 11 steps (9%) done
+Select jobs to execute...
+
+[Wed May 27 14:53:10 2026]
+rule flagstat:
+    input: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam
+    output: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/flagstat_output/RnDD_260518_2_RnD-SRSLY_n0.flagstat.txt
+    jobid: 12
+    reason: Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam
+    wildcards: sample=RnDD_260518_2_RnD-SRSLY_n0
+    threads: 4
+    resources: tmpdir=/tmp
+
+
+        mkdir -p $(dirname /media/genomed/DATA_15Tb/mmirny/SRSLY260518/flagstat_output/RnDD_260518_2_RnD-SRSLY_n0.flagstat.txt)
+        samtools flagstat -@ 4 /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam > /media/genomed/DATA_15Tb/mmirny/SRSLY260518/flagstat_output/RnDD_260518_2_RnD-SRSLY_n0.flagstat.txt
+        
+
+[Wed May 27 14:53:10 2026]
+rule flagstat:
+    input: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam
+    output: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/flagstat_output/RnDD_260518_1_RnD-SRSLY_n0.flagstat.txt
+    jobid: 11
+    reason: Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam
+    wildcards: sample=RnDD_260518_1_RnD-SRSLY_n0
+    threads: 4
+    resources: tmpdir=/tmp
+
+
+        mkdir -p $(dirname /media/genomed/DATA_15Tb/mmirny/SRSLY260518/flagstat_output/RnDD_260518_1_RnD-SRSLY_n0.flagstat.txt)
+        samtools flagstat -@ 4 /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam > /media/genomed/DATA_15Tb/mmirny/SRSLY260518/flagstat_output/RnDD_260518_1_RnD-SRSLY_n0.flagstat.txt
+        
+
+[Wed May 27 14:53:10 2026]
+rule madp:
+    input: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam
+    output: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/madp_output/madp_summary.tsv
+    jobid: 16
+    reason: Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam
+    resources: tmpdir=/tmp
+
+
+        cd /media/genomed/DATA_15Tb/mmirny/SRSLY260518
+        bash /media/genomed/DATA_15Tb/mmirny/QC_pipe/./scripts/MADP_analysis_full_names.sh
+        
+
+[Wed May 27 14:53:10 2026]
+rule wga_metrics:
+    input: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam.bai
+    output: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/RnDD_260518_2_RnD-SRSLY_n0_wga_metrics.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/RnDD_260518_2_RnD-SRSLY_n0_coverage_plot.png
+    jobid: 15
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/RnDD_260518_2_RnD-SRSLY_n0_wga_metrics.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam
+    wildcards: sample=RnDD_260518_2_RnD-SRSLY_n0
+    threads: 8
+    resources: tmpdir=/tmp, mosdepth_lock=1
+
+
+        mkdir -p /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output
+        cd /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output
+        python /media/genomed/DATA_15Tb/mmirny/QC_pipe/./scripts/calculate_wga_metrics.py /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam
+        
+
+[Wed May 27 14:53:10 2026]
+rule insert_size:
+    input: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam
+    output: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/insert_size_output/insert_size_summary.tsv
+    jobid: 17
+    reason: Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam
+    resources: tmpdir=/tmp
+
+
+        cd /media/genomed/DATA_15Tb/mmirny/SRSLY260518
+        bash /media/genomed/DATA_15Tb/mmirny/QC_pipe/./scripts/insert_size_2.sh
+        
+[Wed May 27 14:53:10 2026]
+Finished job 16.
+2 of 11 steps (18%) done
+Select jobs to execute...
+[Wed May 27 14:53:10 2026]
+Finished job 17.
+3 of 11 steps (27%) done
+[Wed May 27 14:53:23 2026]
+Finished job 11.
+4 of 11 steps (36%) done
+[Wed May 27 14:53:24 2026]
+Finished job 12.
+5 of 11 steps (45%) done
+
+[Wed May 27 14:53:24 2026]
+rule flagstat_summary:
+    input: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/flagstat_output/RnDD_260518_1_RnD-SRSLY_n0.flagstat.txt, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/flagstat_output/RnDD_260518_2_RnD-SRSLY_n0.flagstat.txt
+    output: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/flagstat_output/alignment_summary.tsv
+    jobid: 10
+    reason: Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/flagstat_output/RnDD_260518_2_RnD-SRSLY_n0.flagstat.txt, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/flagstat_output/RnDD_260518_1_RnD-SRSLY_n0.flagstat.txt
+    resources: tmpdir=/tmp
+
+[Wed May 27 14:53:25 2026]
+Finished job 10.
+6 of 11 steps (55%) done
+Select jobs to execute...
+[Wed May 27 14:55:08 2026]
+Finished job 15.
+7 of 11 steps (64%) done
+
+[Wed May 27 14:55:08 2026]
+rule wga_metrics:
+    input: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam.bai
+    output: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/RnDD_260518_1_RnD-SRSLY_n0_wga_metrics.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/RnDD_260518_1_RnD-SRSLY_n0_coverage_plot.png
+    jobid: 14
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/RnDD_260518_1_RnD-SRSLY_n0_wga_metrics.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam
+    wildcards: sample=RnDD_260518_1_RnD-SRSLY_n0
+    threads: 8
+    resources: tmpdir=/tmp, mosdepth_lock=1
+
+
+        mkdir -p /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output
+        cd /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output
+        python /media/genomed/DATA_15Tb/mmirny/QC_pipe/./scripts/calculate_wga_metrics.py /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam
+        
+[Wed May 27 14:56:53 2026]
+Finished job 14.
+8 of 11 steps (73%) done
+Select jobs to execute...
+
+[Wed May 27 14:56:53 2026]
+rule wga_summary:
+    input: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/RnDD_260518_1_RnD-SRSLY_n0_wga_metrics.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/RnDD_260518_2_RnD-SRSLY_n0_wga_metrics.tsv
+    output: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/all_wga_metrics.tsv
+    jobid: 13
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/all_wga_metrics.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/RnDD_260518_1_RnD-SRSLY_n0_wga_metrics.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/RnDD_260518_2_RnD-SRSLY_n0_wga_metrics.tsv
+    resources: tmpdir=/tmp
+
+
+        # Заголовок берём из первого файла, добавляя колонку Sample
+        head -1 /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/RnDD_260518_1_RnD-SRSLY_n0_wga_metrics.tsv | sed 's/^/Sample\t/' > /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/all_wga_metrics.tsv
+        for f in /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/RnDD_260518_1_RnD-SRSLY_n0_wga_metrics.tsv /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/RnDD_260518_2_RnD-SRSLY_n0_wga_metrics.tsv; do
+            sample=$(basename "$f" _wga_metrics.tsv)
+            tail -1 "$f" | sed "s/^/${sample}\t/" >> /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/all_wga_metrics.tsv
+        done
+        
+[Wed May 27 14:56:53 2026]
+Finished job 13.
+9 of 11 steps (82%) done
+Select jobs to execute...
+
+[Wed May 27 14:56:53 2026]
+rule final_table:
+    input: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/flagstat_output/alignment_summary.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/all_wga_metrics.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/madp_output/madp_summary.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/insert_size_output/insert_size_summary.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/adapter_dimers_output/adapter_dimers_summary.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/RnDD_260518_1_RnD-SRSLY_n0/RnDD_260518_1_RnD-SRSLY_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/RnDD_260518_2_RnD-SRSLY_n0/RnDD_260518_2_RnD-SRSLY_n0_fastp.json
+    output: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/final/final_metrics.tsv
+    jobid: 21
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/final/final_metrics.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/madp_output/madp_summary.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/insert_size_output/insert_size_summary.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/all_wga_metrics.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/flagstat_output/alignment_summary.tsv
+    resources: tmpdir=/tmp
+
+
+        mkdir -p $(dirname /media/genomed/DATA_15Tb/mmirny/SRSLY260518/final/final_metrics.tsv)
+        python /media/genomed/DATA_15Tb/mmirny/QC_pipe/./scripts/build_final_table.py             --flagstat /media/genomed/DATA_15Tb/mmirny/SRSLY260518/flagstat_output/alignment_summary.tsv             --wga /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/all_wga_metrics.tsv             --madp /media/genomed/DATA_15Tb/mmirny/SRSLY260518/madp_output/madp_summary.tsv             --insert_size /media/genomed/DATA_15Tb/mmirny/SRSLY260518/insert_size_output/insert_size_summary.tsv             --dimers /media/genomed/DATA_15Tb/mmirny/SRSLY260518/adapter_dimers_output/adapter_dimers_summary.tsv             --run_dir /media/genomed/DATA_15Tb/mmirny/SRSLY260518             --out /media/genomed/DATA_15Tb/mmirny/SRSLY260518/final/final_metrics.tsv
+        
+[Wed May 27 14:56:53 2026]
+Finished job 21.
+10 of 11 steps (91%) done
+Select jobs to execute...
+
+[Wed May 27 14:56:53 2026]
+localrule all:
+    input: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/multiqc/multiqc_raw.html, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/multiqc/multiqc_filt.html, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/flagstat_output/alignment_summary.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/all_wga_metrics.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/madp_output/madp_summary.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/insert_size_output/insert_size_summary.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/adapter_dimers_output/adapter_dimers_summary.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/final/final_metrics.tsv
+    jobid: 0
+    reason: Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/insert_size_output/insert_size_summary.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/all_wga_metrics.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/flagstat_output/alignment_summary.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/madp_output/madp_summary.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/final/final_metrics.tsv
+    resources: tmpdir=/tmp
+
+[Wed May 27 14:56:53 2026]
+Finished job 0.
+11 of 11 steps (100%) done
+Complete log: .snakemake/log/2026-05-27T141644.817262.snakemake.log

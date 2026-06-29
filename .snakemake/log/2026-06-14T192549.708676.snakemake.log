@@ -1,0 +1,1076 @@
+Config file config.yaml is extended by additional config specified via the command line.
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 64
+Rules claiming more threads will be scaled down.
+Provided resources: mosdepth_lock=1
+Job stats:
+job                       count
+----------------------  -------
+adapter_dimers               10
+adapter_dimers_summary        1
+alignment                     1
+all                           1
+fastp                        10
+fastqc_filt_v2               10
+fastqc_raw                   10
+final_table                   1
+flagstat                     10
+flagstat_summary              1
+gc_content                    1
+insert_size                   1
+madp                          1
+multiqc_filt                  1
+multiqc_raw                   1
+wga_metrics                  10
+wga_summary                   1
+total                        71
+
+Select jobs to execute...
+
+[Sun Jun 14 19:25:50 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_66_RnDL-srsly3_n514140_L00_R1.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_66_RnDL-srsly3_n514140_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/GNIPT_260527_66_RnDL-srsly3_n514140_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/GNIPT_260527_66_RnDL-srsly3_n514140_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/GNIPT_260527_66_RnDL-srsly3_n514140_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/GNIPT_260527_66_RnDL-srsly3_n514140_fastp.html
+    log: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/GNIPT_260527_66_RnDL-srsly3_n514140_fastp.log
+    jobid: 24
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/GNIPT_260527_66_RnDL-srsly3_n514140_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/GNIPT_260527_66_RnDL-srsly3_n514140_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/GNIPT_260527_66_RnDL-srsly3_n514140_R1_filt.fq.gz
+    wildcards: sample=GNIPT_260527_66_RnDL-srsly3_n514140
+    threads: 32
+    resources: tmpdir=/tmp
+
+
+[Sun Jun 14 19:25:50 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_63_RnDL-srsly3_n514212_L00_R1.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_63_RnDL-srsly3_n514212_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/GNIPT_260527_63_RnDL-srsly3_n514212_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/GNIPT_260527_63_RnDL-srsly3_n514212_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/GNIPT_260527_63_RnDL-srsly3_n514212_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/GNIPT_260527_63_RnDL-srsly3_n514212_fastp.html
+    log: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/GNIPT_260527_63_RnDL-srsly3_n514212_fastp.log
+    jobid: 18
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/GNIPT_260527_63_RnDL-srsly3_n514212_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/GNIPT_260527_63_RnDL-srsly3_n514212_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/GNIPT_260527_63_RnDL-srsly3_n514212_fastp.json
+    wildcards: sample=GNIPT_260527_63_RnDL-srsly3_n514212
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:26:39 2026]
+Finished job 24.
+1 of 71 steps (1%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:26:39 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_64_RnDL-srsly3_n514174_L00_R1.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_64_RnDL-srsly3_n514174_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/GNIPT_260527_64_RnDL-srsly3_n514174_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/GNIPT_260527_64_RnDL-srsly3_n514174_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/GNIPT_260527_64_RnDL-srsly3_n514174_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/GNIPT_260527_64_RnDL-srsly3_n514174_fastp.html
+    log: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/GNIPT_260527_64_RnDL-srsly3_n514174_fastp.log
+    jobid: 20
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/GNIPT_260527_64_RnDL-srsly3_n514174_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/GNIPT_260527_64_RnDL-srsly3_n514174_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/GNIPT_260527_64_RnDL-srsly3_n514174_R2_filt.fq.gz
+    wildcards: sample=GNIPT_260527_64_RnDL-srsly3_n514174
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:26:49 2026]
+Finished job 18.
+2 of 71 steps (3%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:26:49 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_65_RnDL-srsly3_n514162_L00_R1.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_65_RnDL-srsly3_n514162_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/GNIPT_260527_65_RnDL-srsly3_n514162_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/GNIPT_260527_65_RnDL-srsly3_n514162_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/GNIPT_260527_65_RnDL-srsly3_n514162_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/GNIPT_260527_65_RnDL-srsly3_n514162_fastp.html
+    log: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/GNIPT_260527_65_RnDL-srsly3_n514162_fastp.log
+    jobid: 22
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/GNIPT_260527_65_RnDL-srsly3_n514162_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/GNIPT_260527_65_RnDL-srsly3_n514162_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/GNIPT_260527_65_RnDL-srsly3_n514162_R1_filt.fq.gz
+    wildcards: sample=GNIPT_260527_65_RnDL-srsly3_n514162
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:27:30 2026]
+Finished job 20.
+3 of 71 steps (4%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:27:30 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_61_RnDL-srsly3_n514188_L00_R1.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_61_RnDL-srsly3_n514188_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/GNIPT_260527_61_RnDL-srsly3_n514188_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/GNIPT_260527_61_RnDL-srsly3_n514188_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/GNIPT_260527_61_RnDL-srsly3_n514188_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/GNIPT_260527_61_RnDL-srsly3_n514188_fastp.html
+    log: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/GNIPT_260527_61_RnDL-srsly3_n514188_fastp.log
+    jobid: 16
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/GNIPT_260527_61_RnDL-srsly3_n514188_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/GNIPT_260527_61_RnDL-srsly3_n514188_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/GNIPT_260527_61_RnDL-srsly3_n514188_R2_filt.fq.gz
+    wildcards: sample=GNIPT_260527_61_RnDL-srsly3_n514188
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:27:43 2026]
+Finished job 22.
+4 of 71 steps (6%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:27:43 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_83_RnDL-srsly3_n514438_L00_R1.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_83_RnDL-srsly3_n514438_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/GNIPT_260527_83_RnDL-srsly3_n514438_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/GNIPT_260527_83_RnDL-srsly3_n514438_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/GNIPT_260527_83_RnDL-srsly3_n514438_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/GNIPT_260527_83_RnDL-srsly3_n514438_fastp.html
+    log: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/GNIPT_260527_83_RnDL-srsly3_n514438_fastp.log
+    jobid: 30
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/GNIPT_260527_83_RnDL-srsly3_n514438_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/GNIPT_260527_83_RnDL-srsly3_n514438_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/GNIPT_260527_83_RnDL-srsly3_n514438_R1_filt.fq.gz
+    wildcards: sample=GNIPT_260527_83_RnDL-srsly3_n514438
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:28:21 2026]
+Finished job 16.
+5 of 71 steps (7%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:28:21 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_60_RnDL-srsly3_n514184_L00_R1.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_60_RnDL-srsly3_n514184_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/GNIPT_260527_60_RnDL-srsly3_n514184_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/GNIPT_260527_60_RnDL-srsly3_n514184_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/GNIPT_260527_60_RnDL-srsly3_n514184_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/GNIPT_260527_60_RnDL-srsly3_n514184_fastp.html
+    log: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/GNIPT_260527_60_RnDL-srsly3_n514184_fastp.log
+    jobid: 14
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/GNIPT_260527_60_RnDL-srsly3_n514184_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/GNIPT_260527_60_RnDL-srsly3_n514184_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/GNIPT_260527_60_RnDL-srsly3_n514184_fastp.json
+    wildcards: sample=GNIPT_260527_60_RnDL-srsly3_n514184
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:28:33 2026]
+Finished job 30.
+6 of 71 steps (8%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:28:33 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_79_RnDL-srsly3_n513394_L00_R1.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_79_RnDL-srsly3_n513394_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/GNIPT_260527_79_RnDL-srsly3_n513394_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/GNIPT_260527_79_RnDL-srsly3_n513394_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/GNIPT_260527_79_RnDL-srsly3_n513394_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/GNIPT_260527_79_RnDL-srsly3_n513394_fastp.html
+    log: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/GNIPT_260527_79_RnDL-srsly3_n513394_fastp.log
+    jobid: 28
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/GNIPT_260527_79_RnDL-srsly3_n513394_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/GNIPT_260527_79_RnDL-srsly3_n513394_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/GNIPT_260527_79_RnDL-srsly3_n513394_R1_filt.fq.gz
+    wildcards: sample=GNIPT_260527_79_RnDL-srsly3_n513394
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:29:12 2026]
+Finished job 14.
+7 of 71 steps (10%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:29:12 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_89_RnDL-srsly3_n514523_L00_R1.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_89_RnDL-srsly3_n514523_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/GNIPT_260527_89_RnDL-srsly3_n514523_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/GNIPT_260527_89_RnDL-srsly3_n514523_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/GNIPT_260527_89_RnDL-srsly3_n514523_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/GNIPT_260527_89_RnDL-srsly3_n514523_fastp.html
+    log: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/GNIPT_260527_89_RnDL-srsly3_n514523_fastp.log
+    jobid: 32
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/GNIPT_260527_89_RnDL-srsly3_n514523_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/GNIPT_260527_89_RnDL-srsly3_n514523_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/GNIPT_260527_89_RnDL-srsly3_n514523_fastp.json
+    wildcards: sample=GNIPT_260527_89_RnDL-srsly3_n514523
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:29:22 2026]
+Finished job 28.
+8 of 71 steps (11%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:29:22 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_65_RnDL-srsly3_n514162_L00_R1.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_65_RnDL-srsly3_n514162_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_65_RnDL-srsly3_n514162_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_65_RnDL-srsly3_n514162_R2_fastqc.html
+    jobid: 6
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_65_RnDL-srsly3_n514162_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_65_RnDL-srsly3_n514162_R1_fastqc.html
+    wildcards: sample=GNIPT_260527_65_RnDL-srsly3_n514162
+    threads: 16
+    resources: tmpdir=/tmp
+
+
+[Sun Jun 14 19:29:22 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_63_RnDL-srsly3_n514212_L00_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_63_RnDL-srsly3_n514212.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_63_RnDL-srsly3_n514212.json
+    jobid: 61
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_63_RnDL-srsly3_n514212.log
+    wildcards: sample=GNIPT_260527_63_RnDL-srsly3_n514212
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:29:54 2026]
+Finished job 61.
+9 of 71 steps (13%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:29:54 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/GNIPT_260527_60_RnDL-srsly3_n514184_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/GNIPT_260527_60_RnDL-srsly3_n514184_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_60_RnDL-srsly3_n514184.done
+    jobid: 13
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_60_RnDL-srsly3_n514184.done; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/GNIPT_260527_60_RnDL-srsly3_n514184_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/GNIPT_260527_60_RnDL-srsly3_n514184_R2_filt.fq.gz
+    wildcards: sample=GNIPT_260527_60_RnDL-srsly3_n514184
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:30:17 2026]
+Finished job 32.
+10 of 71 steps (14%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:30:17 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_77_RnDL-srsly3_n514527_L00_R1.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_77_RnDL-srsly3_n514527_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_77_RnDL-srsly3_n514527_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_77_RnDL-srsly3_n514527_R2_fastqc.html
+    jobid: 8
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_77_RnDL-srsly3_n514527_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_77_RnDL-srsly3_n514527_R2_fastqc.html
+    wildcards: sample=GNIPT_260527_77_RnDL-srsly3_n514527
+    threads: 16
+    resources: tmpdir=/tmp
+
+
+[Sun Jun 14 19:30:17 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_89_RnDL-srsly3_n514523_L00_R1.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_89_RnDL-srsly3_n514523_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_89_RnDL-srsly3_n514523_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_89_RnDL-srsly3_n514523_R2_fastqc.html
+    jobid: 11
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_89_RnDL-srsly3_n514523_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_89_RnDL-srsly3_n514523_R1_fastqc.html
+    wildcards: sample=GNIPT_260527_89_RnDL-srsly3_n514523
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:31:11 2026]
+Finished job 6.
+11 of 71 steps (15%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:31:11 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/GNIPT_260527_66_RnDL-srsly3_n514140_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/GNIPT_260527_66_RnDL-srsly3_n514140_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_66_RnDL-srsly3_n514140.done
+    jobid: 23
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_66_RnDL-srsly3_n514140.done; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/GNIPT_260527_66_RnDL-srsly3_n514140_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/GNIPT_260527_66_RnDL-srsly3_n514140_R1_filt.fq.gz
+    wildcards: sample=GNIPT_260527_66_RnDL-srsly3_n514140
+    threads: 16
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_60_RnDL-srsly3_n514184.done.
+[Sun Jun 14 19:31:29 2026]
+Finished job 13.
+12 of 71 steps (17%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:31:29 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/GNIPT_260527_83_RnDL-srsly3_n514438_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/GNIPT_260527_83_RnDL-srsly3_n514438_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_83_RnDL-srsly3_n514438.done
+    jobid: 29
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_83_RnDL-srsly3_n514438.done; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/GNIPT_260527_83_RnDL-srsly3_n514438_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/GNIPT_260527_83_RnDL-srsly3_n514438_R1_filt.fq.gz
+    wildcards: sample=GNIPT_260527_83_RnDL-srsly3_n514438
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:32:05 2026]
+Finished job 8.
+13 of 71 steps (18%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:32:05 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_79_RnDL-srsly3_n513394_L00_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_79_RnDL-srsly3_n513394.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_79_RnDL-srsly3_n513394.json
+    jobid: 66
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_79_RnDL-srsly3_n513394.log
+    wildcards: sample=GNIPT_260527_79_RnDL-srsly3_n513394
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:32:25 2026]
+Finished job 11.
+14 of 71 steps (20%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:32:25 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_64_RnDL-srsly3_n514174_L00_R1.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_64_RnDL-srsly3_n514174_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_64_RnDL-srsly3_n514174_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_64_RnDL-srsly3_n514174_R2_fastqc.html
+    jobid: 5
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_64_RnDL-srsly3_n514174_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_64_RnDL-srsly3_n514174_R2_fastqc.html
+    wildcards: sample=GNIPT_260527_64_RnDL-srsly3_n514174
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:32:32 2026]
+Finished job 66.
+15 of 71 steps (21%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:32:32 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_83_RnDL-srsly3_n514438_L00_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_83_RnDL-srsly3_n514438.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_83_RnDL-srsly3_n514438.json
+    jobid: 67
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_83_RnDL-srsly3_n514438.log
+    wildcards: sample=GNIPT_260527_83_RnDL-srsly3_n514438
+    threads: 16
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_66_RnDL-srsly3_n514140.done.
+[Sun Jun 14 19:32:45 2026]
+Finished job 23.
+16 of 71 steps (23%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:32:45 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_66_RnDL-srsly3_n514140_L00_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_66_RnDL-srsly3_n514140.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_66_RnDL-srsly3_n514140.json
+    jobid: 64
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_66_RnDL-srsly3_n514140.log
+    wildcards: sample=GNIPT_260527_66_RnDL-srsly3_n514140
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:32:58 2026]
+Finished job 67.
+17 of 71 steps (24%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:32:58 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_83_RnDL-srsly3_n514438_L00_R1.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_83_RnDL-srsly3_n514438_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_83_RnDL-srsly3_n514438_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_83_RnDL-srsly3_n514438_R2_fastqc.html
+    jobid: 10
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_83_RnDL-srsly3_n514438_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_83_RnDL-srsly3_n514438_R1_fastqc.html
+    wildcards: sample=GNIPT_260527_83_RnDL-srsly3_n514438
+    threads: 16
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_83_RnDL-srsly3_n514438.done.
+[Sun Jun 14 19:33:07 2026]
+Finished job 29.
+18 of 71 steps (25%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:33:07 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/GNIPT_260527_64_RnDL-srsly3_n514174_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/GNIPT_260527_64_RnDL-srsly3_n514174_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_64_RnDL-srsly3_n514174.done
+    jobid: 19
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_64_RnDL-srsly3_n514174.done; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/GNIPT_260527_64_RnDL-srsly3_n514174_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/GNIPT_260527_64_RnDL-srsly3_n514174_R2_filt.fq.gz
+    wildcards: sample=GNIPT_260527_64_RnDL-srsly3_n514174
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:33:12 2026]
+Finished job 64.
+19 of 71 steps (27%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:33:12 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_61_RnDL-srsly3_n514188_L00_R1.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_61_RnDL-srsly3_n514188_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_61_RnDL-srsly3_n514188_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_61_RnDL-srsly3_n514188_R2_fastqc.html
+    jobid: 3
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_61_RnDL-srsly3_n514188_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_61_RnDL-srsly3_n514188_R1_fastqc.html
+    wildcards: sample=GNIPT_260527_61_RnDL-srsly3_n514188
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:34:07 2026]
+Finished job 5.
+20 of 71 steps (28%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:34:07 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_79_RnDL-srsly3_n513394_L00_R1.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_79_RnDL-srsly3_n513394_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_79_RnDL-srsly3_n513394_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_79_RnDL-srsly3_n513394_R2_fastqc.html
+    jobid: 9
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_79_RnDL-srsly3_n513394_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_79_RnDL-srsly3_n513394_R1_fastqc.html
+    wildcards: sample=GNIPT_260527_79_RnDL-srsly3_n513394
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:34:39 2026]
+Finished job 10.
+21 of 71 steps (30%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:34:39 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_65_RnDL-srsly3_n514162_L00_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_65_RnDL-srsly3_n514162.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_65_RnDL-srsly3_n514162.json
+    jobid: 63
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_65_RnDL-srsly3_n514162.log
+    wildcards: sample=GNIPT_260527_65_RnDL-srsly3_n514162
+    threads: 16
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_64_RnDL-srsly3_n514174.done.
+[Sun Jun 14 19:34:46 2026]
+Finished job 19.
+22 of 71 steps (31%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:34:46 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/GNIPT_260527_79_RnDL-srsly3_n513394_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/GNIPT_260527_79_RnDL-srsly3_n513394_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_79_RnDL-srsly3_n513394.done
+    jobid: 27
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_79_RnDL-srsly3_n513394.done; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/GNIPT_260527_79_RnDL-srsly3_n513394_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/GNIPT_260527_79_RnDL-srsly3_n513394_R1_filt.fq.gz
+    wildcards: sample=GNIPT_260527_79_RnDL-srsly3_n513394
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:34:52 2026]
+Finished job 3.
+23 of 71 steps (32%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:34:52 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/GNIPT_260527_65_RnDL-srsly3_n514162_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/GNIPT_260527_65_RnDL-srsly3_n514162_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_65_RnDL-srsly3_n514162.done
+    jobid: 21
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_65_RnDL-srsly3_n514162.done; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/GNIPT_260527_65_RnDL-srsly3_n514162_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/GNIPT_260527_65_RnDL-srsly3_n514162_R1_filt.fq.gz
+    wildcards: sample=GNIPT_260527_65_RnDL-srsly3_n514162
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:35:08 2026]
+Finished job 63.
+24 of 71 steps (34%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:35:08 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_60_RnDL-srsly3_n514184_L00_R1.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_60_RnDL-srsly3_n514184_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_60_RnDL-srsly3_n514184_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_60_RnDL-srsly3_n514184_R2_fastqc.html
+    jobid: 2
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_60_RnDL-srsly3_n514184_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_60_RnDL-srsly3_n514184_R2_fastqc.html
+    wildcards: sample=GNIPT_260527_60_RnDL-srsly3_n514184
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:35:43 2026]
+Finished job 9.
+25 of 71 steps (35%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:35:43 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_63_RnDL-srsly3_n514212_L00_R1.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_63_RnDL-srsly3_n514212_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_63_RnDL-srsly3_n514212_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_63_RnDL-srsly3_n514212_R2_fastqc.html
+    jobid: 4
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_63_RnDL-srsly3_n514212_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_63_RnDL-srsly3_n514212_R2_fastqc.html
+    wildcards: sample=GNIPT_260527_63_RnDL-srsly3_n514212
+    threads: 16
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_79_RnDL-srsly3_n513394.done.
+[Sun Jun 14 19:36:28 2026]
+Finished job 27.
+26 of 71 steps (37%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:36:28 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_89_RnDL-srsly3_n514523_L00_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_89_RnDL-srsly3_n514523.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_89_RnDL-srsly3_n514523.json
+    jobid: 68
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_89_RnDL-srsly3_n514523.log
+    wildcards: sample=GNIPT_260527_89_RnDL-srsly3_n514523
+    threads: 16
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_65_RnDL-srsly3_n514162.done.
+[Sun Jun 14 19:36:39 2026]
+Finished job 21.
+27 of 71 steps (38%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:36:39 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_61_RnDL-srsly3_n514188_L00_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_61_RnDL-srsly3_n514188.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_61_RnDL-srsly3_n514188.json
+    jobid: 60
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_61_RnDL-srsly3_n514188.log
+    wildcards: sample=GNIPT_260527_61_RnDL-srsly3_n514188
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:36:48 2026]
+Finished job 2.
+28 of 71 steps (39%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:36:48 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/GNIPT_260527_63_RnDL-srsly3_n514212_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/GNIPT_260527_63_RnDL-srsly3_n514212_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_63_RnDL-srsly3_n514212.done
+    jobid: 17
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_63_RnDL-srsly3_n514212.done; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/GNIPT_260527_63_RnDL-srsly3_n514212_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/GNIPT_260527_63_RnDL-srsly3_n514212_R1_filt.fq.gz
+    wildcards: sample=GNIPT_260527_63_RnDL-srsly3_n514212
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:37:03 2026]
+Finished job 68.
+29 of 71 steps (41%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:37:03 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_60_RnDL-srsly3_n514184_L00_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_60_RnDL-srsly3_n514184.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_60_RnDL-srsly3_n514184.json
+    jobid: 59
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_60_RnDL-srsly3_n514184.log
+    wildcards: sample=GNIPT_260527_60_RnDL-srsly3_n514184
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:37:05 2026]
+Finished job 60.
+30 of 71 steps (42%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:37:05 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_64_RnDL-srsly3_n514174_L00_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_64_RnDL-srsly3_n514174.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_64_RnDL-srsly3_n514174.json
+    jobid: 62
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_64_RnDL-srsly3_n514174.log
+    wildcards: sample=GNIPT_260527_64_RnDL-srsly3_n514174
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:37:30 2026]
+Finished job 59.
+31 of 71 steps (44%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:37:30 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_66_RnDL-srsly3_n514140_L00_R1.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_66_RnDL-srsly3_n514140_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_66_RnDL-srsly3_n514140_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_66_RnDL-srsly3_n514140_R2_fastqc.html
+    jobid: 7
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_66_RnDL-srsly3_n514140_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_66_RnDL-srsly3_n514140_R1_fastqc.html
+    wildcards: sample=GNIPT_260527_66_RnDL-srsly3_n514140
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:37:33 2026]
+Finished job 62.
+32 of 71 steps (45%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:37:33 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/GNIPT_260527_61_RnDL-srsly3_n514188_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/GNIPT_260527_61_RnDL-srsly3_n514188_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_61_RnDL-srsly3_n514188.done
+    jobid: 15
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_61_RnDL-srsly3_n514188.done; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/GNIPT_260527_61_RnDL-srsly3_n514188_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/GNIPT_260527_61_RnDL-srsly3_n514188_R2_filt.fq.gz
+    wildcards: sample=GNIPT_260527_61_RnDL-srsly3_n514188
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:37:43 2026]
+Finished job 4.
+33 of 71 steps (46%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:37:43 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/GNIPT_260527_89_RnDL-srsly3_n514523_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/GNIPT_260527_89_RnDL-srsly3_n514523_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_89_RnDL-srsly3_n514523.done
+    jobid: 31
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_89_RnDL-srsly3_n514523.done; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/GNIPT_260527_89_RnDL-srsly3_n514523_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/GNIPT_260527_89_RnDL-srsly3_n514523_R2_filt.fq.gz
+    wildcards: sample=GNIPT_260527_89_RnDL-srsly3_n514523
+    threads: 16
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_63_RnDL-srsly3_n514212.done.
+[Sun Jun 14 19:38:44 2026]
+Finished job 17.
+34 of 71 steps (48%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:38:44 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_77_RnDL-srsly3_n514527_L00_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_77_RnDL-srsly3_n514527.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_77_RnDL-srsly3_n514527.json
+    jobid: 65
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_77_RnDL-srsly3_n514527.log
+    wildcards: sample=GNIPT_260527_77_RnDL-srsly3_n514527
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:39:07 2026]
+Finished job 7.
+35 of 71 steps (49%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:39:07 2026]
+rule multiqc_raw:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_60_RnDL-srsly3_n514184_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_61_RnDL-srsly3_n514188_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_63_RnDL-srsly3_n514212_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_64_RnDL-srsly3_n514174_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_65_RnDL-srsly3_n514162_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_66_RnDL-srsly3_n514140_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_77_RnDL-srsly3_n514527_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_79_RnDL-srsly3_n513394_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_83_RnDL-srsly3_n514438_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_89_RnDL-srsly3_n514523_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_60_RnDL-srsly3_n514184_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_61_RnDL-srsly3_n514188_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_63_RnDL-srsly3_n514212_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_64_RnDL-srsly3_n514174_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_65_RnDL-srsly3_n514162_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_66_RnDL-srsly3_n514140_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_77_RnDL-srsly3_n514527_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_79_RnDL-srsly3_n513394_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_83_RnDL-srsly3_n514438_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_89_RnDL-srsly3_n514523_R2_fastqc.html
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/multiqc/multiqc_raw.html
+    jobid: 1
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/multiqc/multiqc_raw.html; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_60_RnDL-srsly3_n514184_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_66_RnDL-srsly3_n514140_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_64_RnDL-srsly3_n514174_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_83_RnDL-srsly3_n514438_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_63_RnDL-srsly3_n514212_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_79_RnDL-srsly3_n513394_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_77_RnDL-srsly3_n514527_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_89_RnDL-srsly3_n514523_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_61_RnDL-srsly3_n514188_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_61_RnDL-srsly3_n514188_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_65_RnDL-srsly3_n514162_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_64_RnDL-srsly3_n514174_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_83_RnDL-srsly3_n514438_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_65_RnDL-srsly3_n514162_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_60_RnDL-srsly3_n514184_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_89_RnDL-srsly3_n514523_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_63_RnDL-srsly3_n514212_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_66_RnDL-srsly3_n514140_R2_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_79_RnDL-srsly3_n513394_R1_fastqc.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_raw/GNIPT_260527_77_RnDL-srsly3_n514527_R1_fastqc.html
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:39:11 2026]
+Finished job 1.
+36 of 71 steps (51%) done
+Select jobs to execute...
+Touching output file /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_61_RnDL-srsly3_n514188.done.
+[Sun Jun 14 19:39:11 2026]
+Finished job 15.
+37 of 71 steps (52%) done
+
+[Sun Jun 14 19:39:11 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_77_RnDL-srsly3_n514527_L00_R1.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/202605281353_B_GNIPT_260528_SRSLY_GNIPT_260527_77_RnDL-srsly3_n514527_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/GNIPT_260527_77_RnDL-srsly3_n514527_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/GNIPT_260527_77_RnDL-srsly3_n514527_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/GNIPT_260527_77_RnDL-srsly3_n514527_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/GNIPT_260527_77_RnDL-srsly3_n514527_fastp.html
+    log: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/GNIPT_260527_77_RnDL-srsly3_n514527_fastp.log
+    jobid: 26
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/GNIPT_260527_77_RnDL-srsly3_n514527_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/GNIPT_260527_77_RnDL-srsly3_n514527_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/GNIPT_260527_77_RnDL-srsly3_n514527_fastp.json
+    wildcards: sample=GNIPT_260527_77_RnDL-srsly3_n514527
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:39:13 2026]
+Finished job 65.
+38 of 71 steps (54%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:39:13 2026]
+rule adapter_dimers_summary:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_60_RnDL-srsly3_n514184.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_61_RnDL-srsly3_n514188.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_63_RnDL-srsly3_n514212.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_64_RnDL-srsly3_n514174.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_65_RnDL-srsly3_n514162.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_66_RnDL-srsly3_n514140.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_77_RnDL-srsly3_n514527.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_79_RnDL-srsly3_n513394.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_83_RnDL-srsly3_n514438.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_89_RnDL-srsly3_n514523.log
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/adapter_dimers_summary.tsv
+    jobid: 58
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/adapter_dimers_summary.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_89_RnDL-srsly3_n514523.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_65_RnDL-srsly3_n514162.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_77_RnDL-srsly3_n514527.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_60_RnDL-srsly3_n514184.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_64_RnDL-srsly3_n514174.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_66_RnDL-srsly3_n514140.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_61_RnDL-srsly3_n514188.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_83_RnDL-srsly3_n514438.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_63_RnDL-srsly3_n514212.log, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/GNIPT_260527_79_RnDL-srsly3_n513394.log
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:39:13 2026]
+Finished job 58.
+39 of 71 steps (55%) done
+Touching output file /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_89_RnDL-srsly3_n514523.done.
+[Sun Jun 14 19:39:49 2026]
+Finished job 31.
+40 of 71 steps (56%) done
+[Sun Jun 14 19:40:04 2026]
+Finished job 26.
+41 of 71 steps (58%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:40:04 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/GNIPT_260527_77_RnDL-srsly3_n514527_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/GNIPT_260527_77_RnDL-srsly3_n514527_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_77_RnDL-srsly3_n514527.done
+    jobid: 25
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_77_RnDL-srsly3_n514527.done; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/GNIPT_260527_77_RnDL-srsly3_n514527_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/GNIPT_260527_77_RnDL-srsly3_n514527_R1_filt.fq.gz
+    wildcards: sample=GNIPT_260527_77_RnDL-srsly3_n514527
+    threads: 16
+    resources: tmpdir=/tmp
+
+
+[Sun Jun 14 19:40:04 2026]
+rule alignment:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/GNIPT_260527_60_RnDL-srsly3_n514184_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/GNIPT_260527_61_RnDL-srsly3_n514188_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/GNIPT_260527_63_RnDL-srsly3_n514212_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/GNIPT_260527_64_RnDL-srsly3_n514174_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/GNIPT_260527_65_RnDL-srsly3_n514162_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/GNIPT_260527_66_RnDL-srsly3_n514140_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/GNIPT_260527_77_RnDL-srsly3_n514527_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/GNIPT_260527_79_RnDL-srsly3_n513394_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/GNIPT_260527_83_RnDL-srsly3_n514438_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/GNIPT_260527_89_RnDL-srsly3_n514523_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/GNIPT_260527_60_RnDL-srsly3_n514184_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/GNIPT_260527_61_RnDL-srsly3_n514188_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/GNIPT_260527_63_RnDL-srsly3_n514212_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/GNIPT_260527_64_RnDL-srsly3_n514174_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/GNIPT_260527_65_RnDL-srsly3_n514162_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/GNIPT_260527_66_RnDL-srsly3_n514140_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/GNIPT_260527_77_RnDL-srsly3_n514527_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/GNIPT_260527_79_RnDL-srsly3_n513394_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/GNIPT_260527_83_RnDL-srsly3_n514438_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/GNIPT_260527_89_RnDL-srsly3_n514523_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_60_RnDL-srsly3_n514184.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_61_RnDL-srsly3_n514188.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_63_RnDL-srsly3_n514212.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_64_RnDL-srsly3_n514174.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_65_RnDL-srsly3_n514162.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_66_RnDL-srsly3_n514140.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_77_RnDL-srsly3_n514527.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_79_RnDL-srsly3_n513394.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_83_RnDL-srsly3_n514438.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_89_RnDL-srsly3_n514523.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_60_RnDL-srsly3_n514184.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_61_RnDL-srsly3_n514188.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_63_RnDL-srsly3_n514212.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_64_RnDL-srsly3_n514174.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_65_RnDL-srsly3_n514162.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_66_RnDL-srsly3_n514140.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_77_RnDL-srsly3_n514527.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_79_RnDL-srsly3_n513394.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_83_RnDL-srsly3_n514438.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_89_RnDL-srsly3_n514523.bam.bai
+    jobid: 33
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_79_RnDL-srsly3_n513394.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_63_RnDL-srsly3_n514212.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_83_RnDL-srsly3_n514438.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_63_RnDL-srsly3_n514212.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_79_RnDL-srsly3_n513394.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_65_RnDL-srsly3_n514162.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_60_RnDL-srsly3_n514184.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_64_RnDL-srsly3_n514174.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_66_RnDL-srsly3_n514140.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_89_RnDL-srsly3_n514523.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_64_RnDL-srsly3_n514174.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_61_RnDL-srsly3_n514188.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_77_RnDL-srsly3_n514527.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_66_RnDL-srsly3_n514140.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_65_RnDL-srsly3_n514162.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_83_RnDL-srsly3_n514438.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_60_RnDL-srsly3_n514184.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_77_RnDL-srsly3_n514527.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_89_RnDL-srsly3_n514523.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_61_RnDL-srsly3_n514188.bam.bai; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/GNIPT_260527_66_RnDL-srsly3_n514140_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/GNIPT_260527_79_RnDL-srsly3_n513394_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/GNIPT_260527_64_RnDL-srsly3_n514174_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/GNIPT_260527_61_RnDL-srsly3_n514188_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/GNIPT_260527_77_RnDL-srsly3_n514527_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/GNIPT_260527_63_RnDL-srsly3_n514212_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/GNIPT_260527_79_RnDL-srsly3_n513394_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/GNIPT_260527_66_RnDL-srsly3_n514140_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/GNIPT_260527_65_RnDL-srsly3_n514162_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/GNIPT_260527_77_RnDL-srsly3_n514527_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/GNIPT_260527_89_RnDL-srsly3_n514523_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/GNIPT_260527_60_RnDL-srsly3_n514184_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/GNIPT_260527_83_RnDL-srsly3_n514438_R2_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/GNIPT_260527_65_RnDL-srsly3_n514162_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/GNIPT_260527_60_RnDL-srsly3_n514184_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/GNIPT_260527_64_RnDL-srsly3_n514174_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/GNIPT_260527_89_RnDL-srsly3_n514523_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/GNIPT_260527_83_RnDL-srsly3_n514438_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/GNIPT_260527_63_RnDL-srsly3_n514212_R1_filt.fq.gz, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/GNIPT_260527_61_RnDL-srsly3_n514188_R2_filt.fq.gz
+    threads: 32
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_77_RnDL-srsly3_n514527.done.
+[Sun Jun 14 19:41:51 2026]
+Finished job 25.
+42 of 71 steps (59%) done
+Select jobs to execute...
+
+[Sun Jun 14 19:41:51 2026]
+rule multiqc_filt:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_60_RnDL-srsly3_n514184.done, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_61_RnDL-srsly3_n514188.done, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_63_RnDL-srsly3_n514212.done, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_64_RnDL-srsly3_n514174.done, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_65_RnDL-srsly3_n514162.done, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_66_RnDL-srsly3_n514140.done, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_77_RnDL-srsly3_n514527.done, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_79_RnDL-srsly3_n513394.done, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_83_RnDL-srsly3_n514438.done, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_89_RnDL-srsly3_n514523.done, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/GNIPT_260527_60_RnDL-srsly3_n514184_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/GNIPT_260527_61_RnDL-srsly3_n514188_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/GNIPT_260527_63_RnDL-srsly3_n514212_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/GNIPT_260527_64_RnDL-srsly3_n514174_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/GNIPT_260527_65_RnDL-srsly3_n514162_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/GNIPT_260527_66_RnDL-srsly3_n514140_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/GNIPT_260527_77_RnDL-srsly3_n514527_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/GNIPT_260527_79_RnDL-srsly3_n513394_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/GNIPT_260527_83_RnDL-srsly3_n514438_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/GNIPT_260527_89_RnDL-srsly3_n514523_fastp.json
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/multiqc/multiqc_filt.html
+    jobid: 12
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/multiqc/multiqc_filt.html; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/GNIPT_260527_89_RnDL-srsly3_n514523_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_65_RnDL-srsly3_n514162.done, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_77_RnDL-srsly3_n514527.done, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/GNIPT_260527_65_RnDL-srsly3_n514162_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/GNIPT_260527_61_RnDL-srsly3_n514188_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_61_RnDL-srsly3_n514188.done, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/GNIPT_260527_79_RnDL-srsly3_n513394_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_60_RnDL-srsly3_n514184.done, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_79_RnDL-srsly3_n513394.done, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/GNIPT_260527_77_RnDL-srsly3_n514527_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_64_RnDL-srsly3_n514174.done, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/GNIPT_260527_66_RnDL-srsly3_n514140_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/GNIPT_260527_60_RnDL-srsly3_n514184_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_83_RnDL-srsly3_n514438.done, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/GNIPT_260527_83_RnDL-srsly3_n514438_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_66_RnDL-srsly3_n514140.done, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_63_RnDL-srsly3_n514212.done, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/GNIPT_260527_64_RnDL-srsly3_n514174_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/fastqc_filt/.GNIPT_260527_89_RnDL-srsly3_n514523.done, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/GNIPT_260527_63_RnDL-srsly3_n514212_fastp.json
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 19:41:57 2026]
+Finished job 12.
+43 of 71 steps (61%) done
+[Sun Jun 14 21:30:23 2026]
+Finished job 33.
+44 of 71 steps (62%) done
+Select jobs to execute...
+
+[Sun Jun 14 21:30:23 2026]
+rule flagstat:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_83_RnDL-srsly3_n514438.bam
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_83_RnDL-srsly3_n514438.flagstat.txt
+    jobid: 43
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_83_RnDL-srsly3_n514438.flagstat.txt; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_83_RnDL-srsly3_n514438.bam
+    wildcards: sample=GNIPT_260527_83_RnDL-srsly3_n514438
+    threads: 4
+    resources: tmpdir=/tmp
+
+
+[Sun Jun 14 21:30:23 2026]
+rule wga_metrics:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_89_RnDL-srsly3_n514523.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_89_RnDL-srsly3_n514523.bam.bai
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_89_RnDL-srsly3_n514523_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_89_RnDL-srsly3_n514523_coverage_plot.png
+    jobid: 55
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_89_RnDL-srsly3_n514523_wga_metrics.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_89_RnDL-srsly3_n514523.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_89_RnDL-srsly3_n514523.bam.bai
+    wildcards: sample=GNIPT_260527_89_RnDL-srsly3_n514523
+    threads: 8
+    resources: tmpdir=/tmp, mosdepth_lock=1
+
+
+[Sun Jun 14 21:30:23 2026]
+rule flagstat:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_65_RnDL-srsly3_n514162.bam
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_65_RnDL-srsly3_n514162.flagstat.txt
+    jobid: 39
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_65_RnDL-srsly3_n514162.flagstat.txt; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_65_RnDL-srsly3_n514162.bam
+    wildcards: sample=GNIPT_260527_65_RnDL-srsly3_n514162
+    threads: 4
+    resources: tmpdir=/tmp
+
+
+[Sun Jun 14 21:30:23 2026]
+rule gc_content:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_60_RnDL-srsly3_n514184.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_61_RnDL-srsly3_n514188.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_63_RnDL-srsly3_n514212.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_64_RnDL-srsly3_n514174.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_65_RnDL-srsly3_n514162.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_66_RnDL-srsly3_n514140.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_77_RnDL-srsly3_n514527.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_79_RnDL-srsly3_n513394.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_83_RnDL-srsly3_n514438.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_89_RnDL-srsly3_n514523.bam
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/gc_output/gc_content.tsv
+    jobid: 69
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/gc_output/gc_content.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_63_RnDL-srsly3_n514212.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_60_RnDL-srsly3_n514184.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_79_RnDL-srsly3_n513394.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_89_RnDL-srsly3_n514523.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_61_RnDL-srsly3_n514188.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_65_RnDL-srsly3_n514162.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_77_RnDL-srsly3_n514527.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_83_RnDL-srsly3_n514438.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_64_RnDL-srsly3_n514174.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_66_RnDL-srsly3_n514140.bam
+    threads: 8
+    resources: tmpdir=/tmp
+
+
+[Sun Jun 14 21:30:23 2026]
+rule flagstat:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_60_RnDL-srsly3_n514184.bam
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_60_RnDL-srsly3_n514184.flagstat.txt
+    jobid: 35
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_60_RnDL-srsly3_n514184.flagstat.txt; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_60_RnDL-srsly3_n514184.bam
+    wildcards: sample=GNIPT_260527_60_RnDL-srsly3_n514184
+    threads: 4
+    resources: tmpdir=/tmp
+
+
+[Sun Jun 14 21:30:23 2026]
+rule flagstat:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_79_RnDL-srsly3_n513394.bam
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_79_RnDL-srsly3_n513394.flagstat.txt
+    jobid: 42
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_79_RnDL-srsly3_n513394.flagstat.txt; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_79_RnDL-srsly3_n513394.bam
+    wildcards: sample=GNIPT_260527_79_RnDL-srsly3_n513394
+    threads: 4
+    resources: tmpdir=/tmp
+
+
+[Sun Jun 14 21:30:23 2026]
+rule flagstat:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_64_RnDL-srsly3_n514174.bam
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_64_RnDL-srsly3_n514174.flagstat.txt
+    jobid: 38
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_64_RnDL-srsly3_n514174.flagstat.txt; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_64_RnDL-srsly3_n514174.bam
+    wildcards: sample=GNIPT_260527_64_RnDL-srsly3_n514174
+    threads: 4
+    resources: tmpdir=/tmp
+
+
+[Sun Jun 14 21:30:23 2026]
+rule insert_size:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_60_RnDL-srsly3_n514184.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_61_RnDL-srsly3_n514188.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_63_RnDL-srsly3_n514212.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_64_RnDL-srsly3_n514174.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_65_RnDL-srsly3_n514162.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_66_RnDL-srsly3_n514140.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_77_RnDL-srsly3_n514527.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_79_RnDL-srsly3_n513394.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_83_RnDL-srsly3_n514438.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_89_RnDL-srsly3_n514523.bam
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/insert_size_output/insert_size_summary.tsv
+    jobid: 57
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/insert_size_output/insert_size_summary.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_63_RnDL-srsly3_n514212.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_60_RnDL-srsly3_n514184.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_79_RnDL-srsly3_n513394.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_89_RnDL-srsly3_n514523.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_61_RnDL-srsly3_n514188.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_65_RnDL-srsly3_n514162.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_77_RnDL-srsly3_n514527.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_83_RnDL-srsly3_n514438.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_64_RnDL-srsly3_n514174.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_66_RnDL-srsly3_n514140.bam
+    resources: tmpdir=/tmp
+
+
+[Sun Jun 14 21:30:23 2026]
+rule flagstat:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_61_RnDL-srsly3_n514188.bam
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_61_RnDL-srsly3_n514188.flagstat.txt
+    jobid: 36
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_61_RnDL-srsly3_n514188.flagstat.txt; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_61_RnDL-srsly3_n514188.bam
+    wildcards: sample=GNIPT_260527_61_RnDL-srsly3_n514188
+    threads: 4
+    resources: tmpdir=/tmp
+
+
+[Sun Jun 14 21:30:23 2026]
+rule flagstat:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_77_RnDL-srsly3_n514527.bam
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_77_RnDL-srsly3_n514527.flagstat.txt
+    jobid: 41
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_77_RnDL-srsly3_n514527.flagstat.txt; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_77_RnDL-srsly3_n514527.bam
+    wildcards: sample=GNIPT_260527_77_RnDL-srsly3_n514527
+    threads: 4
+    resources: tmpdir=/tmp
+
+
+[Sun Jun 14 21:30:23 2026]
+rule flagstat:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_63_RnDL-srsly3_n514212.bam
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_63_RnDL-srsly3_n514212.flagstat.txt
+    jobid: 37
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_63_RnDL-srsly3_n514212.flagstat.txt; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_63_RnDL-srsly3_n514212.bam
+    wildcards: sample=GNIPT_260527_63_RnDL-srsly3_n514212
+    threads: 4
+    resources: tmpdir=/tmp
+
+
+[Sun Jun 14 21:30:23 2026]
+rule flagstat:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_89_RnDL-srsly3_n514523.bam
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_89_RnDL-srsly3_n514523.flagstat.txt
+    jobid: 44
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_89_RnDL-srsly3_n514523.flagstat.txt; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_89_RnDL-srsly3_n514523.bam
+    wildcards: sample=GNIPT_260527_89_RnDL-srsly3_n514523
+    threads: 4
+    resources: tmpdir=/tmp
+
+
+[Sun Jun 14 21:30:23 2026]
+rule madp:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_60_RnDL-srsly3_n514184.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_61_RnDL-srsly3_n514188.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_63_RnDL-srsly3_n514212.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_64_RnDL-srsly3_n514174.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_65_RnDL-srsly3_n514162.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_66_RnDL-srsly3_n514140.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_77_RnDL-srsly3_n514527.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_79_RnDL-srsly3_n513394.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_83_RnDL-srsly3_n514438.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_89_RnDL-srsly3_n514523.bam
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/madp_output/madp_summary.tsv
+    jobid: 56
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/madp_output/madp_summary.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_63_RnDL-srsly3_n514212.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_60_RnDL-srsly3_n514184.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_79_RnDL-srsly3_n513394.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_89_RnDL-srsly3_n514523.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_61_RnDL-srsly3_n514188.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_65_RnDL-srsly3_n514162.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_77_RnDL-srsly3_n514527.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_83_RnDL-srsly3_n514438.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_64_RnDL-srsly3_n514174.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_66_RnDL-srsly3_n514140.bam
+    resources: tmpdir=/tmp
+
+
+[Sun Jun 14 21:30:23 2026]
+rule flagstat:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_66_RnDL-srsly3_n514140.bam
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_66_RnDL-srsly3_n514140.flagstat.txt
+    jobid: 40
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_66_RnDL-srsly3_n514140.flagstat.txt; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_66_RnDL-srsly3_n514140.bam
+    wildcards: sample=GNIPT_260527_66_RnDL-srsly3_n514140
+    threads: 4
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 21:30:28 2026]
+Finished job 36.
+45 of 71 steps (63%) done
+Select jobs to execute...
+[Sun Jun 14 21:30:29 2026]
+Finished job 35.
+46 of 71 steps (65%) done
+[Sun Jun 14 21:30:29 2026]
+Finished job 42.
+47 of 71 steps (66%) done
+[Sun Jun 14 21:30:29 2026]
+Finished job 41.
+48 of 71 steps (68%) done
+[Sun Jun 14 21:30:29 2026]
+Finished job 39.
+49 of 71 steps (69%) done
+[Sun Jun 14 21:30:29 2026]
+Finished job 43.
+50 of 71 steps (70%) done
+[Sun Jun 14 21:30:29 2026]
+Finished job 40.
+51 of 71 steps (72%) done
+[Sun Jun 14 21:30:29 2026]
+Finished job 37.
+52 of 71 steps (73%) done
+[Sun Jun 14 21:30:30 2026]
+Finished job 44.
+53 of 71 steps (75%) done
+[Sun Jun 14 21:30:30 2026]
+Finished job 38.
+54 of 71 steps (76%) done
+
+[Sun Jun 14 21:30:30 2026]
+rule flagstat_summary:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_60_RnDL-srsly3_n514184.flagstat.txt, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_61_RnDL-srsly3_n514188.flagstat.txt, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_63_RnDL-srsly3_n514212.flagstat.txt, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_64_RnDL-srsly3_n514174.flagstat.txt, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_65_RnDL-srsly3_n514162.flagstat.txt, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_66_RnDL-srsly3_n514140.flagstat.txt, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_77_RnDL-srsly3_n514527.flagstat.txt, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_79_RnDL-srsly3_n513394.flagstat.txt, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_83_RnDL-srsly3_n514438.flagstat.txt, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_89_RnDL-srsly3_n514523.flagstat.txt
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/alignment_summary.tsv
+    jobid: 34
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/alignment_summary.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_60_RnDL-srsly3_n514184.flagstat.txt, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_89_RnDL-srsly3_n514523.flagstat.txt, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_65_RnDL-srsly3_n514162.flagstat.txt, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_79_RnDL-srsly3_n513394.flagstat.txt, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_77_RnDL-srsly3_n514527.flagstat.txt, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_64_RnDL-srsly3_n514174.flagstat.txt, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_83_RnDL-srsly3_n514438.flagstat.txt, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_61_RnDL-srsly3_n514188.flagstat.txt, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_66_RnDL-srsly3_n514140.flagstat.txt, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/GNIPT_260527_63_RnDL-srsly3_n514212.flagstat.txt
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 21:30:31 2026]
+Finished job 34.
+55 of 71 steps (77%) done
+Select jobs to execute...
+[Sun Jun 14 21:30:38 2026]
+Finished job 69.
+56 of 71 steps (79%) done
+[Sun Jun 14 21:32:05 2026]
+Finished job 55.
+57 of 71 steps (80%) done
+
+[Sun Jun 14 21:32:05 2026]
+rule wga_metrics:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_66_RnDL-srsly3_n514140.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_66_RnDL-srsly3_n514140.bam.bai
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_66_RnDL-srsly3_n514140_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_66_RnDL-srsly3_n514140_coverage_plot.png
+    jobid: 51
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_66_RnDL-srsly3_n514140_wga_metrics.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_66_RnDL-srsly3_n514140.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_66_RnDL-srsly3_n514140.bam.bai
+    wildcards: sample=GNIPT_260527_66_RnDL-srsly3_n514140
+    threads: 8
+    resources: tmpdir=/tmp, mosdepth_lock=1
+
+[Sun Jun 14 21:33:38 2026]
+Finished job 51.
+58 of 71 steps (82%) done
+Select jobs to execute...
+
+[Sun Jun 14 21:33:38 2026]
+rule wga_metrics:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_60_RnDL-srsly3_n514184.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_60_RnDL-srsly3_n514184.bam.bai
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_60_RnDL-srsly3_n514184_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_60_RnDL-srsly3_n514184_coverage_plot.png
+    jobid: 46
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_60_RnDL-srsly3_n514184_wga_metrics.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_60_RnDL-srsly3_n514184.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_60_RnDL-srsly3_n514184.bam.bai
+    wildcards: sample=GNIPT_260527_60_RnDL-srsly3_n514184
+    threads: 8
+    resources: tmpdir=/tmp, mosdepth_lock=1
+
+[Sun Jun 14 21:35:05 2026]
+Finished job 46.
+59 of 71 steps (83%) done
+Select jobs to execute...
+
+[Sun Jun 14 21:35:05 2026]
+rule wga_metrics:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_77_RnDL-srsly3_n514527.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_77_RnDL-srsly3_n514527.bam.bai
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_77_RnDL-srsly3_n514527_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_77_RnDL-srsly3_n514527_coverage_plot.png
+    jobid: 52
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_77_RnDL-srsly3_n514527_wga_metrics.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_77_RnDL-srsly3_n514527.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_77_RnDL-srsly3_n514527.bam.bai
+    wildcards: sample=GNIPT_260527_77_RnDL-srsly3_n514527
+    threads: 8
+    resources: tmpdir=/tmp, mosdepth_lock=1
+
+[Sun Jun 14 21:36:45 2026]
+Finished job 52.
+60 of 71 steps (85%) done
+Select jobs to execute...
+
+[Sun Jun 14 21:36:45 2026]
+rule wga_metrics:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_61_RnDL-srsly3_n514188.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_61_RnDL-srsly3_n514188.bam.bai
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_61_RnDL-srsly3_n514188_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_61_RnDL-srsly3_n514188_coverage_plot.png
+    jobid: 47
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_61_RnDL-srsly3_n514188_wga_metrics.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_61_RnDL-srsly3_n514188.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_61_RnDL-srsly3_n514188.bam.bai
+    wildcards: sample=GNIPT_260527_61_RnDL-srsly3_n514188
+    threads: 8
+    resources: tmpdir=/tmp, mosdepth_lock=1
+
+[Sun Jun 14 21:38:23 2026]
+Finished job 47.
+61 of 71 steps (86%) done
+Select jobs to execute...
+
+[Sun Jun 14 21:38:23 2026]
+rule wga_metrics:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_79_RnDL-srsly3_n513394.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_79_RnDL-srsly3_n513394.bam.bai
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_79_RnDL-srsly3_n513394_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_79_RnDL-srsly3_n513394_coverage_plot.png
+    jobid: 53
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_79_RnDL-srsly3_n513394_wga_metrics.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_79_RnDL-srsly3_n513394.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_79_RnDL-srsly3_n513394.bam.bai
+    wildcards: sample=GNIPT_260527_79_RnDL-srsly3_n513394
+    threads: 8
+    resources: tmpdir=/tmp, mosdepth_lock=1
+
+[Sun Jun 14 21:39:58 2026]
+Finished job 53.
+62 of 71 steps (87%) done
+Select jobs to execute...
+
+[Sun Jun 14 21:39:58 2026]
+rule wga_metrics:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_63_RnDL-srsly3_n514212.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_63_RnDL-srsly3_n514212.bam.bai
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_63_RnDL-srsly3_n514212_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_63_RnDL-srsly3_n514212_coverage_plot.png
+    jobid: 48
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_63_RnDL-srsly3_n514212_wga_metrics.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_63_RnDL-srsly3_n514212.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_63_RnDL-srsly3_n514212.bam.bai
+    wildcards: sample=GNIPT_260527_63_RnDL-srsly3_n514212
+    threads: 8
+    resources: tmpdir=/tmp, mosdepth_lock=1
+
+[Sun Jun 14 21:41:42 2026]
+Finished job 48.
+63 of 71 steps (89%) done
+Select jobs to execute...
+
+[Sun Jun 14 21:41:42 2026]
+rule wga_metrics:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_65_RnDL-srsly3_n514162.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_65_RnDL-srsly3_n514162.bam.bai
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_65_RnDL-srsly3_n514162_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_65_RnDL-srsly3_n514162_coverage_plot.png
+    jobid: 50
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_65_RnDL-srsly3_n514162_wga_metrics.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_65_RnDL-srsly3_n514162.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_65_RnDL-srsly3_n514162.bam.bai
+    wildcards: sample=GNIPT_260527_65_RnDL-srsly3_n514162
+    threads: 8
+    resources: tmpdir=/tmp, mosdepth_lock=1
+
+[Sun Jun 14 21:43:24 2026]
+Finished job 50.
+64 of 71 steps (90%) done
+Select jobs to execute...
+
+[Sun Jun 14 21:43:24 2026]
+rule wga_metrics:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_64_RnDL-srsly3_n514174.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_64_RnDL-srsly3_n514174.bam.bai
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_64_RnDL-srsly3_n514174_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_64_RnDL-srsly3_n514174_coverage_plot.png
+    jobid: 49
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_64_RnDL-srsly3_n514174_wga_metrics.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_64_RnDL-srsly3_n514174.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_64_RnDL-srsly3_n514174.bam.bai
+    wildcards: sample=GNIPT_260527_64_RnDL-srsly3_n514174
+    threads: 8
+    resources: tmpdir=/tmp, mosdepth_lock=1
+
+[Sun Jun 14 21:44:58 2026]
+Finished job 49.
+65 of 71 steps (92%) done
+Select jobs to execute...
+
+[Sun Jun 14 21:44:58 2026]
+rule wga_metrics:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_83_RnDL-srsly3_n514438.bam, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_83_RnDL-srsly3_n514438.bam.bai
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_83_RnDL-srsly3_n514438_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_83_RnDL-srsly3_n514438_coverage_plot.png
+    jobid: 54
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_83_RnDL-srsly3_n514438_wga_metrics.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_83_RnDL-srsly3_n514438.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_83_RnDL-srsly3_n514438.bam
+    wildcards: sample=GNIPT_260527_83_RnDL-srsly3_n514438
+    threads: 8
+    resources: tmpdir=/tmp, mosdepth_lock=1
+
+[Sun Jun 14 21:46:34 2026]
+Finished job 54.
+66 of 71 steps (93%) done
+Select jobs to execute...
+
+[Sun Jun 14 21:46:34 2026]
+rule wga_summary:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_60_RnDL-srsly3_n514184_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_61_RnDL-srsly3_n514188_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_63_RnDL-srsly3_n514212_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_64_RnDL-srsly3_n514174_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_65_RnDL-srsly3_n514162_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_66_RnDL-srsly3_n514140_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_77_RnDL-srsly3_n514527_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_79_RnDL-srsly3_n513394_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_83_RnDL-srsly3_n514438_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_89_RnDL-srsly3_n514523_wga_metrics.tsv
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/all_wga_metrics.tsv
+    jobid: 45
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/all_wga_metrics.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_89_RnDL-srsly3_n514523_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_65_RnDL-srsly3_n514162_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_83_RnDL-srsly3_n514438_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_63_RnDL-srsly3_n514212_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_60_RnDL-srsly3_n514184_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_66_RnDL-srsly3_n514140_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_77_RnDL-srsly3_n514527_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_61_RnDL-srsly3_n514188_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_64_RnDL-srsly3_n514174_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/GNIPT_260527_79_RnDL-srsly3_n513394_wga_metrics.tsv
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 21:46:34 2026]
+Finished job 45.
+67 of 71 steps (94%) done
+[Sun Jun 14 21:49:19 2026]
+Finished job 57.
+68 of 71 steps (96%) done
+[Sun Jun 14 21:55:06 2026]
+Finished job 56.
+69 of 71 steps (97%) done
+Select jobs to execute...
+
+[Sun Jun 14 21:55:06 2026]
+rule final_table:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/alignment_summary.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/all_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/madp_output/madp_summary.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/insert_size_output/insert_size_summary.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/adapter_dimers_summary.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/gc_output/gc_content.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/GNIPT_260527_60_RnDL-srsly3_n514184_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/GNIPT_260527_61_RnDL-srsly3_n514188_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/GNIPT_260527_63_RnDL-srsly3_n514212_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/GNIPT_260527_64_RnDL-srsly3_n514174_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/GNIPT_260527_65_RnDL-srsly3_n514162_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/GNIPT_260527_66_RnDL-srsly3_n514140_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/GNIPT_260527_77_RnDL-srsly3_n514527_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/GNIPT_260527_79_RnDL-srsly3_n513394_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/GNIPT_260527_83_RnDL-srsly3_n514438_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/GNIPT_260527_89_RnDL-srsly3_n514523_fastp.json
+    output: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/final/final_metrics.tsv
+    jobid: 70
+    reason: Missing output files: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/final/final_metrics.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_89_RnDL-srsly3_n514523/GNIPT_260527_89_RnDL-srsly3_n514523_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/all_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/adapter_dimers_summary.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/alignment_summary.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_65_RnDL-srsly3_n514162/GNIPT_260527_65_RnDL-srsly3_n514162_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_66_RnDL-srsly3_n514140/GNIPT_260527_66_RnDL-srsly3_n514140_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_60_RnDL-srsly3_n514184/GNIPT_260527_60_RnDL-srsly3_n514184_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/madp_output/madp_summary.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_61_RnDL-srsly3_n514188/GNIPT_260527_61_RnDL-srsly3_n514188_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_83_RnDL-srsly3_n514438/GNIPT_260527_83_RnDL-srsly3_n514438_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/gc_output/gc_content.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_79_RnDL-srsly3_n513394/GNIPT_260527_79_RnDL-srsly3_n513394_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_64_RnDL-srsly3_n514174/GNIPT_260527_64_RnDL-srsly3_n514174_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/insert_size_output/insert_size_summary.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_63_RnDL-srsly3_n514212/GNIPT_260527_63_RnDL-srsly3_n514212_fastp.json, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/GNIPT_260527_77_RnDL-srsly3_n514527/GNIPT_260527_77_RnDL-srsly3_n514527_fastp.json
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 21:55:06 2026]
+Finished job 70.
+70 of 71 steps (99%) done
+Select jobs to execute...
+
+[Sun Jun 14 21:55:06 2026]
+localrule all:
+    input: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/multiqc/multiqc_raw.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/multiqc/multiqc_filt.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_60_RnDL-srsly3_n514184.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_61_RnDL-srsly3_n514188.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_63_RnDL-srsly3_n514212.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_64_RnDL-srsly3_n514174.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_65_RnDL-srsly3_n514162.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_66_RnDL-srsly3_n514140.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_77_RnDL-srsly3_n514527.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_79_RnDL-srsly3_n513394.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_83_RnDL-srsly3_n514438.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_89_RnDL-srsly3_n514523.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/alignment_summary.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/all_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/madp_output/madp_summary.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/insert_size_output/insert_size_summary.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/adapter_dimers_summary.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/gc_output/gc_content.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/final/final_metrics.tsv
+    jobid: 0
+    reason: Input files updated by another job: /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_79_RnDL-srsly3_n513394.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/flagstat_output/alignment_summary.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_63_RnDL-srsly3_n514212.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/wga_metrics_output/all_wga_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/final/final_metrics.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_60_RnDL-srsly3_n514184.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_64_RnDL-srsly3_n514174.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/madp_output/madp_summary.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_66_RnDL-srsly3_n514140.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_65_RnDL-srsly3_n514162.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_83_RnDL-srsly3_n514438.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/multiqc/multiqc_filt.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/adapter_dimers_output/adapter_dimers_summary.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/gc_output/gc_content.tsv, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_77_RnDL-srsly3_n514527.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/multiqc/multiqc_raw.html, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_89_RnDL-srsly3_n514523.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/bam_output/GNIPT_260527_61_RnDL-srsly3_n514188.bam.bai, /media/genomed/DATA_15Tb/emarenina/SRLSY/2705_NIPT/insert_size_output/insert_size_summary.tsv
+    resources: tmpdir=/tmp
+
+[Sun Jun 14 21:55:06 2026]
+Finished job 0.
+71 of 71 steps (100%) done
+Complete log: .snakemake/log/2026-06-14T192549.708676.snakemake.log

@@ -1,0 +1,138 @@
+# =====================================================
+# Snakemake pipeline config
+# =====================================================
+
+# Корневая директория рана. Папка вида N_RUN (например 8_RUN).
+# Внутри лежат подпапки протоколов: SRSLY_300426/, PGTNG_250626/ и т.п.
+# Финальные TSV-таблицы, bam_output, wga_metrics_output и пр. лягут СЮДА.
+run_dir: "/media/genomed/DATA_15Tb/mmirny/SRSLY260518"
+
+# Паттерн папок образцов внутри run_dir.
+# Snakemake возьмёт ВСЕ папки, подходящие под этот glob.
+# Например "*_RnD-SRSLY_n0" или "GNIPT_*" или "*" (для всего).
+sample_dir_glob: "GNIPT_260430_*"
+
+# Имя R1/R2 (glob внутри папки образца).
+r1_glob: "*_R1.fq.gz"
+r2_glob: "*_R2.fq.gz"
+
+# Имена сырых fq должны быть без _filt, _trimmo, _unpaired - это служебные суффиксы.
+exclude_patterns:
+  - "_filt"
+  - "_trimmo"
+  - "_unpaired"
+
+# =====================================================
+# Референс / индексы
+# =====================================================
+reference: "/media/genomed/DATA_15Tb/SPET/REF/ucsc.hg38.fa"
+genome_bins_bed: "/media/genomed/DATA_15Tb/emarenina/SRLSY/7_RUN/genome_50kb.bed"
+
+# =====================================================
+# Параметры протокола (адаптеры + fastp)
+# =====================================================
+# Поддерживаемые протоколы: "SRSLY", "PGTNG", "SG" (shotgun), "PTA"
+# Для SRSLY - указываем адаптеры явно (вставь свои последовательности).
+# Для SG/PGTNG/PTA - fastp с auto-detect (--detect_adapter_for_pe).
+protocol: "SRSLY"
+
+# Конфиг fastp по протоколам. Не трогай ключи, меняй только значения.
+protocols:
+  SRSLY:
+    fastp_extra: "--adapter_sequence ACACTCTTTCCCTACACGACGCTCTTCCGATCT --adapter_sequence_r2 AGATCGGAAGAGCACACGTCTGAACTCCAGTCA"
+    # Если в этом ране индекс попал в R2 (как в 8_RUN) - добавь "--trim_tail2 8" сюда же.
+    # Cutadapt linked adapter для adapter dimers (тоже вставь свои):
+    cutadapt_linked: "ACACTCTTTCCCTACACGACGCTCTTCCGATCT...AGATCGGAAGAGCACACGTCTGAACTCCAGTCA"
+
+  PGTNG:
+    fastp_extra: "--detect_adapter_for_pe"
+    cutadapt_linked: "ACACTCTTCCCTACACGACGCTCTCCGATCTTT...GATCGGAAGAGCACACGTCTGAACTCCAGTC"
+
+  SG:
+    fastp_extra: "--detect_adapter_for_pe"
+    cutadapt_linked: "ACACTCTTCCCTACACGACGCTCTCCGATCTTT...GATCGGAAGAGCACACGTCTGAACTCCAGTC"
+
+  PTA:
+    fastp_extra: "--detect_adapter_for_pe"
+    cutadapt_linked: "ACACTCTTCCCTACACGACGCTCTCCGATCTTT...GATCGGAAGAGCACACGTCTGAACTCCAGTC"
+  
+  TN5:
+    fastp_extra: "--adapter_sequence TCGTCGGCAGCGTCAGATGTGTATAAGAGACAG --adapter_sequence_r2 GTCTCGTGGGCTCGGAGATGTGTATAAGAGACAG"
+    cutadapt_linked: "TCGTCGGCAGCGTCAGATGTGTATAAGAGACAG...GTCTCGTGGGCTCGGAGATGTGTATAAGAGACAG"
+
+# =====================================================
+# Ресурсы
+# =====================================================
+threads:
+  fastqc: 16
+  fastp: 32
+  align: 32        # blackbox-скрипт сам решает - параметр для совместимости
+  samtools: 16
+  cutadapt: 16
+
+# =====================================================
+# Внешние скрипты (blackbox-вызовы)
+# =====================================================
+# Скрипт alignment вызывается как есть. ОН САМ:
+# - находит *_filt.fq.gz в подпапках,
+# - пишет BAM в bam_output/ внутри run_dir,
+# - индексирует и markdup'ит сам (если умеет).
+align_script: "scripts/run_alignment_4run_names.sh"
+
+# Calculate WGA metrics - python-скрипт (тот же что был).
+wga_script: "scripts/calculate_wga_metrics.py"
+
+# MADP скрипт (твой shell-скрипт).
+madp_script: "scripts/MADP_analysis_full_names.sh"
+
+# Insert size скрипт.
+insert_size_script: "scripts/insert_size_2.sh"
+
+# GC content script.
+gc_script: "scripts/gc_content.sh"
+
+# Chr coverage script (TN5 only).
+chr_coverage_script: "scripts/chr_coverage.sh"
+
+# Final table assembly.
+final_table_script: "scripts/build_final_table.py"
+
+# =====================================================
+# GIAB Stratification regions analysis
+# Включается флагом: snakemake --config regions=True
+# =====================================================
+giab_strats_dir: "/media/genomed/DATA_15Tb/mmirny/giab_strats"
+regions_script: "scripts/regions.sh"
+
+regions_beds:
+  - "GRCh38_alldifficultregions.bed.gz"
+  - "GRCh38_notinalldifficultregions.bed.gz"
+  - "GRCh38_AllTandemRepeats.bed.gz"
+  - "GRCh38_SimpleRepeat_homopolymer_7to11_slop5.bed.gz"
+  - "GRCh38_segdups.bed.gz"
+  - "GRCh38_lowmappabilityall.bed.gz"
+  - "GRCh38_gc15_slop50.bed.gz"
+  - "GRCh38_gc70to75_slop50.bed.gz"
+  - "GRCh38_MHC.bed.gz"
+  - "GRCh38_refseq_cds.bed.gz"
+
+# =====================================================
+# GC-depth bias analysis
+# Включается вместе с regions: snakemake --config regions=True
+# =====================================================
+gc_depth_script: "scripts/gc_depth.sh"
+gc_depth_win: 10000       # размер окна в bp
+gc_depth_norm_bin: "40-50"  # бин нормировки (медианный GC)
+
+# Порядок страт на графике (сверху вниз)
+regions_order:
+  - "notinalldifficultregions"
+  - "refseq_cds"
+  - "MHC"
+  - "gc70to75_slop50"
+  - "gc15_slop50"
+  - "lowmappabilityall"
+  - "segdups"
+  - "AllTandemRepeats"
+  - "SimpleRepeat_homopolymer_7to11_slop5"
+  - "alldifficultregions"

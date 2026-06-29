@@ -1,0 +1,394 @@
+Config file config.yaml is extended by additional config specified via the command line.
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 64
+Rules claiming more threads will be scaled down.
+Provided resources: mosdepth_lock=1
+Job stats:
+job                       count
+----------------------  -------
+adapter_dimers                2
+adapter_dimers_summary        1
+alignment                     1
+all                           1
+fastp                         2
+fastqc_filt_v2                2
+fastqc_raw                    2
+final_table                   1
+flagstat                      2
+flagstat_summary              1
+gc_content                    1
+insert_size                   1
+madp                          1
+multiqc_filt                  1
+multiqc_raw                   1
+wga_metrics                   2
+wga_summary                   1
+total                        23
+
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 64, '_nodes': 9223372036854775807}
+Ready jobs (6)
+Select jobs to execute...
+Selected jobs (2)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775805}
+
+[Fri Jun  5 08:48:35 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/202606020053_A_RnD_SRSLY_010626_RnDD_260601_3_RnDD-SRSLY_n0_L00_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/202606020053_A_RnD_SRSLY_010626_RnDD_260601_3_RnDD-SRSLY_n0_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/RnDD_260601_3_RnDD-SRSLY_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/RnDD_260601_3_RnDD-SRSLY_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/RnDD_260601_3_RnDD-SRSLY_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/RnDD_260601_3_RnDD-SRSLY_n0_fastp.html
+    log: /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/RnDD_260601_3_RnDD-SRSLY_n0_fastp.log
+    jobid: 8
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/RnDD_260601_3_RnDD-SRSLY_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/RnDD_260601_3_RnDD-SRSLY_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/RnDD_260601_3_RnDD-SRSLY_n0_fastp.json
+    wildcards: sample=RnDD_260601_3_RnDD-SRSLY_n0
+    threads: 32
+    resources: tmpdir=/tmp
+
+
+[Fri Jun  5 08:48:35 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/202606020053_A_RnD_SRSLY_010626_RnDD_260601_1_RnDD-SRSLY_n0_L00_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/202606020053_A_RnD_SRSLY_010626_RnDD_260601_1_RnDD-SRSLY_n0_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/RnDD_260601_1_RnDD-SRSLY_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/RnDD_260601_1_RnDD-SRSLY_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/RnDD_260601_1_RnDD-SRSLY_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/RnDD_260601_1_RnDD-SRSLY_n0_fastp.html
+    log: /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/RnDD_260601_1_RnDD-SRSLY_n0_fastp.log
+    jobid: 6
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/RnDD_260601_1_RnDD-SRSLY_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/RnDD_260601_1_RnDD-SRSLY_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/RnDD_260601_1_RnDD-SRSLY_n0_R2_filt.fq.gz
+    wildcards: sample=RnDD_260601_1_RnDD-SRSLY_n0
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Fri Jun  5 09:00:02 2026]
+Finished job 8.
+1 of 23 steps (4%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 32, '_nodes': 9223372036854775806}
+Ready jobs (5)
+Select jobs to execute...
+Selected jobs (2)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775804}
+
+[Fri Jun  5 09:00:02 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/RnDD_260601_3_RnDD-SRSLY_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/RnDD_260601_3_RnDD-SRSLY_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_filt/.RnDD_260601_3_RnDD-SRSLY_n0.done
+    jobid: 7
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_filt/.RnDD_260601_3_RnDD-SRSLY_n0.done; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/RnDD_260601_3_RnDD-SRSLY_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/RnDD_260601_3_RnDD-SRSLY_n0_R2_filt.fq.gz
+    wildcards: sample=RnDD_260601_3_RnDD-SRSLY_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+
+[Fri Jun  5 09:00:02 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/202606020053_A_RnD_SRSLY_010626_RnDD_260601_3_RnDD-SRSLY_n0_L00_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/sg0106/adapter_dimers_output/RnDD_260601_3_RnDD-SRSLY_n0.log, /media/genomed/DATA_15Tb/mmirny/sg0106/adapter_dimers_output/RnDD_260601_3_RnDD-SRSLY_n0.json
+    jobid: 20
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/sg0106/adapter_dimers_output/RnDD_260601_3_RnDD-SRSLY_n0.log
+    wildcards: sample=RnDD_260601_3_RnDD-SRSLY_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Fri Jun  5 09:06:00 2026]
+Finished job 6.
+2 of 23 steps (9%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 32, '_nodes': 9223372036854775805}
+Ready jobs (5)
+Select jobs to execute...
+Selected jobs (2)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Fri Jun  5 09:06:00 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/202606020053_A_RnD_SRSLY_010626_RnDD_260601_3_RnDD-SRSLY_n0_L00_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/202606020053_A_RnD_SRSLY_010626_RnDD_260601_3_RnDD-SRSLY_n0_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_raw/RnDD_260601_3_RnDD-SRSLY_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_raw/RnDD_260601_3_RnDD-SRSLY_n0_R2_fastqc.html
+    jobid: 3
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_raw/RnDD_260601_3_RnDD-SRSLY_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_raw/RnDD_260601_3_RnDD-SRSLY_n0_R2_fastqc.html
+    wildcards: sample=RnDD_260601_3_RnDD-SRSLY_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+
+[Fri Jun  5 09:06:00 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/202606020053_A_RnD_SRSLY_010626_RnDD_260601_1_RnDD-SRSLY_n0_L00_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/202606020053_A_RnD_SRSLY_010626_RnDD_260601_1_RnDD-SRSLY_n0_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_raw/RnDD_260601_1_RnDD-SRSLY_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_raw/RnDD_260601_1_RnDD-SRSLY_n0_R2_fastqc.html
+    jobid: 2
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_raw/RnDD_260601_1_RnDD-SRSLY_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_raw/RnDD_260601_1_RnDD-SRSLY_n0_R1_fastqc.html
+    wildcards: sample=RnDD_260601_1_RnDD-SRSLY_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Fri Jun  5 09:06:38 2026]
+Finished job 20.
+3 of 23 steps (13%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (3)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Fri Jun  5 09:06:38 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/202606020053_A_RnD_SRSLY_010626_RnDD_260601_1_RnDD-SRSLY_n0_L00_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/sg0106/adapter_dimers_output/RnDD_260601_1_RnDD-SRSLY_n0.log, /media/genomed/DATA_15Tb/mmirny/sg0106/adapter_dimers_output/RnDD_260601_1_RnDD-SRSLY_n0.json
+    jobid: 19
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/sg0106/adapter_dimers_output/RnDD_260601_1_RnDD-SRSLY_n0.log
+    wildcards: sample=RnDD_260601_1_RnDD-SRSLY_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Fri Jun  5 09:16:50 2026]
+Finished job 19.
+4 of 23 steps (17%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (3)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Fri Jun  5 09:16:50 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/RnDD_260601_1_RnDD-SRSLY_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/RnDD_260601_1_RnDD-SRSLY_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_filt/.RnDD_260601_1_RnDD-SRSLY_n0.done
+    jobid: 5
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_filt/.RnDD_260601_1_RnDD-SRSLY_n0.done; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/RnDD_260601_1_RnDD-SRSLY_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/RnDD_260601_1_RnDD-SRSLY_n0_R2_filt.fq.gz
+    wildcards: sample=RnDD_260601_1_RnDD-SRSLY_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_filt/.RnDD_260601_3_RnDD-SRSLY_n0.done.
+[Fri Jun  5 09:24:31 2026]
+Finished job 7.
+5 of 23 steps (22%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (2)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 15, '_nodes': 9223372036854775803}
+
+[Fri Jun  5 09:24:31 2026]
+rule adapter_dimers_summary:
+    input: /media/genomed/DATA_15Tb/mmirny/sg0106/adapter_dimers_output/RnDD_260601_1_RnDD-SRSLY_n0.log, /media/genomed/DATA_15Tb/mmirny/sg0106/adapter_dimers_output/RnDD_260601_3_RnDD-SRSLY_n0.log
+    output: /media/genomed/DATA_15Tb/mmirny/sg0106/adapter_dimers_output/adapter_dimers_summary.tsv
+    jobid: 18
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/sg0106/adapter_dimers_output/adapter_dimers_summary.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/sg0106/adapter_dimers_output/RnDD_260601_3_RnDD-SRSLY_n0.log, /media/genomed/DATA_15Tb/mmirny/sg0106/adapter_dimers_output/RnDD_260601_1_RnDD-SRSLY_n0.log
+    resources: tmpdir=/tmp
+
+[Fri Jun  5 09:24:31 2026]
+Finished job 18.
+6 of 23 steps (26%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (1)
+Select jobs to execute...
+Using greedy selector because only single job has to be scheduled.
+Selected jobs (0)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+[Fri Jun  5 09:30:23 2026]
+Finished job 3.
+7 of 23 steps (30%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 32, '_nodes': 9223372036854775805}
+Ready jobs (1)
+Using greedy selector because only single job has to be scheduled.
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775804}
+
+[Fri Jun  5 09:30:23 2026]
+rule alignment:
+    input: /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/RnDD_260601_1_RnDD-SRSLY_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/RnDD_260601_3_RnDD-SRSLY_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/RnDD_260601_1_RnDD-SRSLY_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/RnDD_260601_3_RnDD-SRSLY_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_1_RnDD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_3_RnDD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_1_RnDD-SRSLY_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_3_RnDD-SRSLY_n0.bam.bai
+    jobid: 9
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_3_RnDD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_3_RnDD-SRSLY_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_1_RnDD-SRSLY_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_1_RnDD-SRSLY_n0.bam; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/RnDD_260601_3_RnDD-SRSLY_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/RnDD_260601_3_RnDD-SRSLY_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/RnDD_260601_1_RnDD-SRSLY_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/RnDD_260601_1_RnDD-SRSLY_n0_R2_filt.fq.gz
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Fri Jun  5 09:43:13 2026]
+Finished job 2.
+8 of 23 steps (35%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775805}
+Ready jobs (1)
+Select jobs to execute...
+Using greedy selector because only single job has to be scheduled.
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 15, '_nodes': 9223372036854775804}
+
+[Fri Jun  5 09:43:13 2026]
+rule multiqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_raw/RnDD_260601_1_RnDD-SRSLY_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_raw/RnDD_260601_3_RnDD-SRSLY_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_raw/RnDD_260601_1_RnDD-SRSLY_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_raw/RnDD_260601_3_RnDD-SRSLY_n0_R2_fastqc.html
+    output: /media/genomed/DATA_15Tb/mmirny/sg0106/multiqc/multiqc_raw.html
+    jobid: 1
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/sg0106/multiqc/multiqc_raw.html; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_raw/RnDD_260601_3_RnDD-SRSLY_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_raw/RnDD_260601_1_RnDD-SRSLY_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_raw/RnDD_260601_1_RnDD-SRSLY_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_raw/RnDD_260601_3_RnDD-SRSLY_n0_R2_fastqc.html
+    resources: tmpdir=/tmp
+
+[Fri Jun  5 09:43:17 2026]
+Finished job 1.
+9 of 23 steps (39%) done
+Touching output file /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_filt/.RnDD_260601_1_RnDD-SRSLY_n0.done.
+[Fri Jun  5 09:51:22 2026]
+Finished job 5.
+10 of 23 steps (43%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 32, '_nodes': 9223372036854775806}
+Ready jobs (1)
+Select jobs to execute...
+Using greedy selector because only single job has to be scheduled.
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 31, '_nodes': 9223372036854775805}
+
+[Fri Jun  5 09:51:22 2026]
+rule multiqc_filt:
+    input: /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_filt/.RnDD_260601_1_RnDD-SRSLY_n0.done, /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_filt/.RnDD_260601_3_RnDD-SRSLY_n0.done, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/RnDD_260601_1_RnDD-SRSLY_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/RnDD_260601_3_RnDD-SRSLY_n0_fastp.json
+    output: /media/genomed/DATA_15Tb/mmirny/sg0106/multiqc/multiqc_filt.html
+    jobid: 4
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/sg0106/multiqc/multiqc_filt.html; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_filt/.RnDD_260601_3_RnDD-SRSLY_n0.done, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_1_RnDD-SRSLY_n0/RnDD_260601_1_RnDD-SRSLY_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/sg0106/RnDD_260601_3_RnDD-SRSLY_n0/RnDD_260601_3_RnDD-SRSLY_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/sg0106/fastqc_filt/.RnDD_260601_1_RnDD-SRSLY_n0.done
+    resources: tmpdir=/tmp
+
+[Fri Jun  5 09:51:26 2026]
+Finished job 4.
+11 of 23 steps (48%) done
+[Fri Jun  5 14:46:32 2026]
+Finished job 9.
+12 of 23 steps (52%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 64, '_nodes': 9223372036854775807}
+Ready jobs (7)
+Select jobs to execute...
+Selected jobs (6)
+Resources after job selection: {'mosdepth_lock': 0, '_cores': 38, '_nodes': 9223372036854775801}
+
+[Fri Jun  5 14:46:32 2026]
+rule flagstat:
+    input: /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_1_RnDD-SRSLY_n0.bam
+    output: /media/genomed/DATA_15Tb/mmirny/sg0106/flagstat_output/RnDD_260601_1_RnDD-SRSLY_n0.flagstat.txt
+    jobid: 11
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/sg0106/flagstat_output/RnDD_260601_1_RnDD-SRSLY_n0.flagstat.txt; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_1_RnDD-SRSLY_n0.bam
+    wildcards: sample=RnDD_260601_1_RnDD-SRSLY_n0
+    threads: 4
+    resources: tmpdir=/tmp
+
+
+[Fri Jun  5 14:46:32 2026]
+rule madp:
+    input: /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_1_RnDD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_3_RnDD-SRSLY_n0.bam
+    output: /media/genomed/DATA_15Tb/mmirny/sg0106/madp_output/madp_summary.tsv
+    jobid: 16
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/sg0106/madp_output/madp_summary.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_3_RnDD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_1_RnDD-SRSLY_n0.bam
+    resources: tmpdir=/tmp
+
+
+[Fri Jun  5 14:46:32 2026]
+rule wga_metrics:
+    input: /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_3_RnDD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_3_RnDD-SRSLY_n0.bam.bai
+    output: /media/genomed/DATA_15Tb/mmirny/sg0106/wga_metrics_output/RnDD_260601_3_RnDD-SRSLY_n0_wga_metrics.tsv, /media/genomed/DATA_15Tb/mmirny/sg0106/wga_metrics_output/RnDD_260601_3_RnDD-SRSLY_n0_coverage_plot.png
+    jobid: 15
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/sg0106/wga_metrics_output/RnDD_260601_3_RnDD-SRSLY_n0_wga_metrics.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_3_RnDD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_3_RnDD-SRSLY_n0.bam.bai
+    wildcards: sample=RnDD_260601_3_RnDD-SRSLY_n0
+    threads: 8
+    resources: tmpdir=/tmp, mosdepth_lock=1
+
+
+[Fri Jun  5 14:46:32 2026]
+rule insert_size:
+    input: /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_1_RnDD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_3_RnDD-SRSLY_n0.bam
+    output: /media/genomed/DATA_15Tb/mmirny/sg0106/insert_size_output/insert_size_summary.tsv
+    jobid: 17
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/sg0106/insert_size_output/insert_size_summary.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_3_RnDD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_1_RnDD-SRSLY_n0.bam
+    resources: tmpdir=/tmp
+
+
+[Fri Jun  5 14:46:32 2026]
+rule gc_content:
+    input: /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_1_RnDD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_3_RnDD-SRSLY_n0.bam
+    output: /media/genomed/DATA_15Tb/mmirny/sg0106/gc_output/gc_content.tsv
+    jobid: 21
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/sg0106/gc_output/gc_content.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_3_RnDD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_1_RnDD-SRSLY_n0.bam
+    threads: 8
+    resources: tmpdir=/tmp
+
+
+[Fri Jun  5 14:46:32 2026]
+rule flagstat:
+    input: /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_3_RnDD-SRSLY_n0.bam
+    output: /media/genomed/DATA_15Tb/mmirny/sg0106/flagstat_output/RnDD_260601_3_RnDD-SRSLY_n0.flagstat.txt
+    jobid: 12
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/sg0106/flagstat_output/RnDD_260601_3_RnDD-SRSLY_n0.flagstat.txt; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_3_RnDD-SRSLY_n0.bam
+    wildcards: sample=RnDD_260601_3_RnDD-SRSLY_n0
+    threads: 4
+    resources: tmpdir=/tmp
+
+[Fri Jun  5 14:46:45 2026]
+Finished job 21.
+13 of 23 steps (57%) done
+Resources before job selection: {'mosdepth_lock': 0, '_cores': 46, '_nodes': 9223372036854775802}
+Ready jobs (1)
+Select jobs to execute...
+Using greedy selector because only single job has to be scheduled.
+Selected jobs (0)
+Resources after job selection: {'mosdepth_lock': 0, '_cores': 46, '_nodes': 9223372036854775802}
+[Fri Jun  5 14:47:44 2026]
+Finished job 12.
+14 of 23 steps (61%) done
+Resources before job selection: {'mosdepth_lock': 0, '_cores': 50, '_nodes': 9223372036854775803}
+Ready jobs (1)
+Using greedy selector because only single job has to be scheduled.
+Selected jobs (0)
+Resources after job selection: {'mosdepth_lock': 0, '_cores': 50, '_nodes': 9223372036854775803}
+[Fri Jun  5 14:48:32 2026]
+Finished job 11.
+15 of 23 steps (65%) done
+Resources before job selection: {'mosdepth_lock': 0, '_cores': 54, '_nodes': 9223372036854775804}
+Ready jobs (2)
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 0, '_cores': 53, '_nodes': 9223372036854775803}
+
+[Fri Jun  5 14:48:32 2026]
+rule flagstat_summary:
+    input: /media/genomed/DATA_15Tb/mmirny/sg0106/flagstat_output/RnDD_260601_1_RnDD-SRSLY_n0.flagstat.txt, /media/genomed/DATA_15Tb/mmirny/sg0106/flagstat_output/RnDD_260601_3_RnDD-SRSLY_n0.flagstat.txt
+    output: /media/genomed/DATA_15Tb/mmirny/sg0106/flagstat_output/alignment_summary.tsv
+    jobid: 10
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/sg0106/flagstat_output/alignment_summary.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/sg0106/flagstat_output/RnDD_260601_1_RnDD-SRSLY_n0.flagstat.txt, /media/genomed/DATA_15Tb/mmirny/sg0106/flagstat_output/RnDD_260601_3_RnDD-SRSLY_n0.flagstat.txt
+    resources: tmpdir=/tmp
+
+[Fri Jun  5 14:48:33 2026]
+Finished job 10.
+16 of 23 steps (70%) done
+Resources before job selection: {'mosdepth_lock': 0, '_cores': 54, '_nodes': 9223372036854775804}
+Ready jobs (1)
+Select jobs to execute...
+Using greedy selector because only single job has to be scheduled.
+Selected jobs (0)
+Resources after job selection: {'mosdepth_lock': 0, '_cores': 54, '_nodes': 9223372036854775804}
+[Fri Jun  5 14:55:27 2026]
+Finished job 15.
+17 of 23 steps (74%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 62, '_nodes': 9223372036854775805}
+Ready jobs (1)
+Using greedy selector because only single job has to be scheduled.
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 0, '_cores': 54, '_nodes': 9223372036854775804}
+
+[Fri Jun  5 14:55:27 2026]
+rule wga_metrics:
+    input: /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_1_RnDD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_1_RnDD-SRSLY_n0.bam.bai
+    output: /media/genomed/DATA_15Tb/mmirny/sg0106/wga_metrics_output/RnDD_260601_1_RnDD-SRSLY_n0_wga_metrics.tsv, /media/genomed/DATA_15Tb/mmirny/sg0106/wga_metrics_output/RnDD_260601_1_RnDD-SRSLY_n0_coverage_plot.png
+    jobid: 14
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/sg0106/wga_metrics_output/RnDD_260601_1_RnDD-SRSLY_n0_wga_metrics.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_1_RnDD-SRSLY_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/sg0106/bam_output/RnDD_260601_1_RnDD-SRSLY_n0.bam
+    wildcards: sample=RnDD_260601_1_RnDD-SRSLY_n0
+    threads: 8
+    resources: tmpdir=/tmp, mosdepth_lock=1
+
+[Fri Jun  5 15:10:23 2026]
+Finished job 14.
+18 of 23 steps (78%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 62, '_nodes': 9223372036854775805}
+Ready jobs (1)
+Select jobs to execute...
+Using greedy selector because only single job has to be scheduled.
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 61, '_nodes': 9223372036854775804}
+
+[Fri Jun  5 15:10:23 2026]
+rule wga_summary:
+    input: /media/genomed/DATA_15Tb/mmirny/sg0106/wga_metrics_output/RnDD_260601_1_RnDD-SRSLY_n0_wga_metrics.tsv, /media/genomed/DATA_15Tb/mmirny/sg0106/wga_metrics_output/RnDD_260601_3_RnDD-SRSLY_n0_wga_metrics.tsv
+    output: /media/genomed/DATA_15Tb/mmirny/sg0106/wga_metrics_output/all_wga_metrics.tsv
+    jobid: 13
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/sg0106/wga_metrics_output/all_wga_metrics.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/sg0106/wga_metrics_output/RnDD_260601_3_RnDD-SRSLY_n0_wga_metrics.tsv, /media/genomed/DATA_15Tb/mmirny/sg0106/wga_metrics_output/RnDD_260601_1_RnDD-SRSLY_n0_wga_metrics.tsv
+    resources: tmpdir=/tmp
+
+[Fri Jun  5 15:10:23 2026]
+Finished job 13.
+19 of 23 steps (83%) done

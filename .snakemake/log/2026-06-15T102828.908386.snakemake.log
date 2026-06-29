@@ -1,0 +1,1480 @@
+Config file config.yaml is extended by additional config specified via the command line.
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 64
+Rules claiming more threads will be scaled down.
+Provided resources: mosdepth_lock=1
+Job stats:
+job                       count
+----------------------  -------
+adapter_dimers               18
+adapter_dimers_summary        1
+alignment                     1
+all                           1
+fastp                        18
+fastqc_filt_v2               18
+fastqc_raw                   18
+final_table                   1
+flagstat                     18
+flagstat_summary              1
+gc_content                    1
+insert_size                   1
+madp                          1
+multiqc_filt                  1
+multiqc_raw                   1
+wga_metrics                  18
+wga_summary                   1
+total                       119
+
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 64, '_nodes': 9223372036854775807}
+Ready jobs (54)
+Select jobs to execute...
+Selected jobs (2)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775805}
+
+[Mon Jun 15 10:28:29 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_1_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_1_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/PGTNG_260610_1_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/PGTNG_260610_1_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/PGTNG_260610_1_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/PGTNG_260610_1_RnDD-PTA_n0_fastp.html
+    log: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/PGTNG_260610_1_RnDD-PTA_n0_fastp.log
+    jobid: 40
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/PGTNG_260610_1_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/PGTNG_260610_1_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/PGTNG_260610_1_RnDD-PTA_n0_fastp.json
+    wildcards: sample=PGTNG_260610_1_RnDD-PTA_n0
+    threads: 32
+    resources: tmpdir=/tmp
+
+
+[Mon Jun 15 10:28:29 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_7_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_7_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/PGTNG_260610_7_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/PGTNG_260610_7_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/PGTNG_260610_7_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/PGTNG_260610_7_RnDD-PTA_n0_fastp.html
+    log: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/PGTNG_260610_7_RnDD-PTA_n0_fastp.log
+    jobid: 52
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/PGTNG_260610_7_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/PGTNG_260610_7_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/PGTNG_260610_7_RnDD-PTA_n0_R1_filt.fq.gz
+    wildcards: sample=PGTNG_260610_7_RnDD-PTA_n0
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:30:05 2026]
+Finished job 52.
+1 of 119 steps (1%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 32, '_nodes': 9223372036854775806}
+Ready jobs (53)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775805}
+
+[Mon Jun 15 10:30:05 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_13_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_13_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/PGTNG_260610_13_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/PGTNG_260610_13_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/PGTNG_260610_13_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/PGTNG_260610_13_RnDD-PTA_n0_fastp.html
+    log: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/PGTNG_260610_13_RnDD-PTA_n0_fastp.log
+    jobid: 28
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/PGTNG_260610_13_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/PGTNG_260610_13_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/PGTNG_260610_13_RnDD-PTA_n0_fastp.json
+    wildcards: sample=PGTNG_260610_13_RnDD-PTA_n0
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:30:07 2026]
+Finished job 40.
+2 of 119 steps (2%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 32, '_nodes': 9223372036854775806}
+Ready jobs (53)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775805}
+
+[Mon Jun 15 10:30:07 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_11_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_11_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/PGTNG_260610_11_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/PGTNG_260610_11_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/PGTNG_260610_11_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/PGTNG_260610_11_RnDD-PTA_n0_fastp.html
+    log: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/PGTNG_260610_11_RnDD-PTA_n0_fastp.log
+    jobid: 24
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/PGTNG_260610_11_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/PGTNG_260610_11_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/PGTNG_260610_11_RnDD-PTA_n0_R1_filt.fq.gz
+    wildcards: sample=PGTNG_260610_11_RnDD-PTA_n0
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:31:36 2026]
+Finished job 28.
+3 of 119 steps (3%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 32, '_nodes': 9223372036854775806}
+Ready jobs (53)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775805}
+
+[Mon Jun 15 10:31:36 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_4_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_4_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/PGTNG_260610_4_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/PGTNG_260610_4_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/PGTNG_260610_4_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/PGTNG_260610_4_RnDD-PTA_n0_fastp.html
+    log: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/PGTNG_260610_4_RnDD-PTA_n0_fastp.log
+    jobid: 46
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/PGTNG_260610_4_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/PGTNG_260610_4_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/PGTNG_260610_4_RnDD-PTA_n0_R2_filt.fq.gz
+    wildcards: sample=PGTNG_260610_4_RnDD-PTA_n0
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:31:46 2026]
+Finished job 24.
+4 of 119 steps (3%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 32, '_nodes': 9223372036854775806}
+Ready jobs (53)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775805}
+
+[Mon Jun 15 10:31:46 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_14_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_14_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/PGTNG_260610_14_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/PGTNG_260610_14_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/PGTNG_260610_14_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/PGTNG_260610_14_RnDD-PTA_n0_fastp.html
+    log: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/PGTNG_260610_14_RnDD-PTA_n0_fastp.log
+    jobid: 30
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/PGTNG_260610_14_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/PGTNG_260610_14_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/PGTNG_260610_14_RnDD-PTA_n0_R2_filt.fq.gz
+    wildcards: sample=PGTNG_260610_14_RnDD-PTA_n0
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:33:18 2026]
+Finished job 46.
+5 of 119 steps (4%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 32, '_nodes': 9223372036854775806}
+Ready jobs (53)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775805}
+
+[Mon Jun 15 10:33:18 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_17_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_17_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/PGTNG_260610_17_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/PGTNG_260610_17_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/PGTNG_260610_17_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/PGTNG_260610_17_RnDD-PTA_n0_fastp.html
+    log: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/PGTNG_260610_17_RnDD-PTA_n0_fastp.log
+    jobid: 36
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/PGTNG_260610_17_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/PGTNG_260610_17_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/PGTNG_260610_17_RnDD-PTA_n0_R1_filt.fq.gz
+    wildcards: sample=PGTNG_260610_17_RnDD-PTA_n0
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:33:34 2026]
+Finished job 30.
+6 of 119 steps (5%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 32, '_nodes': 9223372036854775806}
+Ready jobs (53)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775805}
+
+[Mon Jun 15 10:33:34 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_2_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_2_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/PGTNG_260610_2_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/PGTNG_260610_2_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/PGTNG_260610_2_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/PGTNG_260610_2_RnDD-PTA_n0_fastp.html
+    log: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/PGTNG_260610_2_RnDD-PTA_n0_fastp.log
+    jobid: 42
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/PGTNG_260610_2_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/PGTNG_260610_2_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/PGTNG_260610_2_RnDD-PTA_n0_R2_filt.fq.gz
+    wildcards: sample=PGTNG_260610_2_RnDD-PTA_n0
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:34:40 2026]
+Finished job 36.
+7 of 119 steps (6%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 32, '_nodes': 9223372036854775806}
+Ready jobs (53)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775805}
+
+[Mon Jun 15 10:34:40 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_5_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_5_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/PGTNG_260610_5_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/PGTNG_260610_5_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/PGTNG_260610_5_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/PGTNG_260610_5_RnDD-PTA_n0_fastp.html
+    log: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/PGTNG_260610_5_RnDD-PTA_n0_fastp.log
+    jobid: 48
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/PGTNG_260610_5_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/PGTNG_260610_5_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/PGTNG_260610_5_RnDD-PTA_n0_R2_filt.fq.gz
+    wildcards: sample=PGTNG_260610_5_RnDD-PTA_n0
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:35:16 2026]
+Finished job 42.
+8 of 119 steps (7%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 32, '_nodes': 9223372036854775806}
+Ready jobs (53)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775805}
+
+[Mon Jun 15 10:35:16 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_8_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_8_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/PGTNG_260610_8_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/PGTNG_260610_8_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/PGTNG_260610_8_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/PGTNG_260610_8_RnDD-PTA_n0_fastp.html
+    log: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/PGTNG_260610_8_RnDD-PTA_n0_fastp.log
+    jobid: 54
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/PGTNG_260610_8_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/PGTNG_260610_8_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/PGTNG_260610_8_RnDD-PTA_n0_R1_filt.fq.gz
+    wildcards: sample=PGTNG_260610_8_RnDD-PTA_n0
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:36:24 2026]
+Finished job 48.
+9 of 119 steps (8%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 32, '_nodes': 9223372036854775806}
+Ready jobs (53)
+Select jobs to execute...
+Selected jobs (2)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775804}
+
+[Mon Jun 15 10:36:24 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_14_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_14_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_14_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_14_RnDD-PTA_n0_R2_fastqc.html
+    jobid: 6
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_14_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_14_RnDD-PTA_n0_R2_fastqc.html
+    wildcards: sample=PGTNG_260610_14_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+
+[Mon Jun 15 10:36:24 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/PGTNG_260610_1_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/PGTNG_260610_1_RnDD-PTA_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_1_RnDD-PTA_n0.done
+    jobid: 39
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_1_RnDD-PTA_n0.done; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/PGTNG_260610_1_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/PGTNG_260610_1_RnDD-PTA_n0_R2_filt.fq.gz
+    wildcards: sample=PGTNG_260610_1_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:36:53 2026]
+Finished job 54.
+10 of 119 steps (8%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 32, '_nodes': 9223372036854775805}
+Ready jobs (52)
+Select jobs to execute...
+Selected jobs (2)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:36:53 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/PGTNG_260610_7_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/PGTNG_260610_7_RnDD-PTA_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_7_RnDD-PTA_n0.done
+    jobid: 51
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_7_RnDD-PTA_n0.done; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/PGTNG_260610_7_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/PGTNG_260610_7_RnDD-PTA_n0_R1_filt.fq.gz
+    wildcards: sample=PGTNG_260610_7_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+
+[Mon Jun 15 10:36:53 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_6_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_6_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_6_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_6_RnDD-PTA_n0_R2_fastqc.html
+    jobid: 16
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_6_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_6_RnDD-PTA_n0_R1_fastqc.html
+    wildcards: sample=PGTNG_260610_6_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_1_RnDD-PTA_n0.done.
+[Mon Jun 15 10:39:18 2026]
+Finished job 39.
+11 of 119 steps (9%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (50)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:39:18 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/PGTNG_260610_2_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/PGTNG_260610_2_RnDD-PTA_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_2_RnDD-PTA_n0.done
+    jobid: 41
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_2_RnDD-PTA_n0.done; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/PGTNG_260610_2_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/PGTNG_260610_2_RnDD-PTA_n0_R2_filt.fq.gz
+    wildcards: sample=PGTNG_260610_2_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_7_RnDD-PTA_n0.done.
+[Mon Jun 15 10:39:46 2026]
+Finished job 51.
+12 of 119 steps (10%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (49)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:39:46 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_6_RnDD-PTA_n0_L01_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_6_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_6_RnDD-PTA_n0.json
+    jobid: 113
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_6_RnDD-PTA_n0.log
+    wildcards: sample=PGTNG_260610_6_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:40:06 2026]
+Finished job 6.
+13 of 119 steps (11%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (48)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:40:06 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_17_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_17_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_17_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_17_RnDD-PTA_n0_R2_fastqc.html
+    jobid: 9
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_17_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_17_RnDD-PTA_n0_R1_fastqc.html
+    wildcards: sample=PGTNG_260610_17_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:40:11 2026]
+Finished job 16.
+14 of 119 steps (12%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (47)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:40:11 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/PGTNG_260610_8_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/PGTNG_260610_8_RnDD-PTA_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_8_RnDD-PTA_n0.done
+    jobid: 53
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_8_RnDD-PTA_n0.done; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/PGTNG_260610_8_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/PGTNG_260610_8_RnDD-PTA_n0_R2_filt.fq.gz
+    wildcards: sample=PGTNG_260610_8_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:40:41 2026]
+Finished job 113.
+15 of 119 steps (13%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (46)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:40:41 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_16_RnDD-PTA_n0_L01_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_16_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_16_RnDD-PTA_n0.json
+    jobid: 105
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_16_RnDD-PTA_n0.log
+    wildcards: sample=PGTNG_260610_16_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:41:29 2026]
+Finished job 105.
+16 of 119 steps (13%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (45)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:41:29 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_13_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_13_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_13_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_13_RnDD-PTA_n0_R2_fastqc.html
+    jobid: 5
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_13_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_13_RnDD-PTA_n0_R2_fastqc.html
+    wildcards: sample=PGTNG_260610_13_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_2_RnDD-PTA_n0.done.
+[Mon Jun 15 10:42:01 2026]
+Finished job 41.
+17 of 119 steps (14%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (44)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:42:01 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_18_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_18_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_18_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_18_RnDD-PTA_n0_R2_fastqc.html
+    jobid: 10
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_18_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_18_RnDD-PTA_n0_R1_fastqc.html
+    wildcards: sample=PGTNG_260610_18_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:42:44 2026]
+Finished job 9.
+18 of 119 steps (15%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (43)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:42:44 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_5_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_5_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_5_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_5_RnDD-PTA_n0_R2_fastqc.html
+    jobid: 15
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_5_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_5_RnDD-PTA_n0_R1_fastqc.html
+    wildcards: sample=PGTNG_260610_5_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_8_RnDD-PTA_n0.done.
+[Mon Jun 15 10:43:05 2026]
+Finished job 53.
+19 of 119 steps (16%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (42)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:43:05 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_5_RnDD-PTA_n0_L01_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_5_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_5_RnDD-PTA_n0.json
+    jobid: 112
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_5_RnDD-PTA_n0.log
+    wildcards: sample=PGTNG_260610_5_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:44:03 2026]
+Finished job 112.
+20 of 119 steps (17%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (41)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:44:03 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_1_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_1_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_1_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_1_RnDD-PTA_n0_R2_fastqc.html
+    jobid: 11
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_1_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_1_RnDD-PTA_n0_R1_fastqc.html
+    wildcards: sample=PGTNG_260610_1_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:44:32 2026]
+Finished job 5.
+21 of 119 steps (18%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (40)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:44:32 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_10_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_10_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_10_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_10_RnDD-PTA_n0_R2_fastqc.html
+    jobid: 2
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_10_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_10_RnDD-PTA_n0_R2_fastqc.html
+    wildcards: sample=PGTNG_260610_10_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:44:47 2026]
+Finished job 10.
+22 of 119 steps (18%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (39)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:44:47 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/PGTNG_260610_5_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/PGTNG_260610_5_RnDD-PTA_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_5_RnDD-PTA_n0.done
+    jobid: 47
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_5_RnDD-PTA_n0.done; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/PGTNG_260610_5_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/PGTNG_260610_5_RnDD-PTA_n0_R2_filt.fq.gz
+    wildcards: sample=PGTNG_260610_5_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:46:19 2026]
+Finished job 15.
+23 of 119 steps (19%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (38)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:46:19 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_17_RnDD-PTA_n0_L01_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_17_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_17_RnDD-PTA_n0.json
+    jobid: 106
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_17_RnDD-PTA_n0.log
+    wildcards: sample=PGTNG_260610_17_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:47:06 2026]
+Finished job 106.
+24 of 119 steps (20%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (37)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:47:06 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_13_RnDD-PTA_n0_L01_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_13_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_13_RnDD-PTA_n0.json
+    jobid: 102
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_13_RnDD-PTA_n0.log
+    wildcards: sample=PGTNG_260610_13_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:47:20 2026]
+Finished job 11.
+25 of 119 steps (21%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (36)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:47:20 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_18_RnDD-PTA_n0_L01_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_18_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_18_RnDD-PTA_n0.json
+    jobid: 107
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_18_RnDD-PTA_n0.log
+    wildcards: sample=PGTNG_260610_18_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:47:46 2026]
+Finished job 2.
+26 of 119 steps (22%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (35)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:47:46 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/PGTNG_260610_17_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/PGTNG_260610_17_RnDD-PTA_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_17_RnDD-PTA_n0.done
+    jobid: 35
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_17_RnDD-PTA_n0.done; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/PGTNG_260610_17_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/PGTNG_260610_17_RnDD-PTA_n0_R1_filt.fq.gz
+    wildcards: sample=PGTNG_260610_17_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_5_RnDD-PTA_n0.done.
+[Mon Jun 15 10:47:55 2026]
+Finished job 47.
+27 of 119 steps (23%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (34)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:47:55 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_7_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_7_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_7_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_7_RnDD-PTA_n0_R2_fastqc.html
+    jobid: 17
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_7_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_7_RnDD-PTA_n0_R1_fastqc.html
+    wildcards: sample=PGTNG_260610_7_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:47:55 2026]
+Finished job 102.
+28 of 119 steps (24%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (33)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:47:55 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_9_RnDD-PTA_n0_L01_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_9_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_9_RnDD-PTA_n0.json
+    jobid: 116
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_9_RnDD-PTA_n0.log
+    wildcards: sample=PGTNG_260610_9_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:48:09 2026]
+Finished job 107.
+29 of 119 steps (24%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (32)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:48:09 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_12_RnDD-PTA_n0_L01_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_12_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_12_RnDD-PTA_n0.json
+    jobid: 101
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_12_RnDD-PTA_n0.log
+    wildcards: sample=PGTNG_260610_12_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:48:54 2026]
+Finished job 101.
+30 of 119 steps (25%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (31)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:48:54 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_14_RnDD-PTA_n0_L01_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_14_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_14_RnDD-PTA_n0.json
+    jobid: 103
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_14_RnDD-PTA_n0.log
+    wildcards: sample=PGTNG_260610_14_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:48:58 2026]
+Finished job 116.
+31 of 119 steps (26%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (30)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:48:58 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/PGTNG_260610_11_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/PGTNG_260610_11_RnDD-PTA_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_11_RnDD-PTA_n0.done
+    jobid: 23
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_11_RnDD-PTA_n0.done; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/PGTNG_260610_11_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/PGTNG_260610_11_RnDD-PTA_n0_R1_filt.fq.gz
+    wildcards: sample=PGTNG_260610_11_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:49:54 2026]
+Finished job 103.
+32 of 119 steps (27%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (29)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:49:54 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/PGTNG_260610_14_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/PGTNG_260610_14_RnDD-PTA_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_14_RnDD-PTA_n0.done
+    jobid: 29
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_14_RnDD-PTA_n0.done; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/PGTNG_260610_14_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/PGTNG_260610_14_RnDD-PTA_n0_R2_filt.fq.gz
+    wildcards: sample=PGTNG_260610_14_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_17_RnDD-PTA_n0.done.
+[Mon Jun 15 10:50:17 2026]
+Finished job 35.
+33 of 119 steps (28%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (28)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:50:17 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_15_RnDD-PTA_n0_L01_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_15_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_15_RnDD-PTA_n0.json
+    jobid: 104
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_15_RnDD-PTA_n0.log
+    wildcards: sample=PGTNG_260610_15_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:51:02 2026]
+Finished job 17.
+34 of 119 steps (29%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (27)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:51:02 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_1_RnDD-PTA_n0_L01_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_1_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_1_RnDD-PTA_n0.json
+    jobid: 108
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_1_RnDD-PTA_n0.log
+    wildcards: sample=PGTNG_260610_1_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:51:02 2026]
+Finished job 104.
+35 of 119 steps (29%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (26)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:51:02 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_15_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_15_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_15_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_15_RnDD-PTA_n0_R2_fastqc.html
+    jobid: 7
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_15_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_15_RnDD-PTA_n0_R2_fastqc.html
+    wildcards: sample=PGTNG_260610_15_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_11_RnDD-PTA_n0.done.
+[Mon Jun 15 10:51:57 2026]
+Finished job 23.
+36 of 119 steps (30%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (25)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:51:57 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_2_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_2_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_2_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_2_RnDD-PTA_n0_R2_fastqc.html
+    jobid: 12
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_2_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_2_RnDD-PTA_n0_R2_fastqc.html
+    wildcards: sample=PGTNG_260610_2_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:51:58 2026]
+Finished job 108.
+37 of 119 steps (31%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (24)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:51:58 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_2_RnDD-PTA_n0_L01_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_2_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_2_RnDD-PTA_n0.json
+    jobid: 109
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_2_RnDD-PTA_n0.log
+    wildcards: sample=PGTNG_260610_2_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:52:53 2026]
+Finished job 109.
+38 of 119 steps (32%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (23)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:52:53 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/PGTNG_260610_13_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/PGTNG_260610_13_RnDD-PTA_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_13_RnDD-PTA_n0.done
+    jobid: 27
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_13_RnDD-PTA_n0.done; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/PGTNG_260610_13_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/PGTNG_260610_13_RnDD-PTA_n0_R2_filt.fq.gz
+    wildcards: sample=PGTNG_260610_13_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_14_RnDD-PTA_n0.done.
+[Mon Jun 15 10:53:22 2026]
+Finished job 29.
+39 of 119 steps (33%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (22)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:53:22 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/PGTNG_260610_4_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/PGTNG_260610_4_RnDD-PTA_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_4_RnDD-PTA_n0.done
+    jobid: 45
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_4_RnDD-PTA_n0.done; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/PGTNG_260610_4_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/PGTNG_260610_4_RnDD-PTA_n0_R2_filt.fq.gz
+    wildcards: sample=PGTNG_260610_4_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:53:59 2026]
+Finished job 7.
+40 of 119 steps (34%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (21)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:53:59 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_3_RnDD-PTA_n0_L01_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_3_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_3_RnDD-PTA_n0.json
+    jobid: 110
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_3_RnDD-PTA_n0.log
+    wildcards: sample=PGTNG_260610_3_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:54:36 2026]
+Finished job 110.
+41 of 119 steps (34%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (20)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:54:36 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_11_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_11_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_11_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_11_RnDD-PTA_n0_R2_fastqc.html
+    jobid: 3
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_11_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_11_RnDD-PTA_n0_R1_fastqc.html
+    wildcards: sample=PGTNG_260610_11_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:54:55 2026]
+Finished job 12.
+42 of 119 steps (35%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (19)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:54:55 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_16_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_16_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_16_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_16_RnDD-PTA_n0_R2_fastqc.html
+    jobid: 8
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_16_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_16_RnDD-PTA_n0_R2_fastqc.html
+    wildcards: sample=PGTNG_260610_16_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_13_RnDD-PTA_n0.done.
+[Mon Jun 15 10:55:48 2026]
+Finished job 27.
+43 of 119 steps (36%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (18)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:55:48 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_11_RnDD-PTA_n0_L01_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_11_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_11_RnDD-PTA_n0.json
+    jobid: 100
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_11_RnDD-PTA_n0.log
+    wildcards: sample=PGTNG_260610_11_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_4_RnDD-PTA_n0.done.
+[Mon Jun 15 10:56:42 2026]
+Finished job 45.
+44 of 119 steps (37%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (17)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:56:42 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_4_RnDD-PTA_n0_L01_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_4_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_4_RnDD-PTA_n0.json
+    jobid: 111
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_4_RnDD-PTA_n0.log
+    wildcards: sample=PGTNG_260610_4_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:56:44 2026]
+Finished job 100.
+45 of 119 steps (38%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (16)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:56:44 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_7_RnDD-PTA_n0_L01_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_7_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_7_RnDD-PTA_n0.json
+    jobid: 114
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_7_RnDD-PTA_n0.log
+    wildcards: sample=PGTNG_260610_7_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:57:37 2026]
+Finished job 114.
+46 of 119 steps (39%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (15)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:57:37 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_10_RnDD-PTA_n0_L01_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_10_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_10_RnDD-PTA_n0.json
+    jobid: 99
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_10_RnDD-PTA_n0.log
+    wildcards: sample=PGTNG_260610_10_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:57:38 2026]
+Finished job 8.
+47 of 119 steps (39%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (14)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:57:38 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_4_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_4_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_4_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_4_RnDD-PTA_n0_R2_fastqc.html
+    jobid: 14
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_4_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_4_RnDD-PTA_n0_R2_fastqc.html
+    wildcards: sample=PGTNG_260610_4_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:57:39 2026]
+Finished job 111.
+48 of 119 steps (40%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (13)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:57:39 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_9_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_9_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_9_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_9_RnDD-PTA_n0_R2_fastqc.html
+    jobid: 19
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_9_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_9_RnDD-PTA_n0_R2_fastqc.html
+    wildcards: sample=PGTNG_260610_9_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:57:47 2026]
+Finished job 3.
+49 of 119 steps (41%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (12)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:57:47 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_12_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_12_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_12_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_12_RnDD-PTA_n0_R2_fastqc.html
+    jobid: 4
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_12_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_12_RnDD-PTA_n0_R1_fastqc.html
+    wildcards: sample=PGTNG_260610_12_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 10:58:31 2026]
+Finished job 99.
+50 of 119 steps (42%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (11)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 10:58:31 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_3_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_3_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_3_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_3_RnDD-PTA_n0_R2_fastqc.html
+    jobid: 13
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_3_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_3_RnDD-PTA_n0_R2_fastqc.html
+    wildcards: sample=PGTNG_260610_3_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 11:00:23 2026]
+Finished job 4.
+51 of 119 steps (43%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (10)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 11:00:23 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_8_RnDD-PTA_n0_L01_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_8_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_8_RnDD-PTA_n0.json
+    jobid: 115
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_8_RnDD-PTA_n0.log
+    wildcards: sample=PGTNG_260610_8_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 11:00:51 2026]
+Finished job 13.
+52 of 119 steps (44%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (9)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775803}
+
+[Mon Jun 15 11:00:51 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_8_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_8_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_8_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_8_RnDD-PTA_n0_R2_fastqc.html
+    jobid: 18
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_8_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_8_RnDD-PTA_n0_R1_fastqc.html
+    wildcards: sample=PGTNG_260610_8_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 11:01:06 2026]
+Finished job 14.
+53 of 119 steps (45%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+Ready jobs (8)
+Select jobs to execute...
+Selected jobs (0)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775804}
+[Mon Jun 15 11:01:16 2026]
+Finished job 19.
+54 of 119 steps (45%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 32, '_nodes': 9223372036854775805}
+Ready jobs (8)
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775804}
+
+[Mon Jun 15 11:01:16 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_6_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_6_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/PGTNG_260610_6_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/PGTNG_260610_6_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/PGTNG_260610_6_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/PGTNG_260610_6_RnDD-PTA_n0_fastp.html
+    log: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/PGTNG_260610_6_RnDD-PTA_n0_fastp.log
+    jobid: 50
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/PGTNG_260610_6_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/PGTNG_260610_6_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/PGTNG_260610_6_RnDD-PTA_n0_R2_filt.fq.gz
+    wildcards: sample=PGTNG_260610_6_RnDD-PTA_n0
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 11:01:18 2026]
+Finished job 115.
+55 of 119 steps (46%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775805}
+Ready jobs (8)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 15, '_nodes': 9223372036854775804}
+
+[Mon Jun 15 11:01:18 2026]
+rule adapter_dimers_summary:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_10_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_11_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_12_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_13_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_14_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_15_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_16_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_17_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_18_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_1_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_2_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_3_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_4_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_5_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_6_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_7_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_8_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_9_RnDD-PTA_n0.log
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/adapter_dimers_summary.tsv
+    jobid: 98
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/adapter_dimers_summary.tsv; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_10_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_14_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_9_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_12_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_16_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_5_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_18_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_6_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_13_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_4_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_2_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_8_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_3_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_15_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_17_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_7_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_1_RnDD-PTA_n0.log, /media/genomed/DATA_15Tb/mmirny/PTA260610/adapter_dimers_output/PGTNG_260610_11_RnDD-PTA_n0.log
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 11:01:19 2026]
+Finished job 98.
+56 of 119 steps (47%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775805}
+Ready jobs (7)
+Select jobs to execute...
+Selected jobs (0)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775805}
+[Mon Jun 15 11:02:54 2026]
+Finished job 50.
+57 of 119 steps (48%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 48, '_nodes': 9223372036854775806}
+Ready jobs (8)
+Selected jobs (2)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775804}
+
+[Mon Jun 15 11:02:54 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/PGTNG_260610_6_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/PGTNG_260610_6_RnDD-PTA_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_6_RnDD-PTA_n0.done
+    jobid: 49
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_6_RnDD-PTA_n0.done; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/PGTNG_260610_6_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/PGTNG_260610_6_RnDD-PTA_n0_R2_filt.fq.gz
+    wildcards: sample=PGTNG_260610_6_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+
+[Mon Jun 15 11:02:54 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_3_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_3_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/PGTNG_260610_3_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/PGTNG_260610_3_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/PGTNG_260610_3_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/PGTNG_260610_3_RnDD-PTA_n0_fastp.html
+    log: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/PGTNG_260610_3_RnDD-PTA_n0_fastp.log
+    jobid: 44
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/PGTNG_260610_3_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/PGTNG_260610_3_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/PGTNG_260610_3_RnDD-PTA_n0_fastp.json
+    wildcards: sample=PGTNG_260610_3_RnDD-PTA_n0
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 11:03:54 2026]
+Finished job 18.
+58 of 119 steps (49%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775805}
+Ready jobs (7)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 15, '_nodes': 9223372036854775804}
+
+[Mon Jun 15 11:03:54 2026]
+rule multiqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_10_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_11_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_12_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_13_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_14_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_15_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_16_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_17_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_18_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_1_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_2_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_3_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_4_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_5_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_6_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_7_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_8_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_9_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_10_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_11_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_12_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_13_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_14_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_15_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_16_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_17_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_18_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_1_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_2_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_3_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_4_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_5_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_6_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_7_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_8_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_9_RnDD-PTA_n0_R2_fastqc.html
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/multiqc/multiqc_raw.html
+    jobid: 1
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/multiqc/multiqc_raw.html; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_4_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_15_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_5_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_11_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_14_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_10_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_11_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_17_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_1_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_7_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_17_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_14_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_4_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_18_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_2_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_6_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_9_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_9_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_13_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_12_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_18_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_7_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_10_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_16_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_15_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_1_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_3_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_12_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_6_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_2_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_8_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_3_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_8_RnDD-PTA_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_5_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_13_RnDD-PTA_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_raw/PGTNG_260610_16_RnDD-PTA_n0_R2_fastqc.html
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 11:03:58 2026]
+Finished job 1.
+59 of 119 steps (50%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775805}
+Ready jobs (6)
+Select jobs to execute...
+Selected jobs (0)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775805}
+[Mon Jun 15 11:04:03 2026]
+Finished job 44.
+60 of 119 steps (50%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 48, '_nodes': 9223372036854775806}
+Ready jobs (7)
+Selected jobs (2)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775804}
+
+[Mon Jun 15 11:04:03 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/PGTNG_260610_3_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/PGTNG_260610_3_RnDD-PTA_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_3_RnDD-PTA_n0.done
+    jobid: 43
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_3_RnDD-PTA_n0.done; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/PGTNG_260610_3_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/PGTNG_260610_3_RnDD-PTA_n0_R1_filt.fq.gz
+    wildcards: sample=PGTNG_260610_3_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+
+[Mon Jun 15 11:04:03 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_18_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_18_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/PGTNG_260610_18_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/PGTNG_260610_18_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/PGTNG_260610_18_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/PGTNG_260610_18_RnDD-PTA_n0_fastp.html
+    log: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/PGTNG_260610_18_RnDD-PTA_n0_fastp.log
+    jobid: 38
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/PGTNG_260610_18_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/PGTNG_260610_18_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/PGTNG_260610_18_RnDD-PTA_n0_fastp.json
+    wildcards: sample=PGTNG_260610_18_RnDD-PTA_n0
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 11:05:28 2026]
+Finished job 38.
+61 of 119 steps (51%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 32, '_nodes': 9223372036854775805}
+Ready jobs (6)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775804}
+
+[Mon Jun 15 11:05:28 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_15_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_15_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/PGTNG_260610_15_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/PGTNG_260610_15_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/PGTNG_260610_15_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/PGTNG_260610_15_RnDD-PTA_n0_fastp.html
+    log: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/PGTNG_260610_15_RnDD-PTA_n0_fastp.log
+    jobid: 32
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/PGTNG_260610_15_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/PGTNG_260610_15_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/PGTNG_260610_15_RnDD-PTA_n0_R1_filt.fq.gz
+    wildcards: sample=PGTNG_260610_15_RnDD-PTA_n0
+    threads: 32
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_6_RnDD-PTA_n0.done.
+[Mon Jun 15 11:05:50 2026]
+Finished job 49.
+62 of 119 steps (52%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775805}
+Ready jobs (5)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775804}
+
+[Mon Jun 15 11:05:50 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/PGTNG_260610_18_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/PGTNG_260610_18_RnDD-PTA_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_18_RnDD-PTA_n0.done
+    jobid: 37
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_18_RnDD-PTA_n0.done; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/PGTNG_260610_18_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/PGTNG_260610_18_RnDD-PTA_n0_R2_filt.fq.gz
+    wildcards: sample=PGTNG_260610_18_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_3_RnDD-PTA_n0.done.
+[Mon Jun 15 11:06:08 2026]
+Finished job 43.
+63 of 119 steps (53%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775805}
+Ready jobs (4)
+Select jobs to execute...
+Selected jobs (0)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775805}
+[Mon Jun 15 11:06:52 2026]
+Finished job 32.
+64 of 119 steps (54%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 48, '_nodes': 9223372036854775806}
+Ready jobs (5)
+Selected jobs (2)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775804}
+
+[Mon Jun 15 11:06:52 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/PGTNG_260610_15_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/PGTNG_260610_15_RnDD-PTA_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_15_RnDD-PTA_n0.done
+    jobid: 31
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_15_RnDD-PTA_n0.done; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/PGTNG_260610_15_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/PGTNG_260610_15_RnDD-PTA_n0_R1_filt.fq.gz
+    wildcards: sample=PGTNG_260610_15_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+
+[Mon Jun 15 11:06:52 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_9_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_9_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/PGTNG_260610_9_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/PGTNG_260610_9_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/PGTNG_260610_9_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/PGTNG_260610_9_RnDD-PTA_n0_fastp.html
+    log: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/PGTNG_260610_9_RnDD-PTA_n0_fastp.log
+    jobid: 56
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/PGTNG_260610_9_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/PGTNG_260610_9_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/PGTNG_260610_9_RnDD-PTA_n0_R2_filt.fq.gz
+    wildcards: sample=PGTNG_260610_9_RnDD-PTA_n0
+    threads: 32
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_18_RnDD-PTA_n0.done.
+[Mon Jun 15 11:08:21 2026]
+Finished job 37.
+65 of 119 steps (55%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775805}
+Ready jobs (3)
+Select jobs to execute...
+Selected jobs (0)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775805}
+[Mon Jun 15 11:08:44 2026]
+Finished job 56.
+66 of 119 steps (55%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 48, '_nodes': 9223372036854775806}
+Ready jobs (4)
+Selected jobs (2)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775804}
+
+[Mon Jun 15 11:08:44 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/PGTNG_260610_9_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/PGTNG_260610_9_RnDD-PTA_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_9_RnDD-PTA_n0.done
+    jobid: 55
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_9_RnDD-PTA_n0.done; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/PGTNG_260610_9_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/PGTNG_260610_9_RnDD-PTA_n0_R2_filt.fq.gz
+    wildcards: sample=PGTNG_260610_9_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+
+[Mon Jun 15 11:08:44 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_16_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_16_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/PGTNG_260610_16_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/PGTNG_260610_16_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/PGTNG_260610_16_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/PGTNG_260610_16_RnDD-PTA_n0_fastp.html
+    log: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/PGTNG_260610_16_RnDD-PTA_n0_fastp.log
+    jobid: 34
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/PGTNG_260610_16_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/PGTNG_260610_16_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/PGTNG_260610_16_RnDD-PTA_n0_fastp.json
+    wildcards: sample=PGTNG_260610_16_RnDD-PTA_n0
+    threads: 32
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_15_RnDD-PTA_n0.done.
+[Mon Jun 15 11:09:30 2026]
+Finished job 31.
+67 of 119 steps (56%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775805}
+Ready jobs (2)
+Select jobs to execute...
+Selected jobs (0)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775805}
+[Mon Jun 15 11:10:17 2026]
+Finished job 34.
+68 of 119 steps (57%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 48, '_nodes': 9223372036854775806}
+Ready jobs (3)
+Selected jobs (2)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775804}
+
+[Mon Jun 15 11:10:17 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/PGTNG_260610_16_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/PGTNG_260610_16_RnDD-PTA_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_16_RnDD-PTA_n0.done
+    jobid: 33
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_16_RnDD-PTA_n0.done; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/PGTNG_260610_16_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/PGTNG_260610_16_RnDD-PTA_n0_R2_filt.fq.gz
+    wildcards: sample=PGTNG_260610_16_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+
+[Mon Jun 15 11:10:17 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_12_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_12_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/PGTNG_260610_12_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/PGTNG_260610_12_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/PGTNG_260610_12_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/PGTNG_260610_12_RnDD-PTA_n0_fastp.html
+    log: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/PGTNG_260610_12_RnDD-PTA_n0_fastp.log
+    jobid: 26
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/PGTNG_260610_12_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/PGTNG_260610_12_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/PGTNG_260610_12_RnDD-PTA_n0_R1_filt.fq.gz
+    wildcards: sample=PGTNG_260610_12_RnDD-PTA_n0
+    threads: 32
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 11:11:39 2026]
+Finished job 26.
+69 of 119 steps (58%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 32, '_nodes': 9223372036854775805}
+Ready jobs (2)
+Select jobs to execute...
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775804}
+
+[Mon Jun 15 11:11:39 2026]
+rule fastp:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_10_RnDD-PTA_n0_L01_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/202606102049_A_PGTNG_PTA_100626_PGTNG_260610_10_RnDD-PTA_n0_L01_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/PGTNG_260610_10_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/PGTNG_260610_10_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/PGTNG_260610_10_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/PGTNG_260610_10_RnDD-PTA_n0_fastp.html
+    log: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/PGTNG_260610_10_RnDD-PTA_n0_fastp.log
+    jobid: 22
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/PGTNG_260610_10_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/PGTNG_260610_10_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/PGTNG_260610_10_RnDD-PTA_n0_R1_filt.fq.gz
+    wildcards: sample=PGTNG_260610_10_RnDD-PTA_n0
+    threads: 32
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_9_RnDD-PTA_n0.done.
+[Mon Jun 15 11:12:12 2026]
+Finished job 55.
+70 of 119 steps (59%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 16, '_nodes': 9223372036854775805}
+Ready jobs (1)
+Select jobs to execute...
+Using greedy selector because only single job has to be scheduled.
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775804}
+
+[Mon Jun 15 11:12:12 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/PGTNG_260610_12_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/PGTNG_260610_12_RnDD-PTA_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_12_RnDD-PTA_n0.done
+    jobid: 25
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_12_RnDD-PTA_n0.done; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/PGTNG_260610_12_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/PGTNG_260610_12_RnDD-PTA_n0_R1_filt.fq.gz
+    wildcards: sample=PGTNG_260610_12_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_16_RnDD-PTA_n0.done.
+[Mon Jun 15 11:12:49 2026]
+Finished job 33.
+71 of 119 steps (60%) done
+[Mon Jun 15 11:13:17 2026]
+Finished job 22.
+72 of 119 steps (61%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 48, '_nodes': 9223372036854775806}
+Ready jobs (2)
+Select jobs to execute...
+Selected jobs (2)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 0, '_nodes': 9223372036854775804}
+
+[Mon Jun 15 11:13:17 2026]
+rule alignment:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/PGTNG_260610_10_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/PGTNG_260610_11_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/PGTNG_260610_12_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/PGTNG_260610_13_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/PGTNG_260610_14_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/PGTNG_260610_15_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/PGTNG_260610_16_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/PGTNG_260610_17_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/PGTNG_260610_18_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/PGTNG_260610_1_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/PGTNG_260610_2_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/PGTNG_260610_3_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/PGTNG_260610_4_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/PGTNG_260610_5_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/PGTNG_260610_6_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/PGTNG_260610_7_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/PGTNG_260610_8_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/PGTNG_260610_9_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/PGTNG_260610_10_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/PGTNG_260610_11_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/PGTNG_260610_12_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/PGTNG_260610_13_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/PGTNG_260610_14_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/PGTNG_260610_15_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/PGTNG_260610_16_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/PGTNG_260610_17_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/PGTNG_260610_18_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/PGTNG_260610_1_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/PGTNG_260610_2_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/PGTNG_260610_3_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/PGTNG_260610_4_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/PGTNG_260610_5_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/PGTNG_260610_6_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/PGTNG_260610_7_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/PGTNG_260610_8_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/PGTNG_260610_9_RnDD-PTA_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_10_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_11_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_12_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_13_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_14_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_15_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_16_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_17_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_18_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_1_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_2_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_3_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_4_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_5_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_6_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_7_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_8_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_9_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_10_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_11_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_12_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_13_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_14_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_15_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_16_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_17_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_18_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_1_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_2_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_3_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_4_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_5_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_6_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_7_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_8_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_9_RnDD-PTA_n0.bam.bai
+    jobid: 57
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_16_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_14_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_13_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_18_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_15_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_6_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_10_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_14_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_5_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_4_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_2_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_6_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_3_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_16_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_2_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_3_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_18_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_7_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_8_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_17_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_9_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_9_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_12_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_10_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_5_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_17_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_7_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_8_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_1_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_12_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_1_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_15_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_11_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_11_RnDD-PTA_n0.bam, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_4_RnDD-PTA_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/PTA260610/bam_output/PGTNG_260610_13_RnDD-PTA_n0.bam.bai; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/PGTNG_260610_16_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/PGTNG_260610_14_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/PGTNG_260610_2_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/PGTNG_260610_3_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/PGTNG_260610_12_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/PGTNG_260610_4_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/PGTNG_260610_6_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/PGTNG_260610_15_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/PGTNG_260610_18_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/PGTNG_260610_7_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/PGTNG_260610_11_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/PGTNG_260610_5_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/PGTNG_260610_9_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/PGTNG_260610_1_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/PGTNG_260610_14_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/PGTNG_260610_16_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/PGTNG_260610_6_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/PGTNG_260610_9_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/PGTNG_260610_3_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/PGTNG_260610_8_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/PGTNG_260610_1_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/PGTNG_260610_4_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/PGTNG_260610_17_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/PGTNG_260610_8_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/PGTNG_260610_17_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/PGTNG_260610_10_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/PGTNG_260610_7_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/PGTNG_260610_5_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/PGTNG_260610_13_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/PGTNG_260610_15_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/PGTNG_260610_2_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/PGTNG_260610_10_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/PGTNG_260610_13_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/PGTNG_260610_18_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/PGTNG_260610_12_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/PGTNG_260610_11_RnDD-PTA_n0_R2_filt.fq.gz
+    threads: 32
+    resources: tmpdir=/tmp
+
+
+[Mon Jun 15 11:13:17 2026]
+rule fastqc_filt_v2:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/PGTNG_260610_10_RnDD-PTA_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/PGTNG_260610_10_RnDD-PTA_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_10_RnDD-PTA_n0.done
+    jobid: 21
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_10_RnDD-PTA_n0.done; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/PGTNG_260610_10_RnDD-PTA_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/PGTNG_260610_10_RnDD-PTA_n0_R1_filt.fq.gz
+    wildcards: sample=PGTNG_260610_10_RnDD-PTA_n0
+    threads: 16
+    resources: tmpdir=/tmp
+
+Touching output file /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_12_RnDD-PTA_n0.done.
+[Mon Jun 15 11:14:49 2026]
+Finished job 25.
+73 of 119 steps (61%) done
+Touching output file /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_10_RnDD-PTA_n0.done.
+[Mon Jun 15 11:16:13 2026]
+Finished job 21.
+74 of 119 steps (62%) done
+Resources before job selection: {'mosdepth_lock': 1, '_cores': 32, '_nodes': 9223372036854775806}
+Ready jobs (1)
+Select jobs to execute...
+Using greedy selector because only single job has to be scheduled.
+Selected jobs (1)
+Resources after job selection: {'mosdepth_lock': 1, '_cores': 31, '_nodes': 9223372036854775805}
+
+[Mon Jun 15 11:16:13 2026]
+rule multiqc_filt:
+    input: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_10_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_11_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_12_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_13_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_14_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_15_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_16_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_17_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_18_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_1_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_2_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_3_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_4_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_5_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_6_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_7_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_8_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_9_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/PGTNG_260610_10_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/PGTNG_260610_11_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/PGTNG_260610_12_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/PGTNG_260610_13_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/PGTNG_260610_14_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/PGTNG_260610_15_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/PGTNG_260610_16_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/PGTNG_260610_17_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/PGTNG_260610_18_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/PGTNG_260610_1_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/PGTNG_260610_2_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/PGTNG_260610_3_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/PGTNG_260610_4_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/PGTNG_260610_5_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/PGTNG_260610_6_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/PGTNG_260610_7_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/PGTNG_260610_8_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/PGTNG_260610_9_RnDD-PTA_n0_fastp.json
+    output: /media/genomed/DATA_15Tb/mmirny/PTA260610/multiqc/multiqc_filt.html
+    jobid: 20
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/PTA260610/multiqc/multiqc_filt.html; Input files updated by another job: /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_16_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_5_RnDD-PTA_n0/PGTNG_260610_5_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_10_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_12_RnDD-PTA_n0/PGTNG_260610_12_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_14_RnDD-PTA_n0/PGTNG_260610_14_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_10_RnDD-PTA_n0/PGTNG_260610_10_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_11_RnDD-PTA_n0/PGTNG_260610_11_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_1_RnDD-PTA_n0/PGTNG_260610_1_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_3_RnDD-PTA_n0/PGTNG_260610_3_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_14_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_2_RnDD-PTA_n0/PGTNG_260610_2_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_6_RnDD-PTA_n0/PGTNG_260610_6_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_8_RnDD-PTA_n0/PGTNG_260610_8_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_15_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_7_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_9_RnDD-PTA_n0/PGTNG_260610_9_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_3_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_9_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_1_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_18_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_15_RnDD-PTA_n0/PGTNG_260610_15_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_17_RnDD-PTA_n0/PGTNG_260610_17_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_11_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_5_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_8_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_4_RnDD-PTA_n0/PGTNG_260610_4_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_2_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_7_RnDD-PTA_n0/PGTNG_260610_7_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_12_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_4_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_16_RnDD-PTA_n0/PGTNG_260610_16_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_17_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_18_RnDD-PTA_n0/PGTNG_260610_18_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_6_RnDD-PTA_n0.done, /media/genomed/DATA_15Tb/mmirny/PTA260610/PGTNG_260610_13_RnDD-PTA_n0/PGTNG_260610_13_RnDD-PTA_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/PTA260610/fastqc_filt/.PGTNG_260610_13_RnDD-PTA_n0.done
+    resources: tmpdir=/tmp
+
+[Mon Jun 15 11:16:21 2026]
+Finished job 20.
+75 of 119 steps (63%) done
+Terminating processes on user request, this might take some time.

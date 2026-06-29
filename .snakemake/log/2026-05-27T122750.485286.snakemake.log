@@ -1,0 +1,83 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 64
+Rules claiming more threads will be scaled down.
+Provided resources: mosdepth_lock=1
+Job stats:
+job                 count
+----------------  -------
+alignment               1
+all                     1
+final_table             1
+flagstat                2
+flagstat_summary        1
+insert_size             1
+madp                    1
+multiqc_filt            1
+multiqc_raw             1
+wga_metrics             2
+wga_summary             1
+total                  13
+
+Select jobs to execute...
+
+[Wed May 27 12:27:51 2026]
+rule alignment:
+    input: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/RnDD_260518_1_RnD-SRSLY_n0/RnDD_260518_1_RnD-SRSLY_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/RnDD_260518_2_RnD-SRSLY_n0/RnDD_260518_2_RnD-SRSLY_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/RnDD_260518_1_RnD-SRSLY_n0/RnDD_260518_1_RnD-SRSLY_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/RnDD_260518_2_RnD-SRSLY_n0/RnDD_260518_2_RnD-SRSLY_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam.bai
+    jobid: 9
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam.bai
+    threads: 32
+    resources: tmpdir=/tmp
+
+
+        cd /media/genomed/DATA_15Tb/mmirny/SRSLY260518
+        bash ./scripts/run_alignment_4run_names.sh /media/genomed/DATA_15Tb/SPET/REF/ucsc.hg38.fa 32
+        
+
+[Wed May 27 12:27:51 2026]
+rule multiqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/fastqc_raw/RnDD_260518_1_RnD-SRSLY_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/fastqc_raw/RnDD_260518_2_RnD-SRSLY_n0_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/fastqc_raw/RnDD_260518_1_RnD-SRSLY_n0_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/fastqc_raw/RnDD_260518_2_RnD-SRSLY_n0_R2_fastqc.html
+    output: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/multiqc/multiqc_raw.html
+    jobid: 1
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/multiqc/multiqc_raw.html
+    resources: tmpdir=/tmp
+
+
+        mkdir -p /media/genomed/DATA_15Tb/mmirny/SRSLY260518/multiqc
+        multiqc -n multiqc_raw -o /media/genomed/DATA_15Tb/mmirny/SRSLY260518/multiqc /media/genomed/DATA_15Tb/mmirny/SRSLY260518/fastqc_raw
+        
+
+[Wed May 27 12:27:51 2026]
+rule multiqc_filt:
+    input: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/fastqc_filt/.RnDD_260518_1_RnD-SRSLY_n0.done, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/fastqc_filt/.RnDD_260518_2_RnD-SRSLY_n0.done, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/RnDD_260518_1_RnD-SRSLY_n0/RnDD_260518_1_RnD-SRSLY_n0_fastp.json, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/RnDD_260518_2_RnD-SRSLY_n0/RnDD_260518_2_RnD-SRSLY_n0_fastp.json
+    output: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/multiqc/multiqc_filt.html
+    jobid: 4
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/multiqc/multiqc_filt.html
+    resources: tmpdir=/tmp
+
+
+        mkdir -p /media/genomed/DATA_15Tb/mmirny/SRSLY260518/multiqc
+        multiqc -n multiqc_filt -o /media/genomed/DATA_15Tb/mmirny/SRSLY260518/multiqc             /media/genomed/DATA_15Tb/mmirny/SRSLY260518/fastqc_filt /media/genomed/DATA_15Tb/mmirny/SRSLY260518
+        
+[Wed May 27 12:27:51 2026]
+Error in rule alignment:
+    jobid: 9
+    input: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/RnDD_260518_1_RnD-SRSLY_n0/RnDD_260518_1_RnD-SRSLY_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/RnDD_260518_2_RnD-SRSLY_n0/RnDD_260518_2_RnD-SRSLY_n0_R1_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/RnDD_260518_1_RnD-SRSLY_n0/RnDD_260518_1_RnD-SRSLY_n0_R2_filt.fq.gz, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/RnDD_260518_2_RnD-SRSLY_n0/RnDD_260518_2_RnD-SRSLY_n0_R2_filt.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam.bai, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_2_RnD-SRSLY_n0.bam.bai
+    shell:
+        
+        cd /media/genomed/DATA_15Tb/mmirny/SRSLY260518
+        bash ./scripts/run_alignment_4run_names.sh /media/genomed/DATA_15Tb/SPET/REF/ucsc.hg38.fa 32
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+[Wed May 27 12:27:54 2026]
+Finished job 1.
+1 of 13 steps (8%) done
+[Wed May 27 12:27:54 2026]
+Finished job 4.
+2 of 13 steps (15%) done
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look above for error message
+Complete log: .snakemake/log/2026-05-27T122750.485286.snakemake.log

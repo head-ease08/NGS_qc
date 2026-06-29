@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""
+build_final_table.py
+
+Собирает финальную таблицу метрик из:
+  - alignment_summary.tsv (samtools flagstat)
+  - all_wga_metrics.tsv (calculate_wga_metrics.py)
+  - madp_summary.tsv (MADP analysis)
+  - insert_size_summary.tsv (insert size analysis)
+  - adapter_dimers_summary.tsv (cutadapt)
+  - fastp_*.json (per-sample, для total_reads / passed / insert_peak / dup_rate)
+
+Финальная структура колонок (в том же порядке как Новая_таблица.xlsx):
+  Sample
+  Raw total sequences
+  Reads passed filters
+  Reads mapped
+  Alignment reads_%
+  Average read length (after filtering)
+  Insert size peak
+  Reads duplicated_%
+  Adapter dimers_%
+  Total_Bases
+  Bases_0x
+  Mean_Coverage
+  Median_Coverage
+  Std_Coverage
+  CV_%
+  Fold_80_Penalty
+  P1_Coverage P5_Coverage P10_Coverage P20_Coverage P50_Coverage P80_Coverage P90_Coverage P95_Coverage P99_Coverage
+  %_Bases_0x %_Bases_1x %_Bases_10x %_Bases_20x %_Bases_50x
+  MADP_%
+"""
+
+import argparse
+import json
+import os
+import glob
+import csv
+from collections import OrderedDict
+
+
+FINAL_COLS = [
+    "Sample",
+    "Raw total sequences",
+    "Reads passed filters",
+    "Reads mapped",
+    "Alignment reads_%",
+    "Average read length (after filtering)",
+    "Insert size peak",
+    "Reads duplicated_%",
+    "Adapter dimers_%",
+    "GC_R1_%",
+    "GC_R2_%",
+    "GC_Mean_%",
+    "Total_Bases",
+    "Bases_0x",
+    "Mean_Coverage",
+    "Median_Coverage",
+    "Std_Coverage",
+    "CV_%",
+    "Fold_80_Penalty",
+    "P1_Coverage",
+    "P5_Coverage",
+    "P10_Coverage",
+    "P20_Coverage",
+    "P50_Coverage",
+    "P80_Coverage",
+    "P90_Coverage",
+    "P95_Coverage",
+    "P99_Coverage",
+    "%_Bases_0x",
+    "%_Bases_1x",
+    "%_Bases_10x",
+    "%_Bases_20x",
+    "%_Bases_50x",
+    "MADP_%",
+]
+
+
+def load_tsv(path):
+    """Return dict: sample -> {col: val}."""
+    out = {}
+    with open(path) as f:
+        reader = csv.DictReader(f, delimiter="\t")
+        for row in reader:
+            sample = row.get("Sample") or row.get("sample") or list(row.values())[0]
+            out[sample] = row
+    return out
+
+
+def load_fastp(run_dir):
+    """Find all *_fastp.json in subdirs, return dict sample -> json contents."""
+    out = {}
+    for f in glob.glob(os.path.join(run_dir, "*", "*_fastp.json")):
+        sample = os.path.basename(f).replace("_fastp.json", "")
+        try:
+            with open(f) as fh:
+                out[sample] = json.load(fh)
+        except Exception as e:
+            print(f"WARN: cannot parse {f}: {e}")
+    return out
+
+
+def fastp_value(j, *path, default="NA"):
+    """Safe nested dict access."""
+    cur = j
+    for k in path:
+        if isinstance(cur, dict) and k in cur:
+            cur = cur[k]
+        else:
+            return default
+    return cur
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--flagstat", required=True)
+    ap.add_argument("--wga", required=True)
+    ap.add_argument("--madp", required=True)
+    ap.add_argument("--insert_size", required=True)
+    ap.add_argument("--dimers", required=True)
+    ap.add_argument("--gc", required=True)
+    ap.add_argument("--run_dir", required=True)
+    ap.add_argument("--out", required=True)
+    args = ap.parse_args()
+
+    flagstat = load_tsv(args.flagstat)
+    wga = load_tsv(args.wga)
+    madp = load_tsv(args.madp)
+    insert_size = load_tsv(args.insert_size)
+    dimers = load_tsv(args.dimers)
+    gc = load_tsv(args.gc)
+    fastp = load_fastp(args.run_dir)
+
+    # Union всех образцов
+    all_samples = set()
+    for d in (flagstat, wga, madp, insert_size, dimers, gc, fastp):
+        all_samples.update(d.keys())
+    all_samples = sorted(all_samples)
+
+    with open(args.out, "w", newline="") as out_f:
+        writer = csv.writer(out_f, delimiter="\t")
+        writer.writerow(FINAL_COLS)
+
+        for s in all_samples:
+            j = fastp.get(s, {})
+
+            row = OrderedDict.fromkeys(FINAL_COLS, "NA")
+            row["Sample"] = s
+
+            # --- fastp JSON ---
+            row["Raw total sequences"] = fastp_value(j, "summary", "before_filtering", "total_reads")
+            row["Reads passed filters"] = fastp_value(j, "filtering_result", "passed_filter_reads")
+            row["Average read length (after filtering)"] = fastp_value(
+                j, "summary", "after_filtering", "read1_mean_length"
+            )
+            row["Insert size peak"] = fastp_value(j, "insert_size", "peak")
+            dup = fastp_value(j, "duplication", "rate", default=None)
+            if dup is not None and dup != "NA":
+                try:
+                    row["Reads duplicated_%"] = f"{float(dup) * 100:.2f}"
+                except Exception:
+                    row["Reads duplicated_%"] = dup
+
+            # --- flagstat ---
+            fs = flagstat.get(s, {})
+            row["Reads mapped"] = fs.get("Reads_mapped", "NA")
+            row["Alignment reads_%"] = fs.get("Alignment_reads_%", "NA")
+
+            # --- adapter dimers ---
+            dm = dimers.get(s, {})
+            row["Adapter dimers_%"] = dm.get("Adapter_dimers_%", "NA")
+
+            # --- GC content ---
+            g = gc.get(s, {})
+            row["GC_R1_%"] = g.get("GC_R1_%", "NA")
+            row["GC_R2_%"] = g.get("GC_R2_%", "NA")
+            row["GC_Mean_%"] = g.get("GC_Mean_%", "NA")
+
+            # --- WGA metrics ---
+            w = wga.get(s, {})
+            mapping = {
+                "Total_Bases": "Total_Bases",
+                "Bases_0x": "Bases_0x",
+                "Mean_Coverage": "Mean_Coverage",
+                "Median_Coverage": "Median_Coverage",
+                "Std_Coverage": "Std_Coverage",
+                "CV_%": "CV_%",
+                "Fold_80_Penalty": "Fold_80_Penalty",
+                "P1_Coverage": "P1_Coverage",
+                "P5_Coverage": "P5_Coverage",
+                "P10_Coverage": "P10_Coverage",
+                "P20_Coverage": "P20_Coverage",
+                "P50_Coverage": "P50_Coverage",
+                "P80_Coverage": "P80_Coverage",
+                "P90_Coverage": "P90_Coverage",
+                "P95_Coverage": "P95_Coverage",
+                "P99_Coverage": "P99_Coverage",
+                "%_Bases_0x": "%_Bases_0x",
+                "%_Bases_1x": "%_Bases_1x",
+                "%_Bases_10x": "%_Bases_10x",
+                "%_Bases_20x": "%_Bases_20x",
+                "%_Bases_50x": "%_Bases_50x",
+            }
+            for k_out, k_in in mapping.items():
+                if k_in in w:
+                    row[k_out] = w[k_in]
+
+            # --- MADP ---
+            m = madp.get(s, {})
+            row["MADP_%"] = m.get("MADP_%", m.get("MADP", "NA"))
+
+            writer.writerow([row[c] for c in FINAL_COLS])
+
+    print(f"=== Done. Output: {args.out} ===")
+    print(f"=== {len(all_samples)} samples written ===")
+
+
+if __name__ == "__main__":
+    main()

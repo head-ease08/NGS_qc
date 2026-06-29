@@ -1,0 +1,14 @@
+Config file config.yaml is extended by additional config specified via the command line.
+Full Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/snakemake/__init__.py", line 671, in snakemake
+    workflow.include(
+  File "/usr/lib/python3/dist-packages/snakemake/workflow.py", line 1389, in include
+    exec(compile(code, snakefile.get_path_or_uri(), "exec"), self.globals)
+  File "/media/genomed/DATA_15Tb/mmirny/QC_pipe/Snakefile", line 61, in <module>
+    print(f"=== Discovered {len(SAMPLES)} samples ===")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: No samples found in /media/genomed/DATA_15Tb/mmirny/pta0506 matching *PGTNG*
+
+ValueError in file /media/genomed/DATA_15Tb/mmirny/QC_pipe/Snakefile, line 59:
+No samples found in /media/genomed/DATA_15Tb/mmirny/pta0506 matching *PGTNG*
+  File "/media/genomed/DATA_15Tb/mmirny/QC_pipe/Snakefile", line 59, in <module>

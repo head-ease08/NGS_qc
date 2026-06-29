@@ -1,0 +1,75 @@
+Config file config.yaml is extended by additional config specified via the command line.
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 64
+Rules claiming more threads will be scaled down.
+Provided resources: mosdepth_lock=1
+Job stats:
+job                       count
+----------------------  -------
+adapter_dimers                6
+adapter_dimers_summary        1
+alignment                     1
+all                           1
+chr_coverage                  1
+fastp                         6
+fastqc_filt_v2                6
+fastqc_raw                    6
+final_table                   1
+flagstat                      6
+flagstat_summary              1
+gc_content                    1
+insert_size                   1
+madp                          1
+multiqc_filt                  1
+multiqc_raw                   1
+wga_metrics                   6
+wga_summary                   1
+total                        48
+
+Select jobs to execute...
+
+[Tue Jun  9 10:13:57 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/tn5_0806/WGSRU_080626_01_Tn5Next_n00000/202510081727_RA01230401006_5P250531017US2S2668DX_RnD_Tn5_Nextera2_080626_WGSRU_080626_01_Tn5Next_n00000_L00_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/tn5_0806/adapter_dimers_output/WGSRU_080626_01_Tn5Next_n00000.log, /media/genomed/DATA_15Tb/mmirny/tn5_0806/adapter_dimers_output/WGSRU_080626_01_Tn5Next_n00000.json
+    jobid: 39
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/tn5_0806/adapter_dimers_output/WGSRU_080626_01_Tn5Next_n00000.log
+    wildcards: sample=WGSRU_080626_01_Tn5Next_n00000
+    threads: 16
+    resources: tmpdir=/tmp
+
+
+[Tue Jun  9 10:13:57 2026]
+rule fastqc_raw:
+    input: /media/genomed/DATA_15Tb/mmirny/tn5_0806/WGSRU_080626_02_Tn5Next_n00000/202510081727_RA01230401006_5P250531017US2S2668DX_RnD_Tn5_Nextera2_080626_WGSRU_080626_02_Tn5Next_n00000_L00_R1.fq.gz, /media/genomed/DATA_15Tb/mmirny/tn5_0806/WGSRU_080626_02_Tn5Next_n00000/202510081727_RA01230401006_5P250531017US2S2668DX_RnD_Tn5_Nextera2_080626_WGSRU_080626_02_Tn5Next_n00000_L00_R2.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/tn5_0806/fastqc_raw/WGSRU_080626_02_Tn5Next_n00000_R1_fastqc.html, /media/genomed/DATA_15Tb/mmirny/tn5_0806/fastqc_raw/WGSRU_080626_02_Tn5Next_n00000_R2_fastqc.html
+    jobid: 3
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/tn5_0806/fastqc_raw/WGSRU_080626_02_Tn5Next_n00000_R2_fastqc.html, /media/genomed/DATA_15Tb/mmirny/tn5_0806/fastqc_raw/WGSRU_080626_02_Tn5Next_n00000_R1_fastqc.html
+    wildcards: sample=WGSRU_080626_02_Tn5Next_n00000
+    threads: 16
+    resources: tmpdir=/tmp
+
+
+[Tue Jun  9 10:13:57 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/tn5_0806/WGSRU_080626_04_Tn5Next_n00000/202510081727_RA01230401006_5P250531017US2S2668DX_RnD_Tn5_Nextera2_080626_WGSRU_080626_04_Tn5Next_n00000_L00_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/tn5_0806/adapter_dimers_output/WGSRU_080626_04_Tn5Next_n00000.log, /media/genomed/DATA_15Tb/mmirny/tn5_0806/adapter_dimers_output/WGSRU_080626_04_Tn5Next_n00000.json
+    jobid: 42
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/tn5_0806/adapter_dimers_output/WGSRU_080626_04_Tn5Next_n00000.log
+    wildcards: sample=WGSRU_080626_04_Tn5Next_n00000
+    threads: 16
+    resources: tmpdir=/tmp
+
+
+[Tue Jun  9 10:13:57 2026]
+rule adapter_dimers:
+    input: /media/genomed/DATA_15Tb/mmirny/tn5_0806/WGSRU_080626_03_Tn5Next_n00000/202510081727_RA01230401006_5P250531017US2S2668DX_RnD_Tn5_Nextera2_080626_WGSRU_080626_03_Tn5Next_n00000_L00_R1.fq.gz
+    output: /media/genomed/DATA_15Tb/mmirny/tn5_0806/adapter_dimers_output/WGSRU_080626_03_Tn5Next_n00000.log, /media/genomed/DATA_15Tb/mmirny/tn5_0806/adapter_dimers_output/WGSRU_080626_03_Tn5Next_n00000.json
+    jobid: 41
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/tn5_0806/adapter_dimers_output/WGSRU_080626_03_Tn5Next_n00000.log
+    wildcards: sample=WGSRU_080626_03_Tn5Next_n00000
+    threads: 16
+    resources: tmpdir=/tmp
+
+Terminating processes on user request, this might take some time.

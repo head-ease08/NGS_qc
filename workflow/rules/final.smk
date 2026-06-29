@@ -1,0 +1,33 @@
+# =====================================================
+# Финальная таблица: сборка всех метрик в одну
+# =====================================================
+
+
+rule final_table:
+    input:
+        flagstat=os.path.join(FLAGSTAT_DIR, "alignment_summary.tsv"),
+        wga=os.path.join(WGA_DIR, "all_wga_metrics.tsv"),
+        madp=os.path.join(MADP_DIR, "madp_summary.tsv"),
+        insert_size=os.path.join(INSERT_DIR, "insert_size_summary.tsv"),
+        dimers=os.path.join(DIMERS_DIR, "adapter_dimers_summary.tsv"),
+        gc=os.path.join(GC_DIR, "gc_content.tsv"),
+        # fastp JSON для каждого образца
+        fastp_json=[os.path.join(SAMPLES_DICT[s]["dir"], f"{s}_fastp.json") for s in SAMPLES],
+    output:
+        tsv=os.path.join(FINAL_DIR, "final_metrics.tsv"),
+    params:
+        script=os.path.join(workflow.basedir, config["final_table_script"]),
+        run_dir=RUN_DIR,
+    shell:
+        """
+        mkdir -p $(dirname {output.tsv})
+        python {params.script} \
+            --flagstat {input.flagstat} \
+            --wga {input.wga} \
+            --madp {input.madp} \
+            --insert_size {input.insert_size} \
+            --dimers {input.dimers} \
+            --gc {input.gc} \
+            --run_dir {params.run_dir} \
+            --out {output.tsv}
+        """

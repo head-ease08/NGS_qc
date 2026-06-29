@@ -1,0 +1,59 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 64
+Rules claiming more threads will be scaled down.
+Provided resources: mosdepth_lock=1
+Job stats:
+job                 count
+----------------  -------
+all                     1
+final_table             1
+flagstat_summary        1
+wga_metrics             2
+wga_summary             1
+total                   6
+
+Select jobs to execute...
+
+[Wed May 27 14:13:51 2026]
+rule flagstat_summary:
+    input: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/flagstat_output/RnDD_260518_1_RnD-SRSLY_n0.flagstat.txt, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/flagstat_output/RnDD_260518_2_RnD-SRSLY_n0.flagstat.txt
+    output: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/flagstat_output/alignment_summary.tsv
+    jobid: 10
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/flagstat_output/alignment_summary.tsv
+    resources: tmpdir=/tmp
+
+[Wed May 27 14:13:51 2026]
+rule wga_metrics:
+    input: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam.bai
+    output: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/RnDD_260518_1_RnD-SRSLY_n0_wga_metrics.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/RnDD_260518_1_RnD-SRSLY_n0_coverage_plot.png
+    jobid: 14
+    reason: Missing output files: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/RnDD_260518_1_RnD-SRSLY_n0_wga_metrics.tsv
+    wildcards: sample=RnDD_260518_1_RnD-SRSLY_n0
+    threads: 8
+    resources: tmpdir=/tmp, mosdepth_lock=1
+
+
+        mkdir -p /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output
+        cd /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output
+        python ./scripts/calculate_wga_metrics.py /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam
+        
+[Wed May 27 14:13:51 2026]
+Error in rule wga_metrics:
+    jobid: 14
+    input: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam.bai
+    output: /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/RnDD_260518_1_RnD-SRSLY_n0_wga_metrics.tsv, /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output/RnDD_260518_1_RnD-SRSLY_n0_coverage_plot.png
+    shell:
+        
+        mkdir -p /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output
+        cd /media/genomed/DATA_15Tb/mmirny/SRSLY260518/wga_metrics_output
+        python ./scripts/calculate_wga_metrics.py /media/genomed/DATA_15Tb/mmirny/SRSLY260518/bam_output/RnDD_260518_1_RnD-SRSLY_n0.bam
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+[Wed May 27 14:13:52 2026]
+Finished job 10.
+1 of 6 steps (17%) done
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look above for error message
+Complete log: .snakemake/log/2026-05-27T141350.868166.snakemake.log
