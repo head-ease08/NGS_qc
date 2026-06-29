@@ -76,16 +76,33 @@ protocol: "SRSLY"   # SRSLY | PGTNG | SG | PTA | TN5
 
 ## Запуск
 
+`run_dir` и `sample_dir_glob` можно задать прямо в командной строке через `--config`,
+не редактируя `config.yaml`. Это удобно, когда нужно запустить несколько ранов подряд.
+
 ```bash
-# dry-run (показать план без выполнения)
-snakemake -n
+# dry-run с указанием рана и паттерна образцов
+snakemake -n \
+  --config run_dir="/media/genomed/DATA_15Tb/mmirny/PTA260610" \
+           sample_dir_glob="PGTNG_260610_*"
 
-# стандартный запуск
-snakemake --cores 64 --resources mosdepth_lock=1
+# полный запуск для конкретного рана
+snakemake --cores 64 --resources mosdepth_lock=1 \
+  --config run_dir="/media/genomed/DATA_15Tb/mmirny/PTA260610" \
+           sample_dir_glob="PGTNG_260610_*" \
+           protocol="PTA"
 
-# + GIAB stratification heatmap и GC-depth bias (оба включаются одним флагом)
-snakemake --cores 64 --resources mosdepth_lock=1 --config regions=True
+# с опциональными анализами
+snakemake --cores 64 --resources mosdepth_lock=1 \
+  --config run_dir="/media/genomed/DATA_15Tb/mmirny/PTA260610" \
+           sample_dir_glob="PGTNG_260610_*" \
+           protocol="PTA" \
+           regions=True
+```
 
+Любой ключ из `config.yaml` можно переопределить через `--config key=value`.
+Значения из командной строки имеют приоритет над файлом конфига.
+
+```bash
 # визуализация графа зависимостей
 snakemake --rulegraph | dot -Tpng > graph.png
 ```
