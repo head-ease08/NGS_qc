@@ -111,21 +111,22 @@ rule madp:
 
 
 # -----------------------------------------------------
-# Insert size (через FULL_insert_size_plot.sh)
+# Insert size (через FULL_insert_size_plot.sh) — только PE
 # -----------------------------------------------------
-rule insert_size:
-    input:
-        expand(os.path.join(BAM_DIR, "{sample}.bam"), sample=SAMPLES),
-    output:
-        tsv=os.path.join(INSERT_DIR, "insert_size_summary.tsv"),
-    params:
-        script=os.path.join(workflow.basedir, config["insert_size_script"]),
-        run_dir=RUN_DIR,
-    shell:
-        """
-        cd {params.run_dir}
-        bash {params.script}
-        """
+if LAYOUT == "PE":
+    rule insert_size:
+        input:
+            expand(os.path.join(BAM_DIR, "{sample}.bam"), sample=SAMPLES),
+        output:
+            tsv=os.path.join(INSERT_DIR, "insert_size_summary.tsv"),
+        params:
+            script=os.path.join(workflow.basedir, config["insert_size_script"]),
+            run_dir=RUN_DIR,
+        shell:
+            """
+            cd {params.run_dir}
+            bash {params.script}
+            """
 
 
 # -----------------------------------------------------

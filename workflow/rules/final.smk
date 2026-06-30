@@ -1,6 +1,7 @@
 # =====================================================
 # Финальная таблица: сборка всех метрик в одну
 # =====================================================
+# SE-режим: insert_size пропускается (PE-специфичная метрика).
 
 
 rule final_table:
@@ -8,7 +9,9 @@ rule final_table:
         flagstat=os.path.join(FLAGSTAT_DIR, "alignment_summary.tsv"),
         wga=os.path.join(WGA_DIR, "all_wga_metrics.tsv"),
         madp=os.path.join(MADP_DIR, "madp_summary.tsv"),
-        insert_size=os.path.join(INSERT_DIR, "insert_size_summary.tsv"),
+        insert_size=(
+            [os.path.join(INSERT_DIR, "insert_size_summary.tsv")] if LAYOUT == "PE" else []
+        ),
         dimers=os.path.join(DIMERS_DIR, "adapter_dimers_summary.tsv"),
         gc=os.path.join(GC_DIR, "gc_content.tsv"),
         # fastp JSON для каждого образца
@@ -18,6 +21,10 @@ rule final_table:
     params:
         script=os.path.join(workflow.basedir, config["final_table_script"]),
         run_dir=RUN_DIR,
+        insert_size_arg=(
+            f'--insert_size {os.path.join(INSERT_DIR, "insert_size_summary.tsv")}'
+            if LAYOUT == "PE" else ""
+        ),
     shell:
         """
         mkdir -p $(dirname {output.tsv})
@@ -25,7 +32,7 @@ rule final_table:
             --flagstat {input.flagstat} \
             --wga {input.wga} \
             --madp {input.madp} \
-            --insert_size {input.insert_size} \
+            {params.insert_size_arg} \
             --dimers {input.dimers} \
             --gc {input.gc} \
             --run_dir {params.run_dir} \

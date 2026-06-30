@@ -1,38 +1,55 @@
 # =====================================================
-# Align rule: вызов run_alignment_4run_names.sh как blackbox
+# Align rule: вызов alignment-скрипта как blackbox
 # =====================================================
-# Скрипт сам:
-#  - находит *_filt.fq.gz во всех подпапках,
-#  - выравнивает через bwa mem,
-#  - складывает BAM в bam_output/ внутри run_dir,
-#  - индексирует.
+# PE: run_alignment_4run_names.sh — ищет *_R1_filt.fq.gz в подпапках
+# SE: run_alignment_se.sh        — ищет *_filt.fq.gz в run_dir
 #
-# Snakemake вызывает его один раз для всех образцов, и проверяет,
-# что в bam_output/ появились все ожидаемые BAM.
+# Оба скрипта вызываются из run_dir с аргументами: REFERENCE THREADS
+# Ожидаемый результат в обоих случаях: bam_output/{sample}.bam[.bai]
 
 
-rule alignment:
-    """
-    Blackbox-выравнивание всех образцов одним скриптом.
-    """
-    input:
-        # все filt.fq.gz должны быть готовы
-        r1=[os.path.join(SAMPLES_DICT[s]["dir"], f"{s}_R1_filt.fq.gz") for s in SAMPLES],
-        r2=[os.path.join(SAMPLES_DICT[s]["dir"], f"{s}_R2_filt.fq.gz") for s in SAMPLES],
-    output:
-        # ожидаемые BAM
-        bams=expand(os.path.join(BAM_DIR, "{sample}.bam"), sample=SAMPLES),
-        bais=expand(os.path.join(BAM_DIR, "{sample}.bam.bai"), sample=SAMPLES),
-    params:
-        script=os.path.join(workflow.basedir, config["align_script"]),
-        run_dir=RUN_DIR,
-        reference=config["reference"],
-    threads: config["threads"]["align"]
-    shell:
+if LAYOUT == "SE":
+    rule alignment:
         """
-        cd {params.run_dir}
-        bash {params.script} {params.reference} {threads}
+        SE blackbox-выравнивание всех образцов через run_alignment_se.sh.
         """
+        input:
+            r1=[os.path.join(SAMPLES_DICT[s]["dir"], f"{s}_R1_filt.fq.gz") for s in SAMPLES],
+        output:
+            bams=expand(os.path.join(BAM_DIR, "{sample}.bam"), sample=SAMPLES),
+            bais=expand(os.path.join(BAM_DIR, "{sample}.bam.bai"), sample=SAMPLES),
+        params:
+            script=os.path.join(workflow.basedir, config.get("align_script_se", "scripts/run_alignment_se.sh")),
+            run_dir=RUN_DIR,
+            reference=config["reference"],
+        threads: config["threads"]["align"]
+        shell:
+            """
+            cd {params.run_dir}
+            bash {params.script} {params.reference} {threads}
+            """
+
+else:
+    rule alignment:
+        """
+        PE blackbox-выравнивание всех образцов через run_alignment_4run_names.sh.
+        """
+        input:
+            r1=[os.path.join(SAMPLES_DICT[s]["dir"], f"{s}_R1_filt.fq.gz") for s in SAMPLES],
+            r2=[os.path.join(SAMPLES_DICT[s]["dir"], f"{s}_R2_filt.fq.gz") for s in SAMPLES],
+        output:
+            bams=expand(os.path.join(BAM_DIR, "{sample}.bam"), sample=SAMPLES),
+            bais=expand(os.path.join(BAM_DIR, "{sample}.bam.bai"), sample=SAMPLES),
+        params:
+            script=os.path.join(workflow.basedir, config["align_script"]),
+            run_dir=RUN_DIR,
+            reference=config["reference"],
+        threads: config["threads"]["align"]
+        shell:
+            """
+            cd {params.run_dir}
+            bash {params.script} {params.reference} {threads}
+            """
 
 
 # Альтернативное правило: индексация по одной BAM, если align_script не индексирует сам.

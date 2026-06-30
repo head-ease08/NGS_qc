@@ -33,14 +33,16 @@ QC_pipe/
 │   ├── metrics.smk     # все метрики
 │   └── final.smk       # сборка финальной таблицы
 └── scripts/
-    ├── run_alignment_4run_names.sh
+    ├── run_alignment_4run_names.sh  # PE выравнивание
+    ├── run_alignment_se.sh          # SE выравнивание (--config layout=SE)
+    ├── fastp_filter_se.sh           # вспомогательный SE fastp (standalone)
     ├── calculate_wga_metrics.py
     ├── MADP_analysis_full_names.sh
-    ├── insert_size_2.sh
+    ├── insert_size_2.sh             # PE only
     ├── gc_content.sh
-    ├── chr_coverage.sh          # TN5 only
-    ├── regions.sh               # --config regions=True
-    ├── gc_depth.sh              # --config regions=True
+    ├── chr_coverage.sh              # TN5 only
+    ├── regions.sh                   # --config regions=True
+    ├── gc_depth.sh                  # --config regions=True
     └── build_final_table.py
 ```
 
@@ -54,12 +56,13 @@ QC_pipe/
 run_dir: "/path/to/RUN_DIR"         # корневая папка рана
 sample_dir_glob: "GNIPT_*"          # паттерн папок образцов
 r1_glob: "*_R1.fq.gz"
-r2_glob: "*_R2.fq.gz"
+r2_glob: "*_R2.fq.gz"               # не используется в SE-режиме
 
 reference: "/path/to/ucsc.hg38.fa"
 genome_bins_bed: "/path/to/genome_50kb.bed"
 
 protocol: "SRSLY"   # SRSLY | PGTNG | SG | PTA | TN5
+layout: "PE"        # PE (по умолчанию) | SE
 ```
 
 Поддерживаемые протоколы и их особенности:
@@ -85,7 +88,7 @@ snakemake -n \
   --config run_dir="/media/genomed/DATA_15Tb/mmirny/PTA260610" \
            sample_dir_glob="PGTNG_260610_*"
 
-# полный запуск для конкретного рана
+# полный запуск для конкретного рана (PE — по умолчанию)
 snakemake --cores 64 --resources mosdepth_lock=1 \
   --config run_dir="/media/genomed/DATA_15Tb/mmirny/PTA260610" \
            sample_dir_glob="PGTNG_260610_*" \
@@ -109,6 +112,58 @@ snakemake --rulegraph | dot -Tpng > graph.png
 
 > `mosdepth_lock=1` ограничивает параллельные запуски mosdepth до одного —
 > нужно, потому что `calculate_wga_metrics.py` использует фиксированный префикс.
+
+---
+
+## SE-режим (single-end)
+
+Добавь `--config layout=SE` для запуска с одноконцевыми данными.
+
+```bash
+# dry-run
+snakemake -n \
+  --config run_dir="/media/genomed/DATA_15Tb/mmirny/SRSLY_SE_260610" \
+           sample_dir_glob="VNIPT_*" \
+           layout=SE
+
+# полный запуск
+snakemake --cores 64 --resources mosdepth_lock=1 \
+  --config run_dir="/media/genomed/DATA_15Tb/mmirny/SRSLY_SE_260610" \
+           sample_dir_glob="VNIPT_*" \
+           protocol="SRSLY" \
+           layout=SE
+```
+
+**Что меняется в SE-режиме:**
+
+| Шаг | PE | SE |
+|---|---|---|
+| fastp | `-i R1 -I R2 -o R1_filt -O R2_filt` | `-i R1 -o R1_filt` (без R2) |
+| FastQC raw | R1 + R2 | только R1 |
+| FastQC filt | R1_filt + R2_filt | только R1_filt |
+| Выравнивание | `run_alignment_4run_names.sh` | `run_alignment_se.sh` |
+| Insert size | ✓ | — (пропускается) |
+| Все остальные метрики | ✓ | ✓ |
+
+**Настройка SE alignment-скрипта (`r1_glob`):**
+
+Для SE данные часто именуются иначе (например, без суффикса `_R1`).
+Укажи паттерн исходных файлов через `r1_glob`:
+
+```bash
+snakemake --cores 64 \
+  --config run_dir="..." sample_dir_glob="VNIPT_*" \
+           r1_glob="*_L00.fq.gz" layout=SE
+```
+
+**Скрипт выравнивания (`scripts/run_alignment_se.sh`):**
+
+Скрипт вызывается из `run_dir` как `bash run_alignment_se.sh REFERENCE THREADS`.
+Он должен найти `*_filt.fq.gz`-файлы и создать `bam_output/{sample}.bam[.bai]`.
+При необходимости замени скрипт на свой и укажи путь в `config.yaml`:
+```yaml
+align_script_se: "scripts/my_se_aligner.sh"
+```
 
 ---
 

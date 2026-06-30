@@ -20,6 +20,7 @@ SAMPLE_GLOB = config["sample_dir_glob"]
 R1_GLOB = config["r1_glob"]
 R2_GLOB = config["r2_glob"]
 EXCLUDE = config.get("exclude_patterns", ["_filt", "_trimmo", "_unpaired"])
+LAYOUT = config.get("layout", "PE")
 
 
 def _is_raw(filename):
@@ -31,7 +32,7 @@ def _is_raw(filename):
 def discover_samples():
     """
     Returns dict: sample_name -> {"dir": ..., "R1": ..., "R2": ...}
-    sample_name = basename подпапки.
+    For SE layout R2 key is absent.
     """
     samples = {}
     sample_dirs = sorted(glob.glob(os.path.join(RUN_DIR, SAMPLE_GLOB)))
@@ -40,15 +41,17 @@ def discover_samples():
             continue
         name = os.path.basename(d)
         r1_candidates = [f for f in glob.glob(os.path.join(d, R1_GLOB)) if _is_raw(f)]
-        r2_candidates = [f for f in glob.glob(os.path.join(d, R2_GLOB)) if _is_raw(f)]
-        if not r1_candidates or not r2_candidates:
-            print(f"WARNING: {name} - no raw R1/R2, skipping")
+        if not r1_candidates:
+            print(f"WARNING: {name} - no raw R1, skipping")
             continue
-        samples[name] = {
-            "dir": d,
-            "R1": r1_candidates[0],
-            "R2": r2_candidates[0],
-        }
+        entry = {"dir": d, "R1": r1_candidates[0]}
+        if LAYOUT == "PE":
+            r2_candidates = [f for f in glob.glob(os.path.join(d, R2_GLOB)) if _is_raw(f)]
+            if not r2_candidates:
+                print(f"WARNING: {name} - no raw R2, skipping")
+                continue
+            entry["R2"] = r2_candidates[0]
+        samples[name] = entry
     return samples
 
 
@@ -90,6 +93,11 @@ REGIONS_DIR = os.path.join(RUN_DIR, "strat_analysis")
 # Conditional targets — chr coverage only for TN5
 CHR_COV_TARGETS = (
     [os.path.join(CHR_COV_DIR, "chr_coverage.tsv")] if PROTOCOL == "TN5" else []
+)
+
+# Insert size is a PE-only metric (requires read pairs)
+INSERT_SIZE_TARGETS = (
+    [os.path.join(INSERT_DIR, "insert_size_summary.tsv")] if LAYOUT == "PE" else []
 )
 
 # Оба дополнительных анализа включаются одним флагом: --config regions=True
@@ -139,7 +147,7 @@ rule all:
         os.path.join(FLAGSTAT_DIR, "alignment_summary.tsv"),
         os.path.join(WGA_DIR, "all_wga_metrics.tsv"),
         os.path.join(MADP_DIR, "madp_summary.tsv"),
-        os.path.join(INSERT_DIR, "insert_size_summary.tsv"),
+        *INSERT_SIZE_TARGETS,
         os.path.join(DIMERS_DIR, "adapter_dimers_summary.tsv"),
         os.path.join(GC_DIR, "gc_content.tsv"),
         *CHR_COV_TARGETS,

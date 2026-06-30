@@ -22,6 +22,10 @@ exclude_patterns:
   - "_trimmo"
   - "_unpaired"
 
+# Раскладка библиотеки: PE (paired-end, по умолчанию) или SE (single-end).
+# Переопределить без правки файла: snakemake --config layout=SE
+layout: "PE"
+
 # =====================================================
 # Референс / индексы
 # =====================================================
@@ -78,6 +82,7 @@ threads:
 # - пишет BAM в bam_output/ внутри run_dir,
 # - индексирует и markdup'ит сам (если умеет).
 align_script: "scripts/run_alignment_4run_names.sh"
+align_script_se: "scripts/run_alignment_se.sh"
 
 # Calculate WGA metrics - python-скрипт (тот же что был).
 wga_script: "scripts/calculate_wga_metrics.py"

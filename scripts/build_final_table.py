@@ -118,7 +118,7 @@ def main():
     ap.add_argument("--flagstat", required=True)
     ap.add_argument("--wga", required=True)
     ap.add_argument("--madp", required=True)
-    ap.add_argument("--insert_size", required=True)
+    ap.add_argument("--insert_size", required=False, default=None)
     ap.add_argument("--dimers", required=True)
     ap.add_argument("--gc", required=True)
     ap.add_argument("--run_dir", required=True)
@@ -128,7 +128,7 @@ def main():
     flagstat = load_tsv(args.flagstat)
     wga = load_tsv(args.wga)
     madp = load_tsv(args.madp)
-    insert_size = load_tsv(args.insert_size)
+    insert_size = load_tsv(args.insert_size) if args.insert_size else {}
     dimers = load_tsv(args.dimers)
     gc = load_tsv(args.gc)
     fastp = load_fastp(args.run_dir)
