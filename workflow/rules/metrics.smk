@@ -130,49 +130,32 @@ if LAYOUT == "PE":
 
 
 # -----------------------------------------------------
-# Adapter dimers (cutadapt linked adapter)
+# Adapter dimers (awk-скрипт: adapter в первых 5bp R1)
 # -----------------------------------------------------
 rule adapter_dimers:
     input:
         r1=lambda wc: SAMPLES_DICT[wc.sample]["R1"],
     output:
-        log=os.path.join(DIMERS_DIR, "{sample}.log"),
-        json=os.path.join(DIMERS_DIR, "{sample}.json"),
+        tsv=os.path.join(DIMERS_DIR, "{sample}_dimers.tsv"),
     params:
-        linked=CUTADAPT_LINKED,
-        outdir=DIMERS_DIR,
-    threads: config["threads"]["cutadapt"]
+        script=os.path.join(workflow.basedir, config["dimers_script"]),
+        adapter=DIMER_ADAPTER_SEQ,
     shell:
         """
-        mkdir -p {params.outdir}
-        cutadapt \
-            -g "{params.linked}" \
-            --discard-untrimmed \
-            --minimum-length 20 \
-            -o /dev/null \
-            --json {output.json} \
-            -j {threads} \
-            {input.r1} \
-            > {output.log} 2>&1
+        mkdir -p {DIMERS_DIR}
+        bash {params.script} {input.r1} {wildcards.sample} {params.adapter} > {output.tsv}
         """
 
 
 rule adapter_dimers_summary:
     input:
-        expand(os.path.join(DIMERS_DIR, "{sample}.log"), sample=SAMPLES),
+        expand(os.path.join(DIMERS_DIR, "{sample}_dimers.tsv"), sample=SAMPLES),
     output:
         tsv=os.path.join(DIMERS_DIR, "adapter_dimers_summary.tsv"),
     shell:
         """
-        echo -e "Sample\\tTotal_reads\\tReads_with_both_adapters\\tAdapter_dimers\\tAdapter_dimers_%" > {output.tsv}
-        for log in {input}; do
-            sample=$(basename "$log" .log)
-            total=$(grep "Total reads processed:" "$log" | awk '{{gsub(",","",$NF); print $NF}}')
-            with_adapters=$(grep "Reads with adapters:" "$log" | awk '{{gsub(",","",$4); print $4}}')
-            dimers=$(grep "Reads that were too short:" "$log" | awk '{{gsub(",","",$NF); print $NF}}')
-            pct=$(awk -v d="$dimers" -v t="$total" 'BEGIN {{if(t>0) printf "%.4f", d/t*100; else print "NA"}}')
-            echo -e "${{sample}}\\t${{total}}\\t${{with_adapters}}\\t${{dimers}}\\t${{pct}}" >> {output.tsv}
-        done
+        echo -e "Sample\\tTotal_reads\\tAdapter_dimers\\tAdapter_dimers_%" > {output.tsv}
+        cat {input} >> {output.tsv}
         """
 
 

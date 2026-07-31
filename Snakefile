@@ -71,7 +71,7 @@ for s in SAMPLES:
 PROTOCOL = config["protocol"]
 PROTOCOL_CFG = config["protocols"][PROTOCOL]
 FASTP_EXTRA = PROTOCOL_CFG["fastp_extra"]
-CUTADAPT_LINKED = PROTOCOL_CFG["cutadapt_linked"]
+DIMER_ADAPTER_SEQ = PROTOCOL_CFG["dimer_adapter_seq"]
 
 # -----------------------------------------------------
 # Output directories (внутри RUN_DIR)
@@ -131,6 +131,7 @@ include: "workflow/rules/trim.smk"
 include: "workflow/rules/align.smk"
 include: "workflow/rules/metrics.smk"
 include: "workflow/rules/final.smk"
+include: "workflow/rules/plots.smk"
 
 
 # -----------------------------------------------------
@@ -155,3 +156,6 @@ rule all:
         *REGIONS_TARGETS,
         # Final assembled table
         os.path.join(FINAL_DIR, "final_metrics.tsv"),
+        # QC-графики
+        os.path.join(FINAL_DIR, "qc_strip_plots.png"),
+        os.path.join(FINAL_DIR, "coverage_stacked_bar.png"),

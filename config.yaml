@@ -43,26 +43,26 @@ protocol: "SRSLY"
 # Конфиг fastp по протоколам. Не трогай ключи, меняй только значения.
 protocols:
   SRSLY:
-    fastp_extra: "--adapter_sequence ACACTCTTTCCCTACACGACGCTCTTCCGATCT --adapter_sequence_r2 AGATCGGAAGAGCACACGTCTGAACTCCAGTCA"
+    fastp_extra: "--adapter_sequence AGATCGGAAGAGCACACGTCTGAACTCCAGTCA --adapter_sequence_r2 ACACTCTTTCCCTACACGACGCTCTTCCGATCT"
     # Если в этом ране индекс попал в R2 (как в 8_RUN) - добавь "--trim_tail2 8" сюда же.
-    # Cutadapt linked adapter для adapter dimers (тоже вставь свои):
-    cutadapt_linked: "ACACTCTTTCCCTACACGACGCTCTTCCGATCT...AGATCGGAAGAGCACACGTCTGAACTCCAGTCA"
+    # Adapter seq для подсчёта adapter dimers (awk-скрипт, поиск в первых 5bp R1):
+    dimer_adapter_seq: "AGATCGGAAGAGC"
 
   PGTNG:
     fastp_extra: "--detect_adapter_for_pe"
-    cutadapt_linked: "ACACTCTTCCCTACACGACGCTCTCCGATCTTT...GATCGGAAGAGCACACGTCTGAACTCCAGTC"
+    dimer_adapter_seq: "AGATCGGAAGAGC"
 
   SG:
     fastp_extra: "--detect_adapter_for_pe"
-    cutadapt_linked: "ACACTCTTCCCTACACGACGCTCTCCGATCTTT...GATCGGAAGAGCACACGTCTGAACTCCAGTC"
+    dimer_adapter_seq: "AGATCGGAAGAGC"
 
   PTA:
     fastp_extra: "--detect_adapter_for_pe"
-    cutadapt_linked: "ACACTCTTCCCTACACGACGCTCTCCGATCTTT...GATCGGAAGAGCACACGTCTGAACTCCAGTC"
-  
+    dimer_adapter_seq: "AGATCGGAAGAGC"
+
   TN5:
     fastp_extra: "--adapter_sequence TCGTCGGCAGCGTCAGATGTGTATAAGAGACAG --adapter_sequence_r2 GTCTCGTGGGCTCGGAGATGTGTATAAGAGACAG"
-    cutadapt_linked: "TCGTCGGCAGCGTCAGATGTGTATAAGAGACAG...GTCTCGTGGGCTCGGAGATGTGTATAAGAGACAG"
+    dimer_adapter_seq: "TCGTCGGCAGCGTCAGATGTGTATAAGAGACAG"
 
 # =====================================================
 # Ресурсы
@@ -72,20 +72,26 @@ threads:
   fastp: 32
   align: 32        # blackbox-скрипт сам решает - параметр для совместимости
   samtools: 16
-  cutadapt: 16
 
 # =====================================================
 # Внешние скрипты (blackbox-вызовы)
 # =====================================================
-# Скрипт alignment вызывается как есть. ОН САМ:
-# - находит *_filt.fq.gz в подпапках,
-# - пишет BAM в bam_output/ внутри run_dir,
-# - индексирует и markdup'ит сам (если умеет).
+# alignment (rules/align.smk) зовёт один из этих скриптов per-sample
+# (PE/SE-ветка по layout). Скрипты переписаны под single-sample bwa-mem2 +
+# fused pipe (fixmate|sort|markdup) - GNU parallel/мульти-сэмпл цикл ушёл,
+# им теперь рулит Snakemake (--cores).
 align_script: "scripts/run_alignment_4run_names.sh"
 align_script_se: "scripts/run_alignment_se.sh"
 
 # Calculate WGA metrics - python-скрипт (тот же что был).
 wga_script: "scripts/calculate_wga_metrics.py"
+
+# Adapter dimers - awk-скрипт, per-sample (см. protocols.*.dimer_adapter_seq).
+dimers_script: "scripts/calc_adapters_new.sh"
+
+# QC-графики (per-run, после final_metrics.tsv / all_wga_metrics.tsv).
+scatter_plots_script: "scripts/metrics_scatter_plots.py"
+mass_plot_script: "scripts/insert_mass_plot.py"
 
 # MADP скрипт (твой shell-скрипт).
 madp_script: "scripts/MADP_analysis_full_names.sh"
