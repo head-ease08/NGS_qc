@@ -12,6 +12,7 @@ build_final_table.py
 
 Финальная структура колонок (в том же порядке как Новая_таблица.xlsx):
   Sample
+  Result (OK, либо список нарушенных порогов через AND)
   Raw total sequences
   Reads passed filters
   Reads mapped
@@ -42,6 +43,7 @@ from collections import OrderedDict
 
 FINAL_COLS = [
     "Sample",
+    "Result",
     "Raw total sequences",
     "Reads passed filters",
     "Reads mapped",
@@ -111,6 +113,63 @@ def fastp_value(j, *path, default="NA"):
         else:
             return default
     return cur
+
+
+def _to_float(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def evaluate_result(row):
+    """Check QC thresholds and return 'OK' or 'AND'-joined violation string."""
+    violations = []
+
+    # column -> (comparison, threshold)
+    # comparison "gt": OK if value > threshold, else report "<"
+    # comparison "lt": OK if value < threshold, else report ">"
+    simple_checks = [
+        ("Alignment reads_%", "gt", 95),
+        ("Reads duplicated_%", "lt", 30),
+        ("Adapter dimers_%", "lt", 5),
+        ("CV_%", "lt", 30),
+    ]
+    for col, op, threshold in simple_checks:
+        v = _to_float(row.get(col))
+        if v is None:
+            continue
+        if op == "gt" and not (v > threshold):
+            violations.append(f"{col} < {threshold}")
+        elif op == "lt" and not (v < threshold):
+            violations.append(f"{col} > {threshold}")
+
+    # range checks: (column, low, high)
+    range_checks = [
+        ("GC_Mean_%", 40, 50),
+        ("MADP_%", 5, 15),
+    ]
+    for col, low, high in range_checks:
+        v = _to_float(row.get(col))
+        if v is None:
+            continue
+        if v < low:
+            violations.append(f"{col} < {low}")
+        elif v > high:
+            violations.append(f"{col} > {high}")
+
+    # Fold_80_Penalty must not be inf
+    raw = row.get("Fold_80_Penalty")
+    if raw not in (None, "NA", ""):
+        s = str(raw).strip().lower()
+        is_inf = s in ("inf", "+inf", "infinity")
+        if not is_inf:
+            v = _to_float(raw)
+            is_inf = v is not None and v == float("inf")
+        if is_inf:
+            violations.append("Fold_80_Penalty = inf")
+
+    return " AND ".join(violations) if violations else "OK"
 
 
 def main():
@@ -210,6 +269,8 @@ def main():
             # --- MADP ---
             m = madp.get(s, {})
             row["MADP_%"] = m.get("MADP_%", m.get("MADP", "NA"))
+
+            row["Result"] = evaluate_result(row)
 
             writer.writerow([row[c] for c in FINAL_COLS])
 
