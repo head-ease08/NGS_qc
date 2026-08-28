@@ -122,7 +122,13 @@ REGIONS_TARGETS = (
     else []
 )
 
-
+# Lorenz calculations
+LORENZ_ENABLED = str(config.get("lorenz", "false")).lower() in ("true", "1", "yes")
+LORENZ_DIR = os.path.join(RUN_DIR, "lorenz_output")
+LORENZ_TARGETS = (
+    [os.path.join(LORENZ_DIR, "roc_summary.csv")]
+    if LORENZ_ENABLED else []
+)
 # -----------------------------------------------------
 # Include rules
 # -----------------------------------------------------
@@ -132,7 +138,7 @@ include: "workflow/rules/align.smk"
 include: "workflow/rules/metrics.smk"
 include: "workflow/rules/final.smk"
 include: "workflow/rules/plots.smk"
-
+include: "workflow/rules/lorenz.smk"
 
 # -----------------------------------------------------
 # Target rule (что должно быть в итоге)
@@ -159,3 +165,4 @@ rule all:
         # QC-графики
         os.path.join(FINAL_DIR, "qc_strip_plots.png"),
         os.path.join(FINAL_DIR, "coverage_stacked_bar.png"),
+        *LORENZ_TARGETS

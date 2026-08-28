@@ -147,3 +147,12 @@ regions_order:
   - "AllTandemRepeats"
   - "SimpleRepeat_homopolymer_7to11_slop5"
   - "alldifficultregions"
+
+# =====================================================
+# Lorenz curves calculations
+# Включается флагом: snakemake --config lorenz=True
+# =====================================================
+
+lorenz_bed_file: "/media/genomed/DATA_15Tb/vzyrin/supporting_files/hg38/hg38_Twist_Bioscience_for_Illumina_Exome_2_5.bed"
+lorenz_script: "scripts/lorenz_mosdepth.py"
+lorenz_control_bam: "/media/genomed/DATA_15Tb/mmirny/lorenz_ctrl/PGTNG_270526_01_WGA_n00000.bam"
