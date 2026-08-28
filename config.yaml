@@ -91,7 +91,10 @@ dimers_script: "scripts/calc_adapters_new.sh"
 
 # QC-графики (per-run, после final_metrics.tsv / all_wga_metrics.tsv).
 scatter_plots_script: "scripts/metrics_scatter_plots.py"
-mass_plot_script: "scripts/insert_mass_plot.py"
+mass_plot_script: "scripts/coverage_mass_plot.py"
+
+# Bulk insert size plot - все образцы на одном графике (PE only).
+bulk_insert_size_script: "scripts/bulk_insert_size_plot.py"
 
 # MADP скрипт (твой shell-скрипт).
 madp_script: "scripts/MADP_analysis_full_names.sh"
