@@ -56,6 +56,13 @@ rule flagstat_summary:
 # ВНИМАНИЕ: скрипт использует ХАРДКОДНЫЙ префикс "mosdepth_out".
 # Поэтому параллелить нельзя - запускаем sequentially через ресурс mosdepth_lock.
 
+# -----------------------------------------------------
+# WGA metrics (через calculate_wga_metrics.py)
+# -----------------------------------------------------
+# Префикс mosdepth уникален на образец ({sample}_mosdepth), выходы пишутся
+# по абсолютным путям в WGA_DIR — параллельные джобы не конфликтуют,
+# mosdepth_lock не нужен (см. аналогично gc_depth / regions ниже).
+
 rule wga_metrics:
     input:
         bam=os.path.join(BAM_DIR, "{sample}.bam"),
@@ -66,14 +73,11 @@ rule wga_metrics:
     params:
         script=lambda wc: os.path.join(workflow.basedir, config["wga_script"]),
         outdir=WGA_DIR,
-    resources:
-        mosdepth_lock=1,  # max 1 параллельный запуск (см. --resources в snakemake call)
     threads: 8
     shell:
         """
         mkdir -p {params.outdir}
-        cd {params.outdir}
-        python {params.script} {input.bam}
+        python {params.script} {input.bam} {params.outdir} --threads {threads}
         """
 
 
