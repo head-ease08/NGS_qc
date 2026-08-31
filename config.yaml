@@ -93,14 +93,17 @@ dimers_script: "scripts/calc_adapters_new.sh"
 scatter_plots_script: "scripts/metrics_scatter_plots.py"
 mass_plot_script: "scripts/coverage_mass_plot.py"
 
-# Bulk insert size plot - все образцы на одном графике (PE only).
+# Bulk insert size plot - кривые всех образцов на одном графике (PE only).
 bulk_insert_size_script: "scripts/bulk_insert_size_plot.py"
+insert_size_xlim: 800   # предел оси X в bp
 
-# MADP скрипт (твой shell-скрипт).
+# MADP скрипт (per-sample: <bam> <sample> <bed> <outdir>).
 madp_script: "scripts/MADP_analysis_full_names.sh"
 
-# Insert size скрипт.
+# Insert size скрипт (per-sample Picard: <bam> <sample> <outdir> <picard_jar>).
 insert_size_script: "scripts/insert_size_2.sh"
+insert_size_summary_script: "scripts/insert_size_summary.py"
+picard_jar: "/home/genomed/picard.jar"
 
 # GC content script.
 gc_script: "scripts/gc_content.sh"
@@ -118,6 +121,9 @@ final_table_script: "scripts/build_final_table.py"
 giab_strats_dir: "/media/genomed/DATA_15Tb/mmirny/giab_strats"
 regions_script: "scripts/regions.sh"
 
+# Regions plot script (сводка + хитмап из per-sample tsv).
+regions_plot_script: "scripts/regions_plot.py"
+
 regions_beds:
   - "GRCh38_alldifficultregions.bed.gz"
   - "GRCh38_notinalldifficultregions.bed.gz"
@@ -134,7 +140,9 @@ regions_beds:
 # GC-depth bias analysis
 # Включается вместе с regions: snakemake --config regions=True
 # =====================================================
-gc_depth_script: "scripts/gc_depth.sh"
+gc_depth_windows_script: "scripts/gc_depth_windows.sh"  # окна + GC-бины (1 раз на ран)
+gc_depth_script: "scripts/gc_depth.sh"                  # per-sample mosdepth
+gc_depth_plot_script: "scripts/gc_depth_plot.py"        # сводка + график
 gc_depth_win: 10000       # размер окна в bp
 gc_depth_norm_bin: "40-50"  # бин нормировки (медианный GC)
 
@@ -152,7 +160,7 @@ regions_order:
   - "alldifficultregions"
 
 # =====================================================
-# Lorenz curves calculations
+#    curves calculations
 # Включается флагом: snakemake --config lorenz=True
 # =====================================================
 

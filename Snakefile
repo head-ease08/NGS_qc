@@ -100,6 +100,11 @@ INSERT_SIZE_TARGETS = (
     [os.path.join(INSERT_DIR, "insert_size_summary.tsv")] if LAYOUT == "PE" else []
 )
 
+# Bulk insert size plot: кривые всех образцов на одном графике (PE only)
+BULK_INSERT_TARGETS = (
+    [os.path.join(INSERT_DIR, "insert_size_all_samples.png")] if LAYOUT == "PE" else []
+)
+
 # Оба дополнительных анализа включаются одним флагом: --config regions=True
 REGIONS_ENABLED = str(config.get("regions", "false")).lower() in ("true", "1", "yes")
 
@@ -166,4 +171,5 @@ rule all:
         # QC-графики
         os.path.join(FINAL_DIR, "qc_strip_plots.png"),
         os.path.join(FINAL_DIR, "coverage_stacked_bar.png"),
+        *BULK_INSERT_TARGETS,
         *LORENZ_TARGETS,

@@ -30,3 +30,22 @@ rule coverage_stacked_bar:
         mkdir -p {FINAL_DIR}
         python3 {params.script} --tsv {input.tsv} --out {output.png}
         """
+
+
+if LAYOUT == "PE":
+    rule bulk_insert_size_plot:
+        """Insert size distribution: кривые ВСЕХ образцов на одном графике.
+        Читает Picard *_insert_metrics.txt (выход rule insert_size)."""
+        input:
+            metrics=expand(os.path.join(INSERT_DIR, "{sample}_insert_metrics.txt"), sample=SAMPLES),
+        output:
+            png=os.path.join(INSERT_DIR, "insert_size_all_samples.png"),
+        params:
+            script=os.path.join(workflow.basedir, config["bulk_insert_size_script"]),
+            outdir=INSERT_DIR,
+            xlim=config.get("insert_size_xlim", 800),
+        shell:
+            """
+            python3 {params.script} --indir {params.outdir} --out {output.png} \
+                --xlim {params.xlim}
+            """

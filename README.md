@@ -37,12 +37,19 @@ QC_pipe/
     ├── run_alignment_se.sh          # SE выравнивание (--config layout=SE)
     ├── fastp_filter_se.sh           # вспомогательный SE fastp (standalone)
     ├── calculate_wga_metrics.py
-    ├── MADP_analysis_full_names.sh
-    ├── insert_size_2.sh             # PE only
+    ├── MADP_analysis_full_names.sh  # per-sample MAPD/MADP
+    ├── insert_size_2.sh             # per-sample Picard (PE only)
+    ├── insert_size_summary.py       # сводка insert size из Picard-отчётов
+    ├── bulk_insert_size_plot.py     # кривые всех образцов на одном графике
+    ├── coverage_mass_plot.py        # stacked bar по диапазонам глубины
+    ├── metrics_scatter_plots.py     # strip-plot QC-метрик
     ├── gc_content.sh
     ├── chr_coverage.sh              # TN5 only
-    ├── regions.sh                   # --config regions=True
-    ├── gc_depth.sh                  # --config regions=True
+    ├── regions.sh                   # per-sample, --config regions=True
+    ├── regions_plot.py              # сводка + хитмап (--config regions=True)
+    ├── gc_depth_windows.sh          # окна + GC-бины (1 раз на ран)
+    ├── gc_depth.sh                  # per-sample, --config regions=True
+    ├── gc_depth_plot.py             # сводка + график (--config regions=True)
     └── build_final_table.py
 ```
 
@@ -223,9 +230,14 @@ BAMs
 │   ├── {sample}_coverage_plot.png
 │   └── all_wga_metrics.tsv
 ├── madp_output/
+│   ├── {sample}_madp.tsv
+│   ├── {sample}_log2r.bed
 │   └── madp_summary.tsv
 ├── insert_size_output/
-│   └── insert_size_summary.tsv
+│   ├── {sample}_insert_metrics.txt      # Picard CollectInsertSizeMetrics
+│   ├── {sample}_insert_size_histogram.pdf
+│   ├── insert_size_summary.tsv
+│   └── insert_size_all_samples.png      # кривые всех образцов
 ├── adapter_dimers_output/
 │   └── adapter_dimers_summary.tsv
 ├── gc_output/
@@ -233,9 +245,12 @@ BAMs
 ├── chr_coverage_output/       # TN5 only
 │   └── chr_coverage.tsv
 ├── strat_analysis/            # --config regions=True
+│   ├── {sample}_regions.tsv
 │   ├── coverage_summary.tsv
 │   └── strat_heatmap.png
 ├── gc_coverage_analysis/      # --config regions=True
+│   ├── windows_10000.bed / windows_gc.bed / windows_gcbin.bed
+│   ├── {sample}_gcdepth.tsv
 │   ├── gc_coverage_summary.tsv
 │   └── gc_coverage.png
 └── final/

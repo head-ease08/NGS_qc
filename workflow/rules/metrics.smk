@@ -1,7 +1,10 @@
 # =====================================================
 # Metrics rules: flagstat, WGA, MADP, insert size, dimers
 # =====================================================
-# Все рулы читают BAM из bam_output/. Параллельны между собой.
+# Все рулы читают BAM из bam_output/. Тяжёлые шаги (MADP, insert size,
+# regions, gc_depth) — per-sample: каждый образец отдельный job, Snakemake
+# параллелит по --cores. Сводные таблицы собирают *_summary правила
+# из per-sample выходов.
 
 
 # -----------------------------------------------------
@@ -91,41 +94,75 @@ rule wga_summary:
 
 
 # -----------------------------------------------------
-# MADP (через MADP_analysis_full_names.sh)
+# MADP (per-sample, через MADP_analysis_full_names.sh)
 # -----------------------------------------------------
-# Скрипт идёт по всем BAM в bam_output/ сам. Запускаем как blackbox.
+# Каждый образец — отдельный job, параллелится по --cores.
+# bedtools coverage по 50kb-бинам -> log2-ratio -> MAPD/MADP.
 rule madp:
     input:
-        expand(os.path.join(BAM_DIR, "{sample}.bam"), sample=SAMPLES),
+        bam=os.path.join(BAM_DIR, "{sample}.bam"),
     output:
-        tsv=os.path.join(MADP_DIR, "madp_summary.tsv"),
+        tsv=os.path.join(MADP_DIR, "{sample}_madp.tsv"),
+        log2r=os.path.join(MADP_DIR, "{sample}_log2r.bed"),
     params:
         script=os.path.join(workflow.basedir, config["madp_script"]),
-        run_dir=RUN_DIR,
         bins_bed=config["genome_bins_bed"],
+        outdir=MADP_DIR,
+    threads: 4
     shell:
         """
-        cd {params.run_dir}
-        bash {params.script}
+        bash {params.script} {input.bam} {wildcards.sample} {params.bins_bed} {params.outdir}
+        """
+
+
+rule madp_summary:
+    input:
+        expand(os.path.join(MADP_DIR, "{sample}_madp.tsv"), sample=SAMPLES),
+    output:
+        tsv=os.path.join(MADP_DIR, "madp_summary.tsv"),
+    shell:
+        """
+        head -1 {input[0]} > {output.tsv}
+        for f in {input}; do tail -n +2 "$f" >> {output.tsv}; done
         """
 
 
 # -----------------------------------------------------
-# Insert size (через FULL_insert_size_plot.sh) — только PE
+# Insert size (per-sample Picard) — только PE
 # -----------------------------------------------------
+# Каждый образец — отдельный job (JVM Picard тяжёлый, раньше был
+# последовательный цикл по всем BAM). Samtools-проход удалён: гистограмма
+# уже есть в Picard-выходе, её читают insert_size_summary.py и
+# bulk_insert_size_plot.py (plots.smk).
 if LAYOUT == "PE":
     rule insert_size:
         input:
-            expand(os.path.join(BAM_DIR, "{sample}.bam"), sample=SAMPLES),
+            bam=os.path.join(BAM_DIR, "{sample}.bam"),
+        output:
+            metrics=os.path.join(INSERT_DIR, "{sample}_insert_metrics.txt"),
+            pdf=os.path.join(INSERT_DIR, "{sample}_insert_size_histogram.pdf"),
+        params:
+            script=os.path.join(workflow.basedir, config["insert_size_script"]),
+            outdir=INSERT_DIR,
+            picard=config["picard_jar"],
+        threads: 4
+        shell:
+            """
+            bash {params.script} {input.bam} {wildcards.sample} {params.outdir} {params.picard}
+            """
+
+
+    rule insert_size_summary:
+        input:
+            metrics=expand(os.path.join(INSERT_DIR, "{sample}_insert_metrics.txt"), sample=SAMPLES),
         output:
             tsv=os.path.join(INSERT_DIR, "insert_size_summary.tsv"),
         params:
-            script=os.path.join(workflow.basedir, config["insert_size_script"]),
-            run_dir=RUN_DIR,
+            script=os.path.join(workflow.basedir, config["insert_size_summary_script"]),
+            outdir=INSERT_DIR,
         shell:
             """
-            cd {params.run_dir}
-            bash {params.script}
+            python {params.script} --indir {params.outdir} --out {output.tsv}
             """
 
 
@@ -181,67 +218,99 @@ rule gc_content:
 # -----------------------------------------------------
 # GC-depth bias analysis (--config regions=True)
 # -----------------------------------------------------
+# Три правила: gc_depth_windows (окна + GC-бины, один раз на ран),
+# gc_depth (per-sample mosdepth по окнам), gc_depth_summary (сводка + график).
+# Префиксы mosdepth уникальны per-sample -> mosdepth_lock не нужен.
 if REGIONS_ENABLED:
+    rule gc_depth_windows:
+        input:
+            ref=config["reference"],
+        output:
+            gcbin=os.path.join(GC_DEPTH_DIR, "windows_gcbin.bed"),
+        params:
+            script=os.path.join(workflow.basedir, config["gc_depth_windows_script"]),
+            outdir=GC_DEPTH_DIR,
+            win=config.get("gc_depth_win", 10000),
+        shell:
+            """
+            bash {params.script} {input.ref} {params.outdir} {params.win}
+            """
+
+
     rule gc_depth:
         input:
-            bams=expand(os.path.join(BAM_DIR, "{sample}.bam"), sample=SAMPLES),
-            bais=expand(os.path.join(BAM_DIR, "{sample}.bam.bai"), sample=SAMPLES),
+            bam=os.path.join(BAM_DIR, "{sample}.bam"),
+            gcbin=os.path.join(GC_DEPTH_DIR, "windows_gcbin.bed"),
+        output:
+            tsv=os.path.join(GC_DEPTH_DIR, "{sample}_gcdepth.tsv"),
+        params:
+            script=os.path.join(workflow.basedir, config["gc_depth_script"]),
+            outdir=GC_DEPTH_DIR,
+            win=config.get("gc_depth_win", 10000),
+        threads: config["threads"].get("gc_depth", 4)
+        shell:
+            """
+            bash {params.script} {input.bam} {wildcards.sample} {input.gcbin} \
+                {params.outdir} {threads} {params.win}
+            """
+
+
+    rule gc_depth_summary:
+        input:
+            tsvs=expand(os.path.join(GC_DEPTH_DIR, "{sample}_gcdepth.tsv"), sample=SAMPLES),
         output:
             tsv=os.path.join(GC_DEPTH_DIR, "gc_coverage_summary.tsv"),
             png=os.path.join(GC_DEPTH_DIR, "gc_coverage.png"),
         params:
-            script=os.path.join(workflow.basedir, config["gc_depth_script"]),
-            bam_dir=BAM_DIR,
-            ref=config["reference"],
-            out_dir=GC_DEPTH_DIR,
-            threads=config["threads"].get("gc_depth", 4),
-            win=config.get("gc_depth_win", 10000),
+            script=os.path.join(workflow.basedir, config["gc_depth_plot_script"]),
+            outdir=GC_DEPTH_DIR,
             norm_bin=config.get("gc_depth_norm_bin", "40-50"),
-        resources:
-            mosdepth_lock=1,
         shell:
             """
-            bash {params.script} \
-                {params.bam_dir} \
-                {params.ref} \
-                {params.out_dir} \
-                {params.threads} \
-                {params.win} \
-                {params.norm_bin}
+            python {params.script} --indir {params.outdir} --summary {output.tsv} \
+                --png {output.png} --norm-bin {params.norm_bin}
             """
 
 
 # -----------------------------------------------------
 # GIAB Stratification regions analysis (--config regions=True)
 # -----------------------------------------------------
+# Per-sample mosdepth по всем BED-стратам + отдельное правило сводки/хитмапа.
+# Префиксы mosdepth уникальны per-sample -> mosdepth_lock не нужен.
 if REGIONS_ENABLED:
     rule regions:
         input:
-            bams=expand(os.path.join(BAM_DIR, "{sample}.bam"), sample=SAMPLES),
-            bais=expand(os.path.join(BAM_DIR, "{sample}.bam.bai"), sample=SAMPLES),
+            bam=os.path.join(BAM_DIR, "{sample}.bam"),
+        output:
+            tsv=os.path.join(REGIONS_DIR, "{sample}_regions.tsv"),
+        params:
+            script=os.path.join(workflow.basedir, config["regions_script"]),
+            bed_dir=config["giab_strats_dir"],
+            out_dir=REGIONS_DIR,
+            beds=",".join(config.get("regions_beds", [])),
+        threads: config["threads"].get("regions", 4)
+        shell:
+            """
+            REGIONS_BEDS="{params.beds}" \
+            bash {params.script} {input.bam} {wildcards.sample} \
+                {params.bed_dir} {params.out_dir} {threads}
+            """
+
+
+    rule regions_summary:
+        input:
+            tsvs=expand(os.path.join(REGIONS_DIR, "{sample}_regions.tsv"), sample=SAMPLES),
         output:
             tsv=os.path.join(REGIONS_DIR, "coverage_summary.tsv"),
             png=os.path.join(REGIONS_DIR, "strat_heatmap.png"),
         params:
-            script=os.path.join(workflow.basedir, config["regions_script"]),
-            bam_dir=BAM_DIR,
-            bed_dir=config["giab_strats_dir"],
+            script=os.path.join(workflow.basedir, config["regions_plot_script"]),
             out_dir=REGIONS_DIR,
-            threads=config["threads"].get("regions", 4),
-            beds=",".join(config.get("regions_beds", [])),
             order=",".join(config.get("regions_order", [])),
-        resources:
-            mosdepth_lock=1,
         shell:
             """
-            mkdir -p {params.out_dir}
-            REGIONS_BEDS="{params.beds}" \
-            REGIONS_ORDER="{params.order}" \
-            bash {params.script} \
-                {params.bam_dir} \
-                {params.bed_dir} \
-                {params.out_dir} \
-                {params.threads}
+            python {params.script} --indir {params.out_dir} --summary {output.tsv} \
+                --png {output.png} --order {params.order}
             """
 
 
