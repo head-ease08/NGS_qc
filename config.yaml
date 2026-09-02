@@ -31,7 +31,7 @@ layout: "PE"
 # =====================================================
 reference: "/media/genomed/DATA_15Tb/SPET/REF/ucsc.hg38.fa"
 genome_bins_bed: "/media/genomed/DATA_15Tb/emarenina/SRLSY/7_RUN/genome_50kb.bed"
-
+bismark_reference: "/media/genomed/DATA_15Tb/SPET/REF"
 # =====================================================
 # Параметры протокола (адаптеры + fastp)
 # =====================================================
@@ -72,6 +72,7 @@ threads:
   fastp: 32
   align: 32        # blackbox-скрипт сам решает - параметр для совместимости
   samtools: 16
+  bismark: 32
 
 # =====================================================
 # Внешние скрипты (blackbox-вызовы)
@@ -167,3 +168,7 @@ regions_order:
 lorenz_bed_file: "/media/genomed/DATA_15Tb/vzyrin/supporting_files/hg38/hg38_Twist_Bioscience_for_Illumina_Exome_2_5.bed"
 lorenz_script: "scripts/lorenz_mosdepth.py"
 lorenz_control_bam: "/media/genomed/DATA_15Tb/mmirny/lorenz_ctrl/PGTNG_270526_01_WGA_n00000.bam"
+
+
+
+bismark_script: "scripts/bismark.sh"

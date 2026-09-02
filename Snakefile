@@ -89,6 +89,8 @@ GC_DIR = os.path.join(RUN_DIR, "gc_output")
 CHR_COV_DIR = os.path.join(RUN_DIR, "chr_coverage_output")
 FINAL_DIR = os.path.join(RUN_DIR, "final")
 REGIONS_DIR = os.path.join(RUN_DIR, "strat_analysis")
+LORENZ_DIR = os.path.join(RUN_DIR, "lorenz_output")
+BISMARK_DIR = os.path.join(RUN_DIR, "bismark_output")
 
 # Conditional targets — chr coverage only for TN5
 CHR_COV_TARGETS = (
@@ -129,11 +131,21 @@ REGIONS_TARGETS = (
 
 # Lorenz calculations
 LORENZ_ENABLED = str(config.get("lorenz", "false")).lower() in ("true", "1", "yes")
-LORENZ_DIR = os.path.join(RUN_DIR, "lorenz_output")
 LORENZ_TARGETS = (
     [os.path.join(LORENZ_DIR, "roc_summary.csv")]
     if LORENZ_ENABLED else []
 )
+
+# Bismark methylation analysis
+# Bismark methylation analysis
+BISMARK_ENABLED = str(config.get("bismark", "false")).lower() in ("true","1","yes")
+BISMARK_TARGETS = (
+    expand(os.path.join(BISMARK_DIR, "{sample}", "bismark_summary_report.html"),
+    sample=SAMPLES
+    )
+    if BISMARK_ENABLED else []
+)
+
 # -----------------------------------------------------
 # Include rules
 # -----------------------------------------------------
@@ -144,6 +156,7 @@ include: "workflow/rules/metrics.smk"
 include: "workflow/rules/final.smk"
 include: "workflow/rules/plots.smk"
 include: "workflow/rules/lorenz.smk"
+include: "workflow/rules/bismark.smk"
 
 
 # -----------------------------------------------------
@@ -173,3 +186,4 @@ rule all:
         os.path.join(FINAL_DIR, "coverage_stacked_bar.png"),
         *BULK_INSERT_TARGETS,
         *LORENZ_TARGETS,
+        *BISMARK_TARGETS,
