@@ -8,20 +8,24 @@
 #   2. GC% каждого окна (bedtools nuc)
 #   3. разбиение окон на 10%-GC бины -> windows_gcbin.bed
 #
-# Usage: gc_depth_windows.sh <ref> <outdir> <win_bp>
+# Usage: gc_depth_windows.sh <ref> <outdir> <win_bp> [chrom_regex]
+# chrom_regex - какие контиги из .fai брать в окна (по умолчанию основные
+# человеческие хромосомы). Для не-человеческих референсов (см. genomes.*.chrom_regex
+# в config.yaml, напр. lambda: "^NC_001416\.1$") передавай свой.
 set -euo pipefail
 
-REF=${1:?Usage: gc_depth_windows.sh <ref> <outdir> <win_bp>}
-OUT=${2:?Usage: gc_depth_windows.sh <ref> <outdir> <win_bp>}
+REF=${1:?Usage: gc_depth_windows.sh <ref> <outdir> <win_bp> [chrom_regex]}
+OUT=${2:?Usage: gc_depth_windows.sh <ref> <outdir> <win_bp> [chrom_regex]}
 WIN=${3:-10000}
+CHROM_REGEX=${4:-'^chr([0-9]+|X|Y)$'}
 
 mkdir -p "$OUT"
 
 # ===== 1. WINDOWS BED =====
 WINDOWS="$OUT/windows_${WIN}.bed"
 if [[ ! -f "$WINDOWS" ]]; then
-  echo "Creating ${WIN} bp windows..."
-  awk -v OFS="\t" '$1 ~ /^chr([0-9]+|X|Y)$/ {print $1, $2}' "${REF}.fai" > "$OUT/chrom.sizes"
+  echo "Creating ${WIN} bp windows (chrom_regex=${CHROM_REGEX})..."
+  awk -v OFS="\t" -v re="$CHROM_REGEX" '$1 ~ re {print $1, $2}' "${REF}.fai" > "$OUT/chrom.sizes"
   bedtools makewindows -g "$OUT/chrom.sizes" -w "$WIN" > "$WINDOWS"
 fi
 

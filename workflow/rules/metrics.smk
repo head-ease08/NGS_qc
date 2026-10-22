@@ -171,7 +171,9 @@ if LAYOUT == "PE":
 
 
 # -----------------------------------------------------
-# Adapter dimers (awk-скрипт: adapter в первых 5bp R1)
+# Adapter dimers (awk-скрипт: adapter в первых 5bp R1) +
+# доп. метрика индексных праймер-димеров (см. protocols.*.index_primer_seq;
+# пусто у протокола - колонки Primer_dimers/Primer_dimers_% будут нулевыми).
 # -----------------------------------------------------
 rule adapter_dimers:
     input:
@@ -181,10 +183,12 @@ rule adapter_dimers:
     params:
         script=os.path.join(workflow.basedir, config["dimers_script"]),
         adapter=DIMER_ADAPTER_SEQ,
+        primer=INDEX_PRIMER_SEQ,
+        window=PRIMER_DIMER_WINDOW_BP,
     shell:
         """
         mkdir -p {DIMERS_DIR}
-        bash {params.script} {input.r1} {wildcards.sample} {params.adapter} > {output.tsv}
+        bash {params.script} {input.r1} {wildcards.sample} "{params.adapter}" "{params.primer}" "{params.window}" > {output.tsv}
         """
 
 
@@ -195,7 +199,7 @@ rule adapter_dimers_summary:
         tsv=os.path.join(DIMERS_DIR, "adapter_dimers_summary.tsv"),
     shell:
         """
-        echo -e "Sample\\tTotal_reads\\tAdapter_dimers\\tAdapter_dimers_%" > {output.tsv}
+        echo -e "Sample\\tTotal_reads\\tAdapter_dimers\\tAdapter_dimers_%\\tPrimer_dimers\\tPrimer_dimers_%" > {output.tsv}
         cat {input} >> {output.tsv}
         """
 
@@ -235,9 +239,10 @@ if REGIONS_ENABLED:
             script=os.path.join(workflow.basedir, config["gc_depth_windows_script"]),
             outdir=GC_DEPTH_DIR,
             win=config.get("gc_depth_win", 10000),
+            chrom_regex=config.get("chrom_regex", "^chr([0-9]+|X|Y)$"),
         shell:
             """
-            bash {params.script} {input.ref} {params.outdir} {params.win}
+            bash {params.script} {input.ref} {params.outdir} {params.win} "{params.chrom_regex}"
             """
 
 
@@ -319,9 +324,12 @@ if REGIONS_ENABLED:
 
 
 # -----------------------------------------------------
-# Chr coverage (только для TN5, samtools coverage)
+# Chr coverage (per-chromosome depth/width table, samtools coverage)
+# Включается по флагу  --config chr_coverage=True
+# По умолчанию 'auto' — включается только для протокола TN5
+# (см. CHR_COV_ENABLED в Snakefile).
 # -----------------------------------------------------
-if PROTOCOL == "TN5":
+if CHR_COV_ENABLED:
     rule chr_coverage:
         input:
             expand(os.path.join(BAM_DIR, "{sample}.bam"), sample=SAMPLES),
@@ -330,8 +338,9 @@ if PROTOCOL == "TN5":
         params:
             script=os.path.join(workflow.basedir, config["chr_coverage_script"]),
             bam_dir=BAM_DIR,
+            chrom_regex=config.get("chrom_regex", "^chr([0-9]{1,2}|X|Y|M)$"),
         shell:
             """
             mkdir -p $(dirname {output.tsv})
-            bash {params.script} {params.bam_dir} {output.tsv}
+            bash {params.script} {params.bam_dir} {output.tsv} "{params.chrom_regex}"
             """

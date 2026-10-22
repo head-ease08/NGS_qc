@@ -1,0 +1,16 @@
+# Conda env для run_ffpe_post.py (Python-зависимости: pysam, numpy, pandas, scipy).
+# Создать:  conda env create -f workflow/envs/ffpe_post.yaml
+# Активировать: conda activate ffpe_post
+# Или указать в config.yaml:  ffpe_post.conda_env: "ffpe_post"
+name: ffpe_post
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - pysam
+  - numpy
+  - pandas
+  - scipy
+  - samtools
+  - htslib    # bgzip, tabix

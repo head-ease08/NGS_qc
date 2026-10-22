@@ -1,0 +1,93 @@
+# =====================================================
+# Pixi environment for NGS_QC_1.2 pipeline
+# =====================================================
+# Создание окружения:
+#   pixi install
+#
+# Активация:
+#   pixi shell
+#   # или для одной команды:
+#   pixi run snakemake --cores 64 --configfile config_bam_vc.yaml
+#
+# Запуск пайплайна:
+#   pixi run snakemake --cores 64 --latency-wait 60 --configfile config_bam_vc.yaml
+#   pixi run snakemake --cores 64 --latency-wait 60 --configfile config_bam_ffpe.yaml
+#
+# ВАЖНО:
+#   - ffpolish (FFPE-постпроцессинг) НЕ доступен в conda/bioconda.
+#     Его нужно установить отдельно и положить в PATH, либо указать
+#     полный путь в config: ffpe_post.ffpolish_bin=/path/to/ffpolish
+#   - lorenz_class.py отсутствует в scripts/ — модуль lorenz не запустится
+#     без него. Нужен отдельный файл lorenz_class.py.
+# =====================================================
+
+[project]
+name = "ngs-qc"
+version = "1.2.0"
+description = "NGS QC pipeline: QC -> fastp -> align -> metrics -> variant calling -> FFPE post"
+channels = ["conda-forge", "bioconda"]
+platforms = ["linux-64"]
+
+[dependencies]
+# --- Pipeline orchestrator ---
+snakemake = ">=7.0"
+python = ">=3.11"
+
+# --- Aligners ---
+bwa-mem2 = "*"
+
+# --- SAM/BAM tools ---
+samtools = ">=1.17"
+htslib = "*"          # bgzip, tabix
+mosdepth = "*"
+bedtools = "*"
+bcftools = "*"
+pigz = "*"
+
+# --- QC / trimming ---
+fastqc = "*"
+multiqc = "*"
+fastp = "*"
+
+# --- Variant calling ---
+gatk4 = "*"          # Mutect2 somatic (входит в gatk4)
+freebayes = "*"
+
+# --- Methylation (bismark, опционально: --config bismark=True) ---
+bismark = "*"
+bowtie2 = "*"          # bismark зависит от bowtie2
+
+# --- Picard (insert size) ---
+picard = "*"
+openjdk = ">=17"
+
+# --- Lorenz (опционально: --config lorenz=True) ---
+# ВНИМАНИЕ: scripts/lorenz_class.py отсутствует в репозитории.
+# Модуль lorenz упадёт с ImportError без этого файла.
+
+# --- Shell utilities ---
+gawk = "*"
+parallel = "*"
+sed = "*"
+coreutils = "*"
+
+# --- Graphviz (для snakemake --rulegraph) ---
+graphviz = "*"
+
+# --- Python libraries (для скриптов пайплайна) ---
+pysam = "*"
+numpy = "*"
+pandas = "*"
+scipy = "*"
+matplotlib-base = "*"
+seaborn = "*"
+
+# =====================================================
+# Ручная установка (не доступны в conda/bioconda)
+# =====================================================
+#
+# --- ffpolish ---
+# НЕ доступен в conda/bioconda.
+# См. https://github.com/hyunyul/FFPolish (или внутренний бинарь).
+# После установки укажи: --config ffpe_post.ffpolish_bin=/path/to/ffpolish
+# или положи ffpolish в PATH.

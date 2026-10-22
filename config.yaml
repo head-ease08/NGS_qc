@@ -2,6 +2,9 @@
 # Snakemake pipeline config
 # =====================================================
 
+# Версия пайплайна (см. CHANGELOG.md).
+version: "1.2.0"
+
 # Корневая директория рана. Папка вида N_RUN (например 8_RUN).
 # Внутри лежат подпапки протоколов: SRSLY_300426/, PGTNG_250626/ и т.п.
 # Финальные TSV-таблицы, bam_output, wga_metrics_output и пр. лягут СЮДА.
@@ -27,17 +30,38 @@ exclude_patterns:
 layout: "PE"
 
 # =====================================================
-# Референс / индексы
+# Референс / индексы - пресет генома
 # =====================================================
-reference: "/media/genomed/DATA_15Tb/SPET/REF/ucsc.hg38.fa"
-genome_bins_bed: "/media/genomed/DATA_15Tb/emarenina/SRLSY/7_RUN/genome_50kb.bed"
+# Выбор пресета генома (аналогично protocol ниже).
+# Переопределить без правки файла: snakemake --config genome=lambda
+genome: "human"
+
+genomes:
+  human:
+    reference: "/media/genomed/DATA_15Tb/SPET/REF/ucsc.hg38.fa"
+    genome_bins_bed: "/media/genomed/DATA_15Tb/emarenina/SRLSY/7_RUN/genome_50kb.bed"
+    # regex главных контигов - используется chr_coverage и gc_depth (regions=True)
+    chrom_regex: "^chr([0-9]{1,2}|X|Y|M)$"
+
+  lambda:
+    # Контрольный геном фага лямбда (NC_001416.1, 48502 bp) - для оценки
+    # равномерности покрытия после WGA на маленьком эталонном геноме, без
+    # шума человеческого генома (перенесено из старой версии пайплайна,
+    # QC_pipe_new_al). Референс + готовый bwa-mem2 индекс + .fai + bins
+    # лежат в resources/lambda/ - пересобирать индекс не нужно.
+    reference: "resources/lambda/lambda.fasta"
+    genome_bins_bed: "resources/lambda/lambda_bins_500bp.bed"
+    chrom_regex: "^NC_001416\\.1$"
+
+# Референс для bismark (метилирование, SPET) - не зависит от пресета genome
+# выше, используется только при --config bismark=True (человеческий геном).
 bismark_reference: "/media/genomed/DATA_15Tb/SPET/REF"
 # =====================================================
 # Параметры протокола (адаптеры + fastp)
 # =====================================================
-# Поддерживаемые протоколы: "SRSLY", "PGTNG", "SG" (shotgun), "PTA"
+# Поддерживаемые протоколы: "SRSLY", "PGTNG", "SG" (shotgun), "PTA", "MALBAC"
 # Для SRSLY - указываем адаптеры явно (вставь свои последовательности).
-# Для SG/PGTNG/PTA - fastp с auto-detect (--detect_adapter_for_pe).
+# Для SG/PGTNG/PTA/MALBAC - fastp с auto-detect (--detect_adapter_for_pe).
 protocol: "SRSLY"
 
 # Конфиг fastp по протоколам. Не трогай ключи, меняй только значения.
@@ -47,22 +71,46 @@ protocols:
     # Если в этом ране индекс попал в R2 (как в 8_RUN) - добавь "--trim_tail2 8" сюда же.
     # Adapter seq для подсчёта adapter dimers (awk-скрипт, поиск в первых 5bp R1):
     dimer_adapter_seq: "AGATCGGAAGAGC"
+    # Доп. метрика: индексные праймер-димеры (см. calc_adapters_new.sh).
+    # Пусто = метрика выключена для этого протокола.
+    index_primer_seq: ""
 
   PGTNG:
     fastp_extra: "--detect_adapter_for_pe"
     dimer_adapter_seq: "AGATCGGAAGAGC"
+    index_primer_seq: ""
+
+  MALBAC:
+    fastp_extra: "--detect_adapter_for_pe"
+    # Обычные адаптеры Illumina TruSeq (auto-detect fastp'ом).
+    dimer_adapter_seq: "AGATCGGAAGAGC"
+    # Индексные праймер-димеры (доп. метрика, СВЕРХ обычных adapter dimers
+    # выше; i5 без индекса): начало рида (строго с позиции 1) = 5
+    # произвольных нуклеотидов + GGG или TTT (часть праймера). Формат
+    # "N-префикс:варианты через запятую".
+    # ВАЖНО: это НЕ просто "рид начался с праймера" (так начинается любой
+    # нормальный рид этого протокола) - засчитывается, только если сразу
+    # ПОСЛЕ праймерного мотива, в окне primer_dimer_window_bp от начала
+    # рида, встречается ещё и dimer_adapter_seq (второй конец конструкции,
+    # т.е. геном между праймером и адаптером отсутствует - см.
+    # calc_adapters_new.sh).
+    index_primer_seq: "NNNNN:GGG,TTT"
+    primer_dimer_window_bp: 60
 
   SG:
     fastp_extra: "--detect_adapter_for_pe"
     dimer_adapter_seq: "AGATCGGAAGAGC"
+    index_primer_seq: ""
 
   PTA:
     fastp_extra: "--detect_adapter_for_pe"
     dimer_adapter_seq: "AGATCGGAAGAGC"
+    index_primer_seq: ""
 
   TN5:
     fastp_extra: "--adapter_sequence TCGTCGGCAGCGTCAGATGTGTATAAGAGACAG --adapter_sequence_r2 GTCTCGTGGGCTCGGAGATGTGTATAAGAGACAG"
     dimer_adapter_seq: "TCGTCGGCAGCGTCAGATGTGTATAAGAGACAG"
+    index_primer_seq: ""
 
 # =====================================================
 # Ресурсы
@@ -73,6 +121,9 @@ threads:
   align: 32        # blackbox-скрипт сам решает - параметр для совместимости
   samtools: 16
   bismark: 32
+  mutect2: 8
+  freebayes: 8
+  ffpe_post: 4
 
 # =====================================================
 # Внешние скрипты (blackbox-вызовы)
@@ -109,8 +160,11 @@ picard_jar: "/home/genomed/picard.jar"
 # GC content script.
 gc_script: "scripts/gc_content.sh"
 
-# Chr coverage script (TN5 only).
+# Chr coverage script (per-chromosome depth/width table).
+# Включается по флагу: snakemake --config chr_coverage=True
+# По умолчанию 'auto' — включается только для протокола TN5.
 chr_coverage_script: "scripts/chr_coverage.sh"
+chr_coverage: "auto"
 
 # Final table assembly.
 final_table_script: "scripts/build_final_table.py"
@@ -172,3 +226,69 @@ lorenz_control_bam: "/media/genomed/DATA_15Tb/mmirny/lorenz_ctrl/PGTNG_270526_01
 
 
 bismark_script: "scripts/bismark.sh"
+
+# =====================================================
+# Источник образцов: fastq (по умолчанию) | bam
+# sample_source=bam — вариантколлинг из ГОТОВЫХ BAM-файлов, без
+# upstream-шагов (QC/fastp/align/metrics/final/plots). Образцы
+# обнаруживаются по BAM-файлам в bam_input_dir (см. ниже), а не по
+# FASTQ. rule all в этом режиме требует только VCF + FFPE-выходы.
+# Переопределить: snakemake --config sample_source=bam
+# =====================================================
+sample_source: "fastq"
+
+# Каталог с готовыми BAM-файлами (только при sample_source=bam).
+# По умолчанию — bam_output/ внутри run_dir (тогда BAM-файлы должны
+# лежать там). Можно указать внешний каталог — тогда BAM-файлы
+# будут symlink'нуты в run_dir/bam_output/ правилом import_bam.
+bam_input_dir: ""
+
+# Glob для BAM-файлов внутри bam_input_dir (только при sample_source=bam).
+# Имя образца = имя BAM без расширения (.bam).
+bam_glob: "*.bam"
+
+# =====================================================
+# Биоматериал: gDNA (по умолчанию) | FFPE
+# При biomaterial=FFPE запускается постпроцессинг BAM-файлов
+# (run_ffpe_post.py) - FFPolish + собственные pysam-метрики
+# + композитный FINAL_STATUS. Требует variant_calling.somatic=True
+# (нужен somatic VCF от Mutect2).
+# Переопределить: snakemake --config biomaterial=FFPE
+# =====================================================
+biomaterial: "gDNA"
+
+# =====================================================
+# Variant calling (по умолчанию выключен)
+#   somatic:  GATK Mutect2 (tumor-only или tumor+normal)
+#   germline: freebayes
+# Включение: --config variant_calling.somatic=True
+#           --config variant_calling.germline=True
+# =====================================================
+variant_calling:
+  somatic: false    # GATK Mutect2 (tumor-only по умолчанию)
+  germline: false   # freebayes germline
+  # Matched normal BAM для Mutect2 (опционально; пусто = tumor-only).
+  normal_bam: ""
+  # BED таргет-регионов (опционально; пусто = whole genome).
+  # Используется и Mutect2 (--intervals), и freebayes (--targets).
+  panel_bed: ""
+
+# =====================================================
+# FFPE post-processing (run_ffpe_post.py)
+# Запускается только при biomaterial=FFPE + variant_calling.somatic=True.
+# Пороги композитного скорера остаются дефолтными в run_ffpe_post.py.
+# =====================================================
+ffpe_post:
+  # FFPolish binary (по умолчанию из PATH).
+  ffpolish_bin: "ffpolish"
+  # Conda env с pysam, numpy, pandas, scipy (пусто = текущее окружение).
+  # См. workflow/envs/ffpe_post.yaml.
+  conda_env: ""
+  # Panel BED (таргет-регионы; отдельный от variant_calling.panel_bed).
+  panel_bed: ""
+  # Sample info params
+  read_length: 150
+  adapter_r1: "AGATCGGAAGAGCACACGTCTGAACTCCAGTCA"
+  adapter_r2: "AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT"
+  organism: "hg38"
+  panel_name: ""

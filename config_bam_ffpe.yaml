@@ -1,0 +1,52 @@
+# =====================================================
+# BAM-mode: вариантколлинг + FFPE-постпроцессинг
+# Запуск:
+#   snakemake --cores 64 --latency-wait 60 --configfile config_bam_ffpe.yaml
+# =====================================================
+
+# Корневая директория рана (сюда лягут variant_calling_output/ и ffpe_post_output/).
+run_dir: "/media/genomed/DATA_15Tb/mmirny/FFPE_run"
+
+# Источник образцов: BAM-файлы вместо FASTQ.
+sample_source: "bam"
+
+# Каталог с готовыми BAM-файлами.
+# Пусто = run_dir/bam_output/ (BAMы должны лежать там).
+bam_input_dir: ""
+
+# Glob для BAM-файлов внутри bam_input_dir.
+# Имя образца = имя BAM без .bam. BAI ищется рядом: {sample}.bam.bai или {sample}.bai.
+bam_glob: "*.bam"
+
+# Пресет генома (human | lambda). Пути референса/bins берутся из config.yaml -> genomes.
+genome: "human"
+
+# Биоматериал: FFPE — включает постпроцессинг (FFPolish + pysam-метрики).
+# Требует variant_calling.somatic=true (нужен somatic VCF от Mutect2).
+biomaterial: "FFPE"
+
+# Вариантколлинг.
+variant_calling:
+  somatic: true      # GATK Mutect2 (обязательно для FFPE)
+  germline: false    # freebayes germline
+  # Matched normal BAM для Mutect2 (пусто = tumor-only).
+  normal_bam: ""
+  # BED таргет-регионов (пусто = whole genome).
+  panel_bed: ""
+
+# FFPE post-processing (run_ffpe_post.py).
+# Параметры sample info берутся отсюда.
+ffpe_post:
+  # FFPolish binary (по умолчанию из PATH).
+  ffpolish_bin: "ffpolish"
+  # Conda env с pysam, numpy, pandas, scipy (пусто = текущее окружение).
+  # См. workflow/envs/ffpe_post.yaml.
+  conda_env: "ffpe_post"
+  # Panel BED (таргет-регионы; отдельный от variant_calling.panel_bed).
+  panel_bed: ""
+  # Sample info params
+  read_length: 150
+  adapter_r1: "AGATCGGAAGAGCACACGTCTGAACTCCAGTCA"
+  adapter_r2: "AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT"
+  organism: "hg38"
+  panel_name: ""

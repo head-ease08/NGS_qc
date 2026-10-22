@@ -1,3 +1,0 @@
-ValueError in file /media/genomed/DATA_15Tb/mmirny/QC_pipe/Snakefile, line 59:
-No samples found in /media/genomed/DATA_15Tb/mmirny/SRSLY260518 matching GNIPT_260430_*
-  File "/media/genomed/DATA_15Tb/mmirny/QC_pipe/Snakefile", line 59, in <module>

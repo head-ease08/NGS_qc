@@ -14,6 +14,11 @@ rule final_table:
         ),
         dimers=os.path.join(DIMERS_DIR, "adapter_dimers_summary.tsv"),
         gc=os.path.join(GC_DIR, "gc_content.tsv"),
+        # FFPE post summary (опционально, только при biomaterial=FFPE + somatic)
+        ffpe=(
+            [os.path.join(FFPE_DIR, "ffpe_post_summary.tsv")]
+            if (FFPE_ENABLED and VC_SOMATIC_ENABLED) else []
+        ),
         # fastp JSON для каждого образца
         fastp_json=[os.path.join(SAMPLES_DICT[s]["dir"], f"{s}_fastp.json") for s in SAMPLES],
     output:
@@ -25,6 +30,10 @@ rule final_table:
             f'--insert_size {os.path.join(INSERT_DIR, "insert_size_summary.tsv")}'
             if LAYOUT == "PE" else ""
         ),
+        ffpe_arg=(
+            f'--ffpe {os.path.join(FFPE_DIR, "ffpe_post_summary.tsv")}'
+            if (FFPE_ENABLED and VC_SOMATIC_ENABLED) else ""
+        ),
     shell:
         """
         mkdir -p $(dirname {output.tsv})
@@ -35,6 +44,7 @@ rule final_table:
             {params.insert_size_arg} \
             --dimers {input.dimers} \
             --gc {input.gc} \
+            {params.ffpe_arg} \
             --run_dir {params.run_dir} \
             --out {output.tsv}
         """

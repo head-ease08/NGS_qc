@@ -9,6 +9,7 @@ build_final_table.py
   - insert_size_summary.tsv (insert size analysis)
   - adapter_dimers_summary.tsv (cutadapt)
   - fastp_*.json (per-sample, для total_reads / passed / insert_peak / dup_rate)
+  - ffpe_post_summary.tsv (опционально, только при biomaterial=FFPE)
 
 Финальная структура колонок (в том же порядке как Новая_таблица.xlsx):
   Sample
@@ -21,6 +22,8 @@ build_final_table.py
   Insert size peak
   Reads duplicated_%
   Adapter dimers_%
+  Primer dimers_% (индексные праймер-димеры, см. adapter_dimers_summary.tsv;
+                    пока без QC-порога в evaluate_result)
   Total_Bases
   Bases_0x
   Mean_Coverage
@@ -31,6 +34,8 @@ build_final_table.py
   P1_Coverage P5_Coverage P10_Coverage P20_Coverage P50_Coverage P80_Coverage P90_Coverage P95_Coverage P99_Coverage
   %_Bases_0x %_Bases_1x %_Bases_10x %_Bases_20x %_Bases_50x
   MADP_%
+  FFPE_QC            (агрегированный статус FFPE-постпроцессинга; NA если не FFPE)
+  FFPE_PassFail      (PASS/FAIL/NA)
 """
 
 import argparse
@@ -52,6 +57,7 @@ FINAL_COLS = [
     "Insert size peak",
     "Reads duplicated_%",
     "Adapter dimers_%",
+    "Primer dimers_%",
     "GC_R1_%",
     "GC_R2_%",
     "GC_Mean_%",
@@ -77,6 +83,8 @@ FINAL_COLS = [
     "%_Bases_20x",
     "%_Bases_50x",
     "MADP_%",
+    "FFPE_QC",
+    "FFPE_PassFail",
 ]
 
 
@@ -180,6 +188,7 @@ def main():
     ap.add_argument("--insert_size", required=False, default=None)
     ap.add_argument("--dimers", required=True)
     ap.add_argument("--gc", required=True)
+    ap.add_argument("--ffpe", required=False, default=None)
     ap.add_argument("--run_dir", required=True)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
@@ -190,11 +199,12 @@ def main():
     insert_size = load_tsv(args.insert_size) if args.insert_size else {}
     dimers = load_tsv(args.dimers)
     gc = load_tsv(args.gc)
+    ffpe = load_tsv(args.ffpe) if args.ffpe else {}
     fastp = load_fastp(args.run_dir)
 
     # Union всех образцов
     all_samples = set()
-    for d in (flagstat, wga, madp, insert_size, dimers, gc, fastp):
+    for d in (flagstat, wga, madp, insert_size, dimers, gc, ffpe, fastp):
         all_samples.update(d.keys())
     all_samples = sorted(all_samples)
 
@@ -227,9 +237,10 @@ def main():
             row["Reads mapped"] = fs.get("Reads_mapped", "NA")
             row["Alignment reads_%"] = fs.get("Alignment_reads_%", "NA")
 
-            # --- adapter dimers ---
+            # --- adapter dimers / primer dimers ---
             dm = dimers.get(s, {})
             row["Adapter dimers_%"] = dm.get("Adapter_dimers_%", "NA")
+            row["Primer dimers_%"] = dm.get("Primer_dimers_%", "NA")
 
             # --- GC content ---
             g = gc.get(s, {})
@@ -269,6 +280,11 @@ def main():
             # --- MADP ---
             m = madp.get(s, {})
             row["MADP_%"] = m.get("MADP_%", m.get("MADP", "NA"))
+
+            # --- FFPE post-processing ---
+            fp = ffpe.get(s, {})
+            row["FFPE_QC"] = fp.get("FFPE_QC", "NA")
+            row["FFPE_PassFail"] = fp.get("FFPE_PassFail", "NA")
 
             row["Result"] = evaluate_result(row)
 

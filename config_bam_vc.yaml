@@ -1,0 +1,34 @@
+# =====================================================
+# BAM-mode: только вариантколлинг (без FFPE-постпроцессинга)
+# Запуск:
+#   snakemake --cores 64 --latency-wait 60 --configfile config_bam_vc.yaml
+# =====================================================
+
+# Корневая директория рана (сюда лягут variant_calling_output/).
+run_dir: "/media/genomed/DATA_15Tb/mmirny/VC_run"
+
+# Источник образцов: BAM-файлы вместо FASTQ.
+sample_source: "bam"
+
+# Каталог с готовыми BAM-файлами.
+# Пусто = run_dir/bam_output/ (BAMы должны лежать там).
+bam_input_dir: ""
+
+# Glob для BAM-файлов внутри bam_input_dir.
+# Имя образца = имя BAM без .bam. BAI ищется рядом: {sample}.bam.bai или {sample}.bai.
+bam_glob: "*.bam"
+
+# Пресет генома (human | lambda). Пути референса/bins берутся из config.yaml -> genomes.
+genome: "human"
+
+# Биоматериал: gDNA (без FFPE-постпроцессинга).
+biomaterial: "gDNA"
+
+# Вариантколлинг.
+variant_calling:
+  somatic: true      # GATK Mutect2 (tumor-only по умолчанию)
+  germline: false    # freebayes germline
+  # Matched normal BAM для Mutect2 (пусто = tumor-only).
+  normal_bam: ""
+  # BED таргет-регионов (пусто = whole genome).
+  panel_bed: ""
