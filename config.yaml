@@ -292,3 +292,15 @@ ffpe_post:
   adapter_r2: "AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT"
   organism: "hg38"
   panel_name: ""
+
+# =====================================================
+# UMI
+# =====================================================
+umi:
+  enabled: false
+  prefix: "COHORT"
+  method: "directional"
+  separator: ":"        # fastp пишет UMI в имя рида через двоеточие
+  loc: "read1"          # ПРОВЕРЬТЕ: где UMI: read1 | read2 | index1 | index2
+  len: 8                # ПРОВЕРЬТЕ: длина UMI в нуклеотидах
+  report_script: "scripts/atomseq_report_v3_3.py"

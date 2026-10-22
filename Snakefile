@@ -181,6 +181,7 @@ LORENZ_DIR = os.path.join(RUN_DIR, "lorenz_output")
 BISMARK_DIR = os.path.join(RUN_DIR, "bismark_output")
 VC_DIR = os.path.join(RUN_DIR, "variant_calling_output")
 FFPE_DIR = os.path.join(RUN_DIR, "ffpe_post_output")
+UMI_DIR = os.path.join(RUN_DIR, "umi_output")
 
 # Conditional targets — chr coverage (per-chromosome depth/width table).
 # По умолчанию 'auto': включается только для TN5.
@@ -247,13 +248,18 @@ BISMARK_TARGETS = (
     if BISMARK_ENABLED else []
 )
 
-UMI_ENABLED = str(config.get("umi", "false")).lower() in ("true","1","yes")
-UMI_TARGETS = (
-    expand(os.path.join(UMI_DIR, "{sample}", "COHORT_aggregate_report_v3_3.html"),
-    sample=SAMPLES
+_UMI_CFG = config.get("umi", {})
+UMI_ENABLED = str(_UMI_CFG.get("enabled", False)).lower() in ("true", "1", "yes")
+UMI_PREFIX = _UMI_CFG.get("prefix", "COHORT")
+UMI_REPORT = os.path.join(UMI_DIR, f"{UMI_PREFIX}_aggregate_report_v3_3.html")
+UMI_TARGETS = [UMI_REPORT] if UMI_ENABLED else []
+
+if UMI_ENABLED:
+    # fastp вырежет UMI из рида и допишет его в имя рида
+    FASTP_EXTRA = FASTP_EXTRA + (
+        f" --umi --umi_loc={_UMI_CFG.get('loc', 'read1')}"
+        f" --umi_len={_UMI_CFG.get('len', 8)}"
     )
-    if UMI_ENABLED else []
-)
 # -----------------------------------------------------
 # Variant calling + FFPE post-processing
 # -----------------------------------------------------
