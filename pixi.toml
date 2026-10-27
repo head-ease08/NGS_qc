@@ -91,3 +91,5 @@ seaborn = "*"
 # См. https://github.com/hyunyul/FFPolish (или внутренний бинарь).
 # После установки укажи: --config ffpe_post.ffpolish_bin=/path/to/ffpolish
 # или положи ffpolish в PATH.
+# --- UMI ---
+umi_tools = "*"

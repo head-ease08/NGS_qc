@@ -5,10 +5,10 @@
 #
 # Раньше был blackbox-циклом по всем BAM с ДВОЙНЫМ чтением каждого файла
 # (Picard + samtools view ради TLEN для самодельного PNG). Samtools-проход
-# удалён: гистограмма уже есть в Picard-выходе (*_insert_metrics.txt) —
-# её читают insert_size_summary.py и bulk_insert_size_plot.py.
-# Per-sample PNG больше не строится: Picard пишет PDF-гистограмму,
-# а сводный график всех образцов делает bulk_insert_size_plot.py.
+# удалён: гистограмма уже есть в Picard-выходе (*_insert_metrics.txt).
+# Per-sample PNG строит insert_size_summary.py из секции ## HISTOGRAM
+# (без второго чтения BAM), сводный график всех образцов -
+# bulk_insert_size_plot.py.
 #
 # Usage: insert_size_2.sh <bam> <sample> <outdir> <picard_jar>
 set -euo pipefail

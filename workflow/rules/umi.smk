@@ -20,10 +20,10 @@ rule umi_extract:
 
 rule umi_dedup:
     input:
-        bam="work/{sample}/{sample}.sorted.bam",
-        bai="work/{sample}/{sample}.sorted.bam.bai",
+        bam={RUN_DIR}/bam_output/{sample}.bam",
+        bai="{RUN_DIR}/bam_output/{sample}.bam.bai",
     output:
-        bam="work/{sample}/{sample}.dedup.bam",
+        bam="{UMI_DIR}/{sample}/{sample}.dedup.bam",
         per_umi="results/{sample}/{sample}_per_umi.tsv",
         per_pos="results/{sample}/{sample}_per_umi_per_position.tsv",
     log:
@@ -35,6 +35,7 @@ rule umi_dedup:
         umi_tools dedup -I {input.bam} --paired \
           --method=directional \
           --output-stats={params.prefix} \
+          --umi-separator=: \
           -S {output.bam} --log={log}
         """
 

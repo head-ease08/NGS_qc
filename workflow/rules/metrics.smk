@@ -157,16 +157,22 @@ if LAYOUT == "PE":
 
 
     rule insert_size_summary:
+        """Сводная TSV + per-sample PNG из Picard *_insert_metrics.txt.
+
+        PNG строятся из секции ## HISTOGRAM (второго прохода по BAM нет).
+        Высота/dpi картинки согласованы с графиками wga_metrics_output."""
         input:
             metrics=expand(os.path.join(INSERT_DIR, "{sample}_insert_metrics.txt"), sample=SAMPLES),
         output:
             tsv=os.path.join(INSERT_DIR, "insert_size_summary.tsv"),
+            pngs=expand(os.path.join(INSERT_DIR, "{sample}_insert_size_dist.png"), sample=SAMPLES),
         params:
             script=os.path.join(workflow.basedir, config["insert_size_summary_script"]),
             outdir=INSERT_DIR,
         shell:
             """
-            python {params.script} --indir {params.outdir} --out {output.tsv}
+            python {params.script} --indir {params.outdir} --out {output.tsv} \
+                --plot-dir {params.outdir}
             """
 
 

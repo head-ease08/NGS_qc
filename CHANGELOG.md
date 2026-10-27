@@ -7,6 +7,13 @@
 
 ## [1.2.1]
 
+### Добавлено
+
+- Per-sample PNG-гистограммы insert size (`insert_size_output/{sample}_insert_size_dist.png`).
+  Строятся в `insert_size_summary.py` из секции `## HISTOGRAM` Picard-отчёта
+  (без второго прохода по BAM), высота/dpi согласованы с графиками
+  `wga_metrics_output` (5", 150 dpi, `bbox_inches="tight"`).
+
 ### Изменено
 
 - Somatic variant calling: **strelka2 → GATK Mutect2**.

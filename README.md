@@ -441,6 +441,7 @@ BAMs
 ├── insert_size_output/
 │   ├── {sample}_insert_metrics.txt      # Picard CollectInsertSizeMetrics
 │   ├── {sample}_insert_size_histogram.pdf
+│   ├── {sample}_insert_size_dist.png    # per-sample гистограмма (PNG)
 │   ├── insert_size_summary.tsv
 │   └── insert_size_all_samples.png      # кривые всех образцов
 ├── adapter_dimers_output/

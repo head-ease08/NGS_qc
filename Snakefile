@@ -248,6 +248,9 @@ BISMARK_TARGETS = (
     if BISMARK_ENABLED else []
 )
 
+# ========================================
+# UMI analysis
+# ========================================
 _UMI_CFG = config.get("umi", {})
 UMI_ENABLED = str(_UMI_CFG.get("enabled", False)).lower() in ("true", "1", "yes")
 UMI_PREFIX = _UMI_CFG.get("prefix", "COHORT")
@@ -258,7 +261,7 @@ if UMI_ENABLED:
     # fastp вырежет UMI из рида и допишет его в имя рида
     FASTP_EXTRA = FASTP_EXTRA + (
         f" --umi --umi_loc={_UMI_CFG.get('loc', 'read1')}"
-        f" --umi_len={_UMI_CFG.get('len', 8)}"
+        f" --umi_len={_UMI_CFG.get('len', 9)}"
     )
 # -----------------------------------------------------
 # Variant calling + FFPE post-processing
