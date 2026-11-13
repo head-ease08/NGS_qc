@@ -81,6 +81,7 @@ pandas = "*"
 scipy = "*"
 matplotlib-base = "*"
 seaborn = "*"
+plotly = "*"          # для scripts/umi_report.py (интерактивные HTML-графики)
 
 # =====================================================
 # Ручная установка (не доступны в conda/bioconda)

@@ -13,7 +13,6 @@ atomseq_report_v3_3.py
   - *_umi_tools_stat.txt (или понятные логи umi-tools)
   - *.before.umidedup.mosdepth.summary.txt
   - *.after.umidedup.mosdepth.summary.txt
-  - *.markilluminaadapters_metrics.txt
   - *.samtoolsflagstat.report (или *flagstat*.txt|.log)
 
 Режимы:
@@ -68,7 +67,7 @@ def read_table(path: Optional[str]) -> Optional[pd.DataFrame]:
         pass
 
     try:
-        return pd.read_csv(path, delim_whitespace=True, engine="python", comment="#", skip_blank_lines=True)
+        return pd.read_csv(path, sep=r"\s+", engine="python", comment="#", skip_blank_lines=True)
     except Exception:
         return pd.DataFrame()
 
@@ -142,6 +141,12 @@ EXPECTED_FILES = {
         "*flagstat*.txt",
         "*flagstat*.log",
     ],
+    # NOTE: MarkIlluminaAdapters-метрики пайплайн не производит — блок
+    # закомментирован (см. parse_mark_adapters_hist, single_report).
+    # "mark_adapters": [
+    #     "*.markilluminaadapters_metrics.txt",
+    #     "*mark*illumina*adapters*metrics*.txt",
+    # ],
 }
 
 KEY_FILES_FOR_VALID = {"per_umi", "umi_tools", "flagstat"}
@@ -291,28 +296,6 @@ def parse_flagstat(path: Optional[str]) -> Dict[str, float]:
             if m:
                 out["properly_paired_percent"] = float(m.group(1))
     return out
-
-def parse_mark_adapters_hist(path: Optional[str]) -> Optional[pd.DataFrame]:
-    if not path or not os.path.exists(path):
-        return None
-    rows, in_hist = [], False
-    with open(path, "r", encoding="utf-8", errors="ignore") as f:
-        for ln in f:
-            if ln.strip().startswith("## HISTOGRAM"):
-                in_hist = True
-                continue
-            if in_hist:
-                ln = ln.strip()
-                if not ln or ln.startswith("#") or ln.startswith("##"):
-                    continue
-                if ln.startswith("clipped_bases") or ln.startswith("java."):
-                    continue
-                parts = re.split(r"\s+", ln)
-                if len(parts) == 2 and re.match(r"^-?\d+$", parts[0]):
-                    rows.append({"clipped_bases": int(parts[0]), "read_count": to_float(parts[1])})
-    if not rows:
-        return None
-    return pd.DataFrame(rows).sort_values("clipped_bases")
 
 def parse_mosdepth_summary(path: Optional[str]) -> Optional[pd.DataFrame]:
     df = read_table(path)
@@ -586,7 +569,6 @@ def single_report(
     umi_log         = parse_umi_tools_log(paths["umi_tools"])
     df_mos_before   = parse_mosdepth_summary(paths["mos_before"])
     df_mos_after    = parse_mosdepth_summary(paths["mos_after"])
-    df_adapters     = parse_mark_adapters_hist(paths["mark_adapters"])
     flagstat        = parse_flagstat(paths["flagstat"])
 
     # UMI stats
@@ -747,15 +729,17 @@ def single_report(
             html.append(div_plot(fig_bar("Δ after-before (per chrom)", chrom_join["chrom"], chrom_join["delta_after_minus_before"], "chrom", "Δ mean")))
         html.append("</div>")
 
-    if df_adapters is not None and not df_adapters.empty:
-        adapter_summary = {
-            "adapter_clipped_reads": float(pd.to_numeric(df_adapters["read_count"], errors="coerce").fillna(0).sum()),
-            "adapter_max_clip": int(pd.to_numeric(df_adapters["clipped_bases"], errors="coerce").fillna(0).max()),
-        }
-        html.append("<div class='card'><b>Клиппинг адаптеров (MarkIlluminaAdapters)</b>")
-        html.append(table_from_dict(adapter_summary))
-        html.append(div_plot(fig_bar("Histogram of clipped_bases", df_adapters["clipped_bases"], df_adapters["read_count"], "clipped_bases", "read_count")))
-        html.append("</div>")
+    # NOTE: блок MarkIlluminaAdapters закомментирован — пайплайн такие
+    # метрики не производит (parse_mark_adapters_hist тоже закомментирован).
+    # if df_adapters is not None and not df_adapters.empty:
+    #     adapter_summary = {
+    #         "adapter_clipped_reads": float(pd.to_numeric(df_adapters["read_count"], errors="coerce").fillna(0).sum()),
+    #         "adapter_max_clip": int(pd.to_numeric(df_adapters["clipped_bases"], errors="coerce").fillna(0).max()),
+    #     }
+    #     html.append("<div class='card'><b>Клиппинг адаптеров (MarkIlluminaAdapters)</b>")
+    #     html.append(table_from_dict(adapter_summary))
+    #     html.append(div_plot(fig_bar("Histogram of clipped_bases", df_adapters["clipped_bases"], df_adapters["read_count"], "clipped_bases", "read_count")))
+    #     html.append("</div>")
 
     html.append("<div class='card'><b>Глоссарий метрик</b>" + table_from_dict(build_glossary(), "Метрика", "Пояснение") + "</div>")
 

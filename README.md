@@ -46,6 +46,7 @@ QC_pipe/
     ├── fastp_filter_se.sh           # вспомогательный SE fastp (standalone)
     ├── calculate_wga_metrics.py
     ├── MADP_analysis_full_names.sh  # per-sample MAPD/MADP
+    ├── overlap.py                   # per-sample overlap R1/R2 (PE only)
     ├── insert_size_2.sh             # per-sample Picard (PE only)
     ├── insert_size_summary.py       # сводка insert size из Picard-отчётов
     ├── bulk_insert_size_plot.py     # кривые всех образцов на одном графике
@@ -383,6 +384,7 @@ bwa mem → BAM + BAI
     ├── WGA metrics (mosdepth) → all_wga_metrics.tsv
     ├── MADP → madp_summary.tsv
     ├── Insert size → insert_size_summary.tsv
+    ├── Overlap (R1/R2) → overlap_summary.tsv          # PE only
     ├── Adapter dimers (cutadapt) → adapter_dimers_summary.tsv
     ├── GC content → gc_content.tsv
     ├── Chr coverage [TN5 по умолчанию или --config chr_coverage=True] → chr_coverage.tsv
@@ -444,6 +446,9 @@ BAMs
 │   ├── {sample}_insert_size_dist.png    # per-sample гистограмма (PNG)
 │   ├── insert_size_summary.tsv
 │   └── insert_size_all_samples.png      # кривые всех образцов
+├── overlap_output/                       # PE only
+│   ├── {sample}_overlap.tsv
+│   └── overlap_summary.tsv
 ├── adapter_dimers_output/
 │   └── adapter_dimers_summary.tsv
 ├── gc_output/
@@ -466,6 +471,19 @@ BAMs
 ├── ffpe_post_output/          # biomaterial=FFPE + somatic
 │   ├── {sample}/ffpe_post_report.tsv
 │   └── ffpe_post_summary.tsv
+├── umi_output/                # --config umi='{"enabled": true}'
+│   ├── {sample}/
+│   │   ├── {sample}.dedup.bam(.bai)          # umi_tools dedup
+│   │   ├── {sample}_per_umi.tsv             # per-UMI статистика
+│   │   ├── {sample}_per_umi_per_position.tsv
+│   │   ├── {sample}_umi_tools_stat.txt      # лог umi_tools dedup
+│   │   ├── {sample}_umi_dedup.log
+│   │   ├── {sample}.flagstat.txt            # копия из flagstat_output/
+│   │   └── {sample}.{before,after}.umidedup.mosdepth.summary.txt
+│   ├── {prefix}_aggregate_report_v3_3.html  # сводный отчёт по когорте
+│   ├── {prefix}_aggregate_summary_v3_3.csv
+│   ├── {prefix}_aggregate_interpretation_v3_3.csv
+│   └── {prefix}_aggregate_autodiscover_manifest_v3_3.csv
 └── final/
     └── final_metrics.tsv
 ```
@@ -485,6 +503,7 @@ BAMs
 | Total_Bases, Bases_0x, Mean/Median/Std_Coverage, CV_%, Fold_80_Penalty | WGA metrics |
 | P1…P99_Coverage, %_Bases_0x…50x | WGA metrics |
 | MADP_% | MADP |
+| Overlap_% / Mean_Overlap_Length | overlap.py (PE only) |
 | FFPE_QC | FFPE-постпроцессинг (агрегированный статус; NA если не FFPE) |
 | FFPE_PassFail | PASS/FAIL/NA |
 
@@ -518,3 +537,85 @@ regions_order:
 gc_depth_win: 10000
 gc_depth_norm_bin: "40-50"
 ```
+
+## UMI-анализ (`--config umi='{"enabled": true}'`)
+
+Дедупликация по UMI (umi_tools) + mosdepth до/после + сводный HTML-отчёт
+по когорте (`scripts/umi_report.py`). Модуль выключен по умолчанию.
+
+**Цепочка:** по умолчанию fastp извлекает UMI и добавляет его в read name
+(`--umi --umi_loc --umi_len`). Если UMI уже есть в имени исходного рида,
+укажите `extract_with_fastp: false`: fastp не получает автоматически эти
+флаги, а дедупликация остаётся включённой. bwa-mem2 сохраняет read name в BAM,
+`umi_tools dedup` читает UMI через `--umi-separator`. Per-sample артефакты пишутся в `umi_output/{sample}/`
+(colocate), flagstat копируется туда из `flagstat_output/` отдельным
+правилом — это нужно aggregate-скрипту, который ищет все входы внутри
+одного каталога образца.
+
+Настройки в `config.yaml`:
+```yaml
+umi:
+  enabled: false
+  extract_with_fastp: true # false, если UMI уже находится в имени исходного рида
+  prefix: "COHORT"        # префикс имени сводного отчёта
+  method: "directional"  # метод umi_tools dedup
+  separator: ":"          # fastp пишет UMI в read name через ':'
+  loc: "read1"            # где UMI: read1 | read2 | index1 | index2
+  len: 9                 # длина UMI (для fastp --umi_len)
+  report_script: "scripts/umi_report.py"
+```
+
+Запуск:
+```bash
+snakemake --cores 8 --latency-wait 60 \
+    --config run_dir="/path/to/run" \
+             umi='{"enabled": true}'
+```
+
+> В snakemake 7 dotted-ключи (`umi.enabled=true`) в `--config` не
+> парсятся — используйте JSON-override `umi='{"enabled": true}'`.
+
+### UMI уже в именах исходных FASTQ
+
+Создайте новый `run_dir`, содержащий только подпапки образцов с исходными
+FASTQ, например `48_RnDD/48_RnDD_R1.fq.gz` и `48_RnDD/48_RnDD_R2.fq.gz`.
+Не переносите старые фильтрованные FASTQ, BAM, результаты и metadata Snakemake:
+они получены с другими настройками. Каждый каталог должен содержать одну
+подходящую пару raw FASTQ. Входы и результаты находятся в одном `run_dir`.
+
+Если UMI расположен после последнего `_` в имени рида (до первого пробела),
+пример запуска с SRSLY:
+
+```bash
+snakemake -n -p --cores 128 --latency-wait 60 \
+    --config run_dir="/path/to/new_run" sample_dir_glob="*_RnDD" \
+             genome="human" protocol="SRSLY" \
+             umi='{"enabled": true, "extract_with_fastp": false, "separator": "_"}'
+```
+
+Перед реальным запуском проверьте формат имён и соответствие пар R1/R2 для
+всех образцов; настройки не проверяют автоматически наличие или корректность
+UMI. В dry-run команда fastp не должна содержать `--umi`, `--umi_loc` или
+`--umi_len`, а команда `umi_tools dedup` должна содержать `--umi-separator=_`.
+Проверьте также, что эти флаги UMI не добавлены вручную в
+`protocols.<protocol>.fastp_extra`: новый переключатель управляет только
+автоматическим добавлением. Обычная фильтрация и обрезка адаптеров fastp
+продолжают работать. Для запуска уберите `-n -p` после проверки плана.
+Старый BAM с лишней частью UMI в имени рида и его результаты нельзя исправить
+одной сменой разделителя: нужны повторные fastp и выравнивание из raw FASTQ.
+
+Правила модуля (`snakemake --list | grep umi`):
+- `umi_dedup` — дедупликация + индексация dedup-BAM (per-sample);
+- `umi_flagstat_copy` — копия flagstat в `umi_output/{sample}/`;
+- `umi_mosdepth_before` / `umi_mosdepth_after` — mosdepth по BAM до/после;
+- `umi_aggregate_report` — сводный `{prefix}_aggregate_report_v3_3.html`.
+
+**PE/SE:** флаг `--paired` для `umi_tools dedup` подставляется только при
+`layout=PE` (для SE — без флага). При извлечении UMI через fastp для SE
+убедитесь, что `umi.loc=read1` (UMI в read2 при SE невозможен).
+
+**Зависимости:** `umi_tools`, `mosdepth`, `samtools` (в `pixi.toml`),
+`plotly` (для `umi_report.py`).
+
+> В BAM-режиме (`sample_source=bam`) upstream не запускается, поэтому
+> UMI-модуль не подключается (include внутри `if not BAM_MODE:`).

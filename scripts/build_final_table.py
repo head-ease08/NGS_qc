@@ -34,6 +34,8 @@ build_final_table.py
   P1_Coverage P5_Coverage P10_Coverage P20_Coverage P50_Coverage P80_Coverage P90_Coverage P95_Coverage P99_Coverage
   %_Bases_0x %_Bases_1x %_Bases_10x %_Bases_20x %_Bases_50x
   MADP_%
+  Overlap_%          (доля пар R1/R2 с перекрывающимися выравниваниями; PE only)
+  Mean_Overlap_Length (средняя длина перекрытия R1/R2, bp; PE only)
   FFPE_QC            (агрегированный статус FFPE-постпроцессинга; NA если не FFPE)
   FFPE_PassFail      (PASS/FAIL/NA)
 """
@@ -83,6 +85,8 @@ FINAL_COLS = [
     "%_Bases_20x",
     "%_Bases_50x",
     "MADP_%",
+    "Overlap_%",
+    "Mean_Overlap_Length",
     "FFPE_QC",
     "FFPE_PassFail",
 ]
@@ -186,6 +190,7 @@ def main():
     ap.add_argument("--wga", required=True)
     ap.add_argument("--madp", required=True)
     ap.add_argument("--insert_size", required=False, default=None)
+    ap.add_argument("--overlap", required=False, default=None)
     ap.add_argument("--dimers", required=True)
     ap.add_argument("--gc", required=True)
     ap.add_argument("--ffpe", required=False, default=None)
@@ -197,6 +202,7 @@ def main():
     wga = load_tsv(args.wga)
     madp = load_tsv(args.madp)
     insert_size = load_tsv(args.insert_size) if args.insert_size else {}
+    overlap = load_tsv(args.overlap) if args.overlap else {}
     dimers = load_tsv(args.dimers)
     gc = load_tsv(args.gc)
     ffpe = load_tsv(args.ffpe) if args.ffpe else {}
@@ -204,7 +210,7 @@ def main():
 
     # Union всех образцов
     all_samples = set()
-    for d in (flagstat, wga, madp, insert_size, dimers, gc, ffpe, fastp):
+    for d in (flagstat, wga, madp, insert_size, overlap, dimers, gc, ffpe, fastp):
         all_samples.update(d.keys())
     all_samples = sorted(all_samples)
 
@@ -280,6 +286,11 @@ def main():
             # --- MADP ---
             m = madp.get(s, {})
             row["MADP_%"] = m.get("MADP_%", m.get("MADP", "NA"))
+
+            # --- Overlap (PE only) ---
+            ov = overlap.get(s, {})
+            row["Overlap_%"] = ov.get("Overlap_%", "NA")
+            row["Mean_Overlap_Length"] = ov.get("Mean_Overlap_Length", "NA")
 
             # --- FFPE post-processing ---
             fp = ffpe.get(s, {})

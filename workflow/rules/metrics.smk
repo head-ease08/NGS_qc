@@ -132,6 +132,42 @@ rule madp_summary:
 
 
 # -----------------------------------------------------
+# Overlap (per-sample) — только PE
+# -----------------------------------------------------
+# Доля пар ридов с перекрывающимися выравниваниями R1/R2 + средняя длина
+# перекрытия (scripts/overlap.py). PE-специфичная метрика: для одиночных
+# ридов перекрытия пары нет. Каждый образец — отдельный job, параллелится
+# по --cores; сводную таблицу собирает overlap_summary из per-sample tsv.
+if LAYOUT == "PE":
+    rule overlap:
+        input:
+            bam=os.path.join(BAM_DIR, "{sample}.bam"),
+        output:
+            tsv=os.path.join(OVERLAP_DIR, "{sample}_overlap.tsv"),
+        params:
+            script=os.path.join(workflow.basedir, config["overlap_script"]),
+            outdir=OVERLAP_DIR,
+        threads: config["threads"].get("overlap", 4)
+        shell:
+            """
+            mkdir -p {params.outdir}
+            python {params.script} {input.bam} {wildcards.sample} {params.outdir}
+            """
+
+
+    rule overlap_summary:
+        input:
+            expand(os.path.join(OVERLAP_DIR, "{sample}_overlap.tsv"), sample=SAMPLES),
+        output:
+            tsv=os.path.join(OVERLAP_DIR, "overlap_summary.tsv"),
+        shell:
+            """
+            head -1 {input[0]} > {output.tsv}
+            for f in {input}; do tail -n +2 "$f" >> {output.tsv}; done
+            """
+
+
+# -----------------------------------------------------
 # Insert size (per-sample Picard) — только PE
 # -----------------------------------------------------
 # Каждый образец — отдельный job (JVM Picard тяжёлый, раньше был
@@ -245,7 +281,7 @@ if REGIONS_ENABLED:
             script=os.path.join(workflow.basedir, config["gc_depth_windows_script"]),
             outdir=GC_DEPTH_DIR,
             win=config.get("gc_depth_win", 10000),
-            chrom_regex=config.get("chrom_regex", "^chr([0-9]+|X|Y)$"),
+            chrom_regex=lambda wildcards: config.get("chrom_regex", "^chr([0-9]+|X|Y)$"),
         shell:
             """
             bash {params.script} {input.ref} {params.outdir} {params.win} "{params.chrom_regex}"

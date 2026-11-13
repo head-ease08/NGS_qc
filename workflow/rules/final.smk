@@ -12,6 +12,9 @@ rule final_table:
         insert_size=(
             [os.path.join(INSERT_DIR, "insert_size_summary.tsv")] if LAYOUT == "PE" else []
         ),
+        overlap=(
+            [os.path.join(OVERLAP_DIR, "overlap_summary.tsv")] if LAYOUT == "PE" else []
+        ),
         dimers=os.path.join(DIMERS_DIR, "adapter_dimers_summary.tsv"),
         gc=os.path.join(GC_DIR, "gc_content.tsv"),
         # FFPE post summary (опционально, только при biomaterial=FFPE + somatic)
@@ -30,6 +33,10 @@ rule final_table:
             f'--insert_size {os.path.join(INSERT_DIR, "insert_size_summary.tsv")}'
             if LAYOUT == "PE" else ""
         ),
+        overlap_arg=(
+            f'--overlap {os.path.join(OVERLAP_DIR, "overlap_summary.tsv")}'
+            if LAYOUT == "PE" else ""
+        ),
         ffpe_arg=(
             f'--ffpe {os.path.join(FFPE_DIR, "ffpe_post_summary.tsv")}'
             if (FFPE_ENABLED and VC_SOMATIC_ENABLED) else ""
@@ -42,6 +49,7 @@ rule final_table:
             --wga {input.wga} \
             --madp {input.madp} \
             {params.insert_size_arg} \
+            {params.overlap_arg} \
             --dimers {input.dimers} \
             --gc {input.gc} \
             {params.ffpe_arg} \

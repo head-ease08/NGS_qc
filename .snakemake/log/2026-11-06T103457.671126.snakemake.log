@@ -1,0 +1,79 @@
+Config file config.yaml is extended by additional config specified via the command line.
+adapter_dimers
+adapter_dimers_summary
+alignment
+    bwa-mem2 mem (PE) -> fixmate -> coord sort -> markdup, для QC-метрик.
+        Логика в scripts/run_alignment_4run_names.sh (тот же файл, что и
+        раньше, переписан под single-sample вызов вместо GNU parallel по
+        всем сразу).
+all
+bismark_align
+bulk_insert_size_plot
+    Insert size distribution: кривые ВСЕХ образцов на одном графике.
+        Читает Picard *_insert_metrics.txt (выход rule insert_size).
+bwa_mem2_index
+    Once per reference. Пишет новые файлы РЯДОМ с REFERENCE (вне run_dir,
+    общий путь) — существующий classic-bwa индекс не трогает/не удаляет.
+coverage_stacked_bar
+    Stacked bar: доля баз по диапазонам глубины покрытия, по всем образцам.
+fastp
+    fastp на одном PE-образце.
+        Выход:
+          - {sampledir}/{sample}_R1_filt.fq.gz
+          - {sampledir}/{sample}_R2_filt.fq.gz
+          - {sampledir}/{sample}_fastp.json / .html / .log
+fastqc_filt
+    FastQC на отфильтрованных R1+R2 (PE, не используется напрямую — см. fastqc_filt_v2).
+fastqc_filt_v2
+    FastQC на отфильтрованных R1+R2 (PE).
+fastqc_raw
+    FastQC на сырых R1+R2 (PE).
+final_table
+flagstat
+flagstat_summary
+gatk_reference_dict
+    Once per reference. Создаёт .dict файл рядом с референсом
+    (требуется GATK/Mutect2). Если уже есть — не пересоздаёт
+    (GATK падает при перезаписи существующего .dict).
+gc_content
+insert_size
+insert_size_summary
+    Сводная TSV + per-sample PNG из Picard *_insert_metrics.txt.
+
+        PNG строятся из секции ## HISTOGRAM (второго прохода по BAM нет).
+        Высота/dpi картинки согласованы с графиками wga_metrics_output.
+lorenz
+madp
+madp_summary
+multiqc_filt
+    MultiQC на отфильтрованных FastQC + fastp JSON (PE и SE).
+multiqc_raw
+    MultiQC на сырых FastQC (PE — R1 + R2).
+qc_scatter_plots
+    Strip-plot по 6 QC-метрикам (Mean_Coverage, MADP_%, дубликаты, dimers и т.п.).
+umi_aggregate_report
+    Сводный HTML-отчёт по всем образцам когорты (umi_report.py aggregate).
+    Скрипт ищет per-sample артефакты в подкаталогах UMI_DIR (по glob '*/'),
+    читает per_umi / per_umi_per_position / umi_tools_stat / mosdepth
+    before-after / flagstat и пишет {prefix}_aggregate_report_v3_3.html
+    плюс побочные CSV (summary / interpretation / manifest / errors).
+    Запускается один раз на когорту (после всех per-sample рулов).
+umi_dedup
+    Дедупликация reads по UMI для одного образца (umi_tools dedup).
+    Читает UMI из read name BAM (fastp дописал его через ':'), пишет
+    dedup-BAM в UMI_DIR/{sample}/, индексирует его (нужно для
+    umi_mosdepth_after) и сохраняет per-UMI статистику через
+    --output-stats (per_umi / per_umi_per_position / umi_tools_stat).
+umi_flagstat_copy
+    Копирует per-sample flagstat из FLAGSTAT_DIR в UMI_DIR/{sample}/,
+    чтобы скрипт aggregate-отчёта нашёл все входы в одном каталоге
+    образца (flagstat входит в KEY_FILES_FOR_VALID отчёта).
+umi_mosdepth_after
+    per-sample mosdepth по dedup-BAM ПОСЛЕ дедупликации (из UMI_DIR).
+    Выход: {sample}.after.umidedup.mosdepth.summary.txt — нужен
+    aggregate-отчёту.
+umi_mosdepth_before
+    per-sample mosdepth по BAM ДО дедупликации (из BAM_DIR). Выход:
+    {sample}.before.umidedup.mosdepth.summary.txt — нужен aggregate-отчёту.
+wga_metrics
+wga_summary

@@ -174,6 +174,8 @@ MADP_DIR = os.path.join(RUN_DIR, "madp_output")
 INSERT_DIR = os.path.join(RUN_DIR, "insert_size_output")
 DIMERS_DIR = os.path.join(RUN_DIR, "adapter_dimers_output")
 GC_DIR = os.path.join(RUN_DIR, "gc_output")
+# Overlap (R1/R2 overlap) — PE-специфичная метрика, только при layout=PE
+OVERLAP_DIR = os.path.join(RUN_DIR, "overlap_output")
 CHR_COV_DIR = os.path.join(RUN_DIR, "chr_coverage_output")
 FINAL_DIR = os.path.join(RUN_DIR, "final")
 REGIONS_DIR = os.path.join(RUN_DIR, "strat_analysis")
@@ -207,6 +209,11 @@ INSERT_SIZE_TARGETS = (
 # Bulk insert size plot: кривые всех образцов на одном графике (PE only)
 BULK_INSERT_TARGETS = (
     [os.path.join(INSERT_DIR, "insert_size_all_samples.png")] if LAYOUT == "PE" else []
+)
+
+# Overlap (R1/R2 overlap) — сводная таблица, PE only
+OVERLAP_TARGETS = (
+    [os.path.join(OVERLAP_DIR, "overlap_summary.tsv")] if LAYOUT == "PE" else []
 )
 
 # Оба дополнительных анализа включаются одним флагом: --config regions=True
@@ -253,11 +260,15 @@ BISMARK_TARGETS = (
 # ========================================
 _UMI_CFG = config.get("umi", {})
 UMI_ENABLED = str(_UMI_CFG.get("enabled", False)).lower() in ("true", "1", "yes")
+_umi_extract = str(_UMI_CFG.get("extract_with_fastp", True)).strip().lower()
+if _umi_extract not in ("true", "false", "1", "0", "yes", "no"):
+    raise ValueError("umi.extract_with_fastp должен быть true или false")
+UMI_EXTRACT_WITH_FASTP = _umi_extract in ("true", "1", "yes")
 UMI_PREFIX = _UMI_CFG.get("prefix", "COHORT")
 UMI_REPORT = os.path.join(UMI_DIR, f"{UMI_PREFIX}_aggregate_report_v3_3.html")
 UMI_TARGETS = [UMI_REPORT] if UMI_ENABLED else []
 
-if UMI_ENABLED:
+if UMI_ENABLED and UMI_EXTRACT_WITH_FASTP:
     # fastp вырежет UMI из рида и допишет его в имя рида
     FASTP_EXTRA = FASTP_EXTRA + (
         f" --umi --umi_loc={_UMI_CFG.get('loc', 'read1')}"
@@ -329,7 +340,8 @@ if not BAM_MODE:
     include: "workflow/rules/plots.smk"
     include: "workflow/rules/lorenz.smk"
     include: "workflow/rules/bismark.smk"
-    include: "workflow/rules/umi.smk"
+    if UMI_ENABLED:
+        include: "workflow/rules/umi.smk"
 include: "workflow/rules/variant_calling.smk"
 include: "workflow/rules/ffpe_post.smk"
 
@@ -355,6 +367,7 @@ rule all:
             os.path.join(WGA_DIR, "all_wga_metrics.tsv"),
             os.path.join(MADP_DIR, "madp_summary.tsv"),
             *INSERT_SIZE_TARGETS,
+            *OVERLAP_TARGETS,
             os.path.join(DIMERS_DIR, "adapter_dimers_summary.tsv"),
             os.path.join(GC_DIR, "gc_content.tsv"),
             *CHR_COV_TARGETS,

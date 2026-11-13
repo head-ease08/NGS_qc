@@ -5,6 +5,55 @@
 Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/),
 версионирование — [SemVer](https://semver.org/lang/ru/).
 
+## [Unreleased]
+
+### Добавлено
+
+- `umi.extract_with_fastp: false` позволяет дедуплицировать UMI, уже
+  присутствующие в именах исходных ридов, без добавления флагов извлечения
+  UMI в fastp. По умолчанию `true`: прежнее поведение сохранено.
+- Метрика overlap (доля пар R1/R2 с перекрывающимися выравниваниями +
+  средняя длина перекрытия, `scripts/overlap.py`), только PE. Per-sample
+  правило `overlap` + сводное `overlap_summary` (`workflow/rules/metrics.smk`);
+  выходы в `overlap_output/`. В `final_metrics.tsv` добавлены колонки
+  `Overlap_%` и `Mean_Overlap_Length` справа от `MADP_%` (через
+  `--overlap` в `build_final_table.py`). При `layout=SE` метрика выключена.
+
+## [1.2.2]
+
+### Исправлено
+
+- UMI-модуль (`workflow/rules/umi.smk`) приведён в рабочее состояние:
+  - удалён мёртвый `rule umi_extract` (извлечение UMI делает fastp через
+    `FASTP_EXTRA += --umi --umi_loc --umi_len`, дублирования больше нет);
+  - `rule umi_dedup` — исправлена синтаксическая ошибка
+    (`bam={RUN_DIR}/bam_output/...` без кавычки), пути/метод/сепаратор/
+    `--paired` взяты из `config["umi"]` и `LAYOUT` вместо хардкодов,
+    добавлены `mkdir -p` и индексация dedup-BAM (`samtools index`),
+    per-sample артефакты пишутся в `UMI_DIR/{sample}/`;
+  - `mosdepth_before`/`mosdepth_after` переименованы в
+    `umi_mosdepth_before`/`umi_mosdepth_after`, ссылаются на реальные BAM
+    (`BAM_DIR` и `UMI_DIR/{sample}.dedup.bam`), пути через константы;
+  - `rule report` → `umi_aggregate_report`: путь к скрипту/корню/префиксу/
+    outdir через `params`+`config`, выход `UMI_REPORT` (соответствует
+    `{prefix}_aggregate_report_v3_3.html`, который пишет скрипт);
+  - добавлена шапка-комментарий в рамке по конвенциям AGENTS.md.
+- `scripts/umi_report.py`: закомментирован блок `mark_adapters`
+  (MarkIlluminaAdapters — пайплайн такие метрики не производит:
+  `EXPECTED_FILES`, `parse_mark_adapters_hist`, HTML-блок в
+  `single_report`); `delim_whitespace=True` (deprecated) → `sep=r"\s+"`.
+
+### Добавлено
+
+- `rule umi_flagstat_copy`: копирует per-sample flagstat из
+  `FLAGSTAT_DIR` в `UMI_DIR/{sample}/` (colocate), чтобы aggregate-отчёт
+  нашёл все входы в одном каталоге образца (flagstat входит в
+  `KEY_FILES_FOR_VALID`).
+- `pixi.toml`: `plotly` для `scripts/umi_report.py` (интерактивные
+  HTML-графики; ранее скрипт падал на `import plotly`).
+- `config.yaml` (секция `threads:`): `umi_dedup: 8`, `umi_mosdepth: 4`.
+- `README.md`: секция про UMI-модуль.
+
 ## [1.2.1]
 
 ### Добавлено
