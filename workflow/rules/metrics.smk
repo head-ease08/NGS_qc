@@ -380,7 +380,7 @@ if CHR_COV_ENABLED:
         params:
             script=os.path.join(workflow.basedir, config["chr_coverage_script"]),
             bam_dir=BAM_DIR,
-            chrom_regex=config.get("chrom_regex", "^chr([0-9]{1,2}|X|Y|M)$"),
+            chrom_regex=lambda wildcards: config.get("chrom_regex", "^chr([0-9]{1,2}|X|Y|M)$"),
         shell:
             """
             mkdir -p $(dirname {output.tsv})
