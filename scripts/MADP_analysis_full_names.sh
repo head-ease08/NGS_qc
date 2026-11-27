@@ -20,8 +20,14 @@ COUNTS_BED="${OUT_DIR}/${SAMPLE}_counts_50kb.bed"
 LOG2R_BED="${OUT_DIR}/${SAMPLE}_log2r.bed"
 TSV="${OUT_DIR}/${SAMPLE}_madp.tsv"
 
-# 1. bedtools coverage по 50kb бинам
-bedtools coverage -a "${BED}" -b "${BAM}" -counts > "${COUNTS_BED}"
+# 1. bedtools coverage по 50kb бинам (потоковый -sorted, ~20 MB RAM вместо 300+ GB)
+GENOME_TXT="${OUT_DIR}/${SAMPLE}_genome.txt"
+SORTED_BED="${OUT_DIR}/${SAMPLE}_bins.sorted.bed"
+samtools view -H "${BAM}" | awk -F'\t' '$1=="@SQ"{sub(/^SN:/,"",$2); sub(/^LN:/,"",$3); print $2"\t"$3}' > "${GENOME_TXT}"
+awk -F'\t' 'NR==FNR{seen[$1]=1; next} !($1 in seen){seen[$1]=1; print $1"\t999999999"}' "${GENOME_TXT}" "${BED}" >> "${GENOME_TXT}"
+bedtools sort -faidx "${GENOME_TXT}" -i "${BED}" > "${SORTED_BED}"
+bedtools coverage -sorted -g "${GENOME_TXT}" -a "${SORTED_BED}" -b "${BAM}" -counts > "${COUNTS_BED}"
+rm -f "${GENOME_TXT}" "${SORTED_BED}"
 
 # 2. Среднее покрытие по бинам
 MEAN_COV=$(awk '{sum+=$4; count++} END{if(count>0) print sum/count; else print 0}' "${COUNTS_BED}")
