@@ -30,6 +30,8 @@ rule umi_dedup:
     dedup-BAM в UMI_DIR/{sample}/, индексирует его (нужно для
     umi_mosdepth_after) и сохраняет per-UMI статистику через
     --output-stats (per_umi / per_umi_per_position / umi_tools_stat).
+    UMI с N/n в последовательности убираются из per_umi/per_umi_per_position
+    (неоднозначные UMI искажают статистику).
     """
     input:
         bam=os.path.join(BAM_DIR, "{sample}.bam"),
@@ -59,6 +61,10 @@ rule umi_dedup:
             --output-stats={params.prefix} \
             -S {output.bam} \
             --log={output.stat}
+        # shortcut: фильтруем только per_umi/per_umi_per_position (статы); сам dedup-BAM не пересчитываем
+        for f in {output.per_umi} {output.per_pos}; do
+            awk -F'\t' 'NR==1 || $1 !~ /[Nn]/' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+        done
         samtools index -@ {threads} {output.bam}
         """
 
