@@ -39,7 +39,7 @@ genome: "human"
 genomes:
   human:
     reference: "/media/genomed/DATA_15Tb/SPET/REF/ucsc.hg38.fa"
-    genome_bins_bed: "/media/genomed/DATA_15Tb/emarenina/SRLSY/7_RUN/genome_50kb.bed"
+    genome_bins_bed: "/media/genomed/DATA_15Tb/supplementary/genome_50kb.bed"
     # regex главных контигов - используется chr_coverage и gc_depth (regions=True)
     chrom_regex: "^chr([0-9]{1,2}|X|Y|M)$"
 
