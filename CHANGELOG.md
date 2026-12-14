@@ -18,6 +18,35 @@
   выходы в `overlap_output/`. В `final_metrics.tsv` добавлены колонки
   `Overlap_%` и `Mean_Overlap_Length` справа от `MADP_%` (через
   `--overlap` в `build_final_table.py`). При `layout=SE` метрика выключена.
+- `scripts/wga_metrics_from_dist.py` — пересчёт WGA-метрик из уже
+  существующих `mosdepth` `*.summary.txt` + `*.global.dist.txt` (доли и
+  статистики взвешены по основаниям, знаменатель — полная длина референса
+  по `samtools idxstats`/`.fai`). Нужен, т.к. `calculate_wga_metrics.py`
+  парсит `per-base.bed.gz` как «строка = основание», хотя mosdepth пишет
+  его в run-length, из-за чего `Total_Bases`/`%_Bases_*`/`Mean`/`Std`/
+  `Fold_80` считались по числу интервалов, а не по основаниям.
+
+### Изменено
+
+- `scripts/wga_metrics_from_dist.py`: счётчики оснований берутся из
+  `per-base.bed.gz` (вес строки `end - start`), а не из `global.dist`.
+  mosdepth пишет доли в `global.dist` с двумя знаками, т.е. с шагом ~1 %
+  генома (~30 млн оснований): у разных образцов одного протокола
+  `Total_Bases`, `Bases_0x`, `%_Bases_*` и `Reported_Length` совпадали
+  до единицы, хотя метрики разные. `global.dist` остался fallback'ом
+  с предупреждением. `Σdepth` из per-base сверяется с `summary`;
+  `Total_Bases` берётся напрямую из точного счётчика ≥1x.
+- MultiQC отключён: правила `multiqc_raw` / `multiqc_filt`
+  (`workflow/rules/qc.smk`) закомментированы, цели `multiqc_*.html` убраны
+  из `rule all`. FastQC (raw + filt) сохранён — `fastqc_filt_v2` теперь
+  входит в `rule all` напрямую. Вернуть: раскомментировать правила и цели.
+- `scripts/calculate_wga_metrics.py`: метрики считаются с весом строки
+  `w = end - start` (mosdepth per-base — run-length, а не «строка =
+  основание»): среднее, std, CV, процентили, Fold-80, `Total_Bases`,
+  `Bases_0x`, `%_Bases_*` и графики взвешены по основаниям. Знаменатель —
+  сумма интервалов, отчёченных mosdepth; контиги без ридов в него не
+  входят (для полной длины референса — `scripts/wga_metrics_from_dist.py`).
+  Для `samtools depth` (3 колонки) вес строки = 1, результат прежний.
 
 ## [1.2.2]
 

@@ -8,7 +8,7 @@ process_one() {
     local sample=$(basename "$bam" .bam)
 
     # GC% для R1 (флаг 64 = first in pair)
-    gc_r1=$(samtools view -F 4 -f 64 -@ 2 "$bam" | head -1000000 | awk '
+    gc_r1=$(samtools view -F 4 -f 64 -@ 2 "$bam" | awk 'NR%20==0' | awk '
         {
             seq = $10
             gc = gsub(/[GCgc]/, "", seq)
@@ -21,7 +21,7 @@ process_one() {
         END { if (n > 0) printf "%.2f", sum / n; else print "NA" }')
 
     # GC% для R2 (флаг 128 = second in pair)
-    gc_r2=$(samtools view -F 4 -f 128 -@ 2 "$bam" | head -1000000 | awk '
+    gc_r2=$(samtools view -F 4 -f 128 -@ 2 "$bam" | awk 'NR%20==0' | awk '
         {
             seq = $10
             gc = gsub(/[GCgc]/, "", seq)

@@ -357,9 +357,11 @@ rule all:
         *FFPE_TARGETS,
         # --- полный пайплайн (fastq-режим): QC + align + metrics + final ---
         *([] if BAM_MODE else [
-            # FastQC + MultiQC
-            os.path.join(MULTIQC_DIR, "multiqc_raw.html"),
-            os.path.join(MULTIQC_DIR, "multiqc_filt.html"),
+            # FastQC: сырые риды + отфильтрованные (MultiQC отключён)
+            expand(os.path.join(FASTQC_FILT_DIR, ".{sample}.done"), sample=SAMPLES),
+            # Было: MultiQC-отчёты (правила закомментированы в qc.smk)
+            # os.path.join(MULTIQC_DIR, "multiqc_raw.html"),
+            # os.path.join(MULTIQC_DIR, "multiqc_filt.html"),
             # Aligned + indexed BAMs
             expand(os.path.join(BAM_DIR, "{sample}.bam.bai"), sample=SAMPLES),
             # Per-sample metrics

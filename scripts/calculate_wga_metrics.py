@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """
 Скрипт для расчета метрик равномерности покрытия (Uniformity) после WGA.
-Запуск: python calculate_wga_metrics.py <sample.bam> [<target_regions.bed>]
+Запуск: python calculate_wga_metrics.py <sample.bam> <outdir> [--bed ...]
+
+mosdepth отдаёт per-base.bed.gz в run-length виде (интервалы), поэтому все
+метрики считаются с весом строки w = end - start (число оснований),
+а не по числу строк.
 """
 
 import sys
@@ -134,37 +138,50 @@ def load_coverage_data(coverage_file):
             print(f"Также не удалось прочитать файл: {e2}")
             raise
 
-def plot_coverage_distribution(cov_array, sample_name, out_path):
-    """Строит график распределения покрытия."""
+def weighted_percentile(values, weights, q):
+    """Взвешенный процентиль: наименьшее значение, где накопленный вес >= q%."""
+    order = np.argsort(values, kind='stable')
+    v = values[order]
+    cw = np.cumsum(weights[order])
+    idx = int(np.searchsorted(cw, q / 100.0 * cw[-1], side='left'))
+    return float(v[min(idx, len(v) - 1)])
+
+
+def plot_coverage_distribution(cov_array, weight_array, sample_name, out_path):
+    """Строит график распределения покрытия (гистограмма взвешена по основаниям)."""
     try:
         print("Построение графиков...")
+
+        mean_cov = np.average(cov_array, weights=weight_array)
 
         plt.figure(figsize=(12, 5))
 
         # 1. Гистограмма
         plt.subplot(1, 2, 1)
         # Ограничиваем диапазон для лучшей визуализации
-        max_val = min(np.percentile(cov_array, 95) * 2, 1000)
-        plt.hist(cov_array, bins=50, range=(0, max_val),
+        max_val = min(weighted_percentile(cov_array, weight_array, 95) * 2, 1000)
+        plt.hist(cov_array, bins=50, range=(0, max_val), weights=weight_array,
                  edgecolor='black', alpha=0.7)
         plt.title(f'Распределение глубины покрытия\n({sample_name})')
         plt.xlabel('Глубина покрытия')
         plt.ylabel('Количество баз')
-        plt.axvline(x=np.mean(cov_array), color='r', linestyle='--', label=f'Среднее: {np.mean(cov_array):.1f}')
+        plt.axvline(x=mean_cov, color='r', linestyle='--', label=f'Среднее: {mean_cov:.1f}')
         plt.legend()
         plt.grid(True, alpha=0.3)
 
-        # 2. Кумулятивная доля покрытия
+        # 2. Кумулятивная доля покрытия (взвешена по основаниям)
         plt.subplot(1, 2, 2)
-        sorted_cov = np.sort(cov_array)
-        y_vals = np.arange(1, len(sorted_cov) + 1) / len(sorted_cov) * 100
+        order = np.argsort(cov_array, kind='stable')
+        sorted_cov = cov_array[order]
+        y_vals = np.cumsum(weight_array[order]) / weight_array.sum() * 100
         plt.plot(sorted_cov, y_vals)
         plt.title('Кумулятивная доля покрытия')
         plt.xlabel('Глубина покрытия')
         plt.ylabel('% баз покрыто ≤ X')
         plt.grid(True, alpha=0.3)
         plt.axhline(y=80, color='r', linestyle='--', alpha=0.5)
-        plt.axvline(x=np.percentile(cov_array, 20), color='r', linestyle='--', alpha=0.5)
+        plt.axvline(x=weighted_percentile(cov_array, weight_array, 20),
+                    color='r', linestyle='--', alpha=0.5)
 
         plt.tight_layout()
         plt.savefig(out_path, dpi=150, bbox_inches='tight')
@@ -175,44 +192,52 @@ def plot_coverage_distribution(cov_array, sample_name, out_path):
         print(f"Ошибка при построении графиков: {e}")
 
 def calculate_metrics(coverage_file):
-    """Загружает данные о покрытии и рассчитывает все метрики."""
+    """Загружает данные о покрытии и рассчитывает все метрики.
+
+    mosdepth пишет per-base.bed.gz в run-length виде (интервалы, а не
+    по одному основанию), поэтому каждая строка взвешивается числом
+    оснований в интервале: w = end - start. Для samtools depth (3 колонки)
+    end = position + 1, т.е. w = 1 — результат совпадает с прежним.
+    """
     df = load_coverage_data(coverage_file)
 
-    # Для WGS используем все регионы
-    cov_array = df['coverage'].values
+    cov_array = df['coverage'].values.astype(float)
+    weight_array = (df['end'].values - df['start'].values).astype(float)
 
-    print(f"Загружено {len(cov_array)} записей о покрытии")
+    total_bases = weight_array.sum()
+    print(f"Загружено {len(cov_array)} записей о покрытии (интервалов)")
+    print(f"Суммарная длина по интервалам: {total_bases:.0f} оснований")
     print("Производим расчеты...")
 
-    # Базовые статистики
-    mean_cov = np.mean(cov_array)
-    median_cov = np.median(cov_array)
-    std_cov = np.std(cov_array)
+    # Базовые статистики (взвешенные по основаниям)
+    mean_cov = np.average(cov_array, weights=weight_array)
+    e2 = np.average(cov_array ** 2, weights=weight_array)
+    std_cov = np.sqrt(max(e2 - mean_cov ** 2, 0.0))
     cv = (std_cov / mean_cov) * 100 if mean_cov > 0 else 0
 
     # Процент покрытия на разных глубинах
-    total_bases = len(cov_array)
-    zero_bases = np.sum(cov_array == 0)
+    zero_bases = weight_array[cov_array == 0].sum()
     percent_0x = (zero_bases / total_bases) * 100
 
-    percent_1x = (np.sum(cov_array >= 1) / total_bases) * 100
-    percent_10x = (np.sum(cov_array >= 10) / total_bases) * 100
-    percent_20x = (np.sum(cov_array >= 20) / total_bases) * 100
-    percent_50x = (np.sum(cov_array >= 50) / total_bases) * 100
+    percent_1x = (weight_array[cov_array >= 1].sum() / total_bases) * 100
+    percent_10x = (weight_array[cov_array >= 10].sum() / total_bases) * 100
+    percent_20x = (weight_array[cov_array >= 20].sum() / total_bases) * 100
+    percent_50x = (weight_array[cov_array >= 50].sum() / total_bases) * 100
 
     # Fold-80 Penalty (Ключевая метрика!)
-    p20 = np.percentile(cov_array, 20)
+    p20 = weighted_percentile(cov_array, weight_array, 20)
     fold_80_penalty = mean_cov / (2 * p20) if p20 > 0 else float('inf')
 
     # Другие процентили
-    percentiles = np.percentile(cov_array, [1, 5, 10, 20, 50, 80, 90, 95, 99])
+    percentiles = [weighted_percentile(cov_array, weight_array, q)
+                   for q in (1, 5, 10, 20, 50, 80, 90, 95, 99)]
 
     # Собираем все результаты в словарь
     metrics = {
-        'Total_Bases': total_bases,
-        'Bases_0x': zero_bases,
+        'Total_Bases': int(round(total_bases)),
+        'Bases_0x': int(round(zero_bases)),
         'Mean_Coverage': round(mean_cov, 2),
-        'Median_Coverage': round(median_cov, 2),
+        'Median_Coverage': round(percentiles[4], 2),
         'Std_Coverage': round(std_cov, 2),
         'CV_%': round(cv, 2),
         'Fold_80_Penalty': round(fold_80_penalty, 3),
@@ -232,7 +257,7 @@ def calculate_metrics(coverage_file):
         '%_Bases_50x': round(percent_50x, 2),
     }
 
-    return metrics, cov_array
+    return metrics, cov_array, weight_array
 
 def main():
     parser = argparse.ArgumentParser(
@@ -268,11 +293,11 @@ def main():
 
     # Шаг 2: Расчет метрик
     try:
-        metrics_dict, coverage_array = calculate_metrics(coverage_file)
+        metrics_dict, coverage_array, weight_array = calculate_metrics(coverage_file)
 
         # Шаг 3: Визуализация
         plot_path = os.path.join(args.outdir, f"{sample_name}_coverage_plot.png")
-        plot_coverage_distribution(coverage_array, sample_name, plot_path)
+        plot_coverage_distribution(coverage_array, weight_array, sample_name, plot_path)
 
         # Шаг 4: Вывод результатов
         print("\n" + "="*60)

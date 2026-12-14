@@ -2,8 +2,7 @@
 # QC rules: FastQC + MultiQC (до и после fastp)
 # =====================================================
 # SE-режим: fastqc_raw и fastqc_filt_v2 обрабатывают только R1.
-# multiqc_raw собирает только R1-отчёты.
-# multiqc_filt одинаков для PE и SE.
+# MultiQC-правила закомментированы (отключены) в конце файла.
 
 
 if LAYOUT == "SE":
@@ -106,56 +105,63 @@ else:
             """
 
 
-if LAYOUT == "SE":
-    rule multiqc_raw:
-        """MultiQC на сырых FastQC (SE — только R1)."""
-        input:
-            expand(os.path.join(FASTQC_RAW_DIR, "{sample}_R1_fastqc.html"), sample=SAMPLES),
-        output:
-            html=os.path.join(MULTIQC_DIR, "multiqc_raw.html"),
-        params:
-            indir=FASTQC_RAW_DIR,
-            outdir=MULTIQC_DIR,
-        shell:
-            """
-            mkdir -p {params.outdir}
-            multiqc -n multiqc_raw -o {params.outdir} {params.indir}
-            """
+# -----------------------------------------------------
+# MultiQC — ОТКЛЮЧЁН (правила закомментированы по запросу).
+# Цели multiqc_*.html убраны из rule all в Snakefile.
+# Чтобы вернуть — раскомментировать оба правила ниже и цели в rule all.
+# -----------------------------------------------------
 
-else:
-    rule multiqc_raw:
-        """MultiQC на сырых FastQC (PE — R1 + R2)."""
-        input:
-            expand(os.path.join(FASTQC_RAW_DIR, "{sample}_R1_fastqc.html"), sample=SAMPLES),
-            expand(os.path.join(FASTQC_RAW_DIR, "{sample}_R2_fastqc.html"), sample=SAMPLES),
-        output:
-            html=os.path.join(MULTIQC_DIR, "multiqc_raw.html"),
-        params:
-            indir=FASTQC_RAW_DIR,
-            outdir=MULTIQC_DIR,
-        shell:
-            """
-            mkdir -p {params.outdir}
-            multiqc -n multiqc_raw -o {params.outdir} {params.indir}
-            """
+# if LAYOUT == "SE":
+#     rule multiqc_raw:
+#         """MultiQC на сырых FastQC (SE — только R1)."""
+#         input:
+#             expand(os.path.join(FASTQC_RAW_DIR, "{sample}_R1_fastqc.html"), sample=SAMPLES),
+#         output:
+#             html=os.path.join(MULTIQC_DIR, "multiqc_raw.html"),
+#         params:
+#             indir=FASTQC_RAW_DIR,
+#             outdir=MULTIQC_DIR,
+#         shell:
+#             """
+#             mkdir -p {params.outdir}
+#             multiqc -n multiqc_raw -o {params.outdir} {params.indir}
+#             """
+#
+# else:
+#     rule multiqc_raw:
+#         """MultiQC на сырых FastQC (PE — R1 + R2)."""
+#         input:
+#             expand(os.path.join(FASTQC_RAW_DIR, "{sample}_R1_fastqc.html"), sample=SAMPLES),
+#             expand(os.path.join(FASTQC_RAW_DIR, "{sample}_R2_fastqc.html"), sample=SAMPLES),
+#         output:
+#             html=os.path.join(MULTIQC_DIR, "multiqc_raw.html"),
+#         params:
+#             indir=FASTQC_RAW_DIR,
+#             outdir=MULTIQC_DIR,
+#         shell:
+#             """
+#             mkdir -p {params.outdir}
+#             multiqc -n multiqc_raw -o {params.outdir} {params.indir}
+#             """
+#
+#
+# rule multiqc_filt:
+#     """MultiQC на отфильтрованных FastQC + fastp JSON (PE и SE)."""
+#     input:
+#         # FastQC на filt
+#         expand(os.path.join(FASTQC_FILT_DIR, ".{sample}.done"), sample=SAMPLES),
+#         # fastp JSON-ы тоже подхватятся multiqc'ом
+#         [os.path.join(SAMPLES_DICT[s]["dir"], f"{s}_fastp.json") for s in SAMPLES],
+#     output:
+#         html=os.path.join(MULTIQC_DIR, "multiqc_filt.html"),
+#     params:
+#         indir1=FASTQC_FILT_DIR,
+#         indir2=RUN_DIR,  # для fastp.json (они в подпапках образцов)
+#         outdir=MULTIQC_DIR,
+#     shell:
+#         """
+#         mkdir -p {params.outdir}
+#         multiqc -n multiqc_filt -o {params.outdir} \
+#             {params.indir1} {params.indir2}
+#         """
 
-
-rule multiqc_filt:
-    """MultiQC на отфильтрованных FastQC + fastp JSON (PE и SE)."""
-    input:
-        # FastQC на filt
-        expand(os.path.join(FASTQC_FILT_DIR, ".{sample}.done"), sample=SAMPLES),
-        # fastp JSON-ы тоже подхватятся multiqc'ом
-        [os.path.join(SAMPLES_DICT[s]["dir"], f"{s}_fastp.json") for s in SAMPLES],
-    output:
-        html=os.path.join(MULTIQC_DIR, "multiqc_filt.html"),
-    params:
-        indir1=FASTQC_FILT_DIR,
-        indir2=RUN_DIR,  # для fastp.json (они в подпапках образцов)
-        outdir=MULTIQC_DIR,
-    shell:
-        """
-        mkdir -p {params.outdir}
-        multiqc -n multiqc_filt -o {params.outdir} \
-            {params.indir1} {params.indir2}
-        """
