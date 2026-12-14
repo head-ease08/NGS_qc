@@ -208,7 +208,7 @@ INSERT_SIZE_TARGETS = (
 
 # Bulk insert size plot: кривые всех образцов на одном графике (PE only)
 BULK_INSERT_TARGETS = (
-    [os.path.join(INSERT_DIR, "insert_size_all_samples.png")] if LAYOUT == "PE" else []
+    [os.path.join(FINAL_DIR, "insert_size_all_samples.png")] if LAYOUT == "PE" else []
 )
 
 # Overlap (R1/R2 overlap) — сводная таблица, PE only

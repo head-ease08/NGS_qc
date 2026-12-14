@@ -9,6 +9,13 @@
 
 ### Добавлено
 
+- `scripts/webui.py` — минимальный веб-интерфейс (stdlib, без новых
+  зависимостей) для запуска пайплайна на сервере: опциональное копирование
+  исходной папки из `/mnt/RnD` (`cp -r`) в указанный путь, форма с основными
+  флагами/пресетами + поле доп. `--config`, запуск `snakemake` в фоне с
+  живым логом, скачивание `final/` (zip) и UMI HTML-отчёта
+  (`umi_output/*_aggregate_report_v3_3.html`). Опциональное e-mail
+  уведомление по завершении (SMTP через env `WEBUI_SMTP_*`).
 - `umi.extract_with_fastp: false` позволяет дедуплицировать UMI, уже
   присутствующие в именах исходных ридов, без добавления флагов извлечения
   UMI в fastp. По умолчанию `true`: прежнее поведение сохранено.
@@ -28,6 +35,9 @@
 
 ### Изменено
 
+- Сводный график insert size (`insert_size_all_samples.png`, PE) теперь
+  сохраняется в `final/` (вместо `insert_size_output/`); правило
+  `bulk_insert_size_plot` и цель `BULK_INSERT_TARGETS` обновлены.
 - `scripts/wga_metrics_from_dist.py`: счётчики оснований берутся из
   `per-base.bed.gz` (вес строки `end - start`), а не из `global.dist`.
   mosdepth пишет доли в `global.dist` с двумя знаками, т.е. с шагом ~1 %

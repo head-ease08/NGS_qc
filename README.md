@@ -315,6 +315,23 @@ snakemake --rulegraph | dot -Tpng > graph.png
 > `mosdepth_lock=1` ограничивает параллельные запуски mosdepth до одного —
 > нужно, потому что `calculate_wga_metrics.py` использует фиксированный префикс.
 
+### Веб-интерфейс (опционально)
+
+Минимальный stdlib-сервер для запуска на сервере (без новых зависимостей):
+
+```bash
+python3 scripts/webui.py --host 0.0.0.0 --port 8080
+# открыть в браузере: http://<server>:8080
+```
+
+Возможности: опциональное копирование папки из `/mnt/RnD` (`cp -r`) в указанный путь,
+форма основных флагов/пресетов + поле доп. `--config`, запуск `snakemake` с живым логом,
+скачивание `final/` (zip) и UMI HTML-отчёта (`umi_output/*_aggregate_report_v3_3.html`).
+
+E-mail уведомление по завершении (опционально): задать env перед запуском
+`WEBUI_SMTP_HOST`, `WEBUI_SMTP_PORT` (25), `WEBUI_SMTP_FROM`, при необходимости
+`WEBUI_SMTP_USER`/`WEBUI_SMTP_PASSWORD`; адрес получателя указывается в форме.
+
 ---
 
 ## SE-режим (single-end)
@@ -444,8 +461,7 @@ BAMs
 │   ├── {sample}_insert_metrics.txt      # Picard CollectInsertSizeMetrics
 │   ├── {sample}_insert_size_histogram.pdf
 │   ├── {sample}_insert_size_dist.png    # per-sample гистограмма (PNG)
-│   ├── insert_size_summary.tsv
-│   └── insert_size_all_samples.png      # кривые всех образцов
+│   └── insert_size_summary.tsv
 ├── overlap_output/                       # PE only
 │   ├── {sample}_overlap.tsv
 │   └── overlap_summary.tsv
@@ -485,7 +501,10 @@ BAMs
 │   ├── {prefix}_aggregate_interpretation_v3_3.csv
 │   └── {prefix}_aggregate_autodiscover_manifest_v3_3.csv
 └── final/
-    └── final_metrics.tsv
+    ├── final_metrics.tsv
+    ├── qc_strip_plots.png
+    ├── coverage_stacked_bar.png
+    └── insert_size_all_samples.png      # сводный график insert size (PE)
 ```
 
 ### Колонки `final_metrics.tsv`
