@@ -51,6 +51,32 @@ rule flagstat_summary:
 
 
 # -----------------------------------------------------
+# Дубликаты по выравниванию (samtools markdup -f stats) - сводная
+# -----------------------------------------------------
+# Статистику пишет markdup внутри align-скриптов
+# (bam_output/{sample}.markdup_stats.txt). Здесь только сводка + для SE
+# ожидаемая доля случайных совпадений (важно для PCR-free, см.
+# protocols.*.pcr_free и scripts/markdup_summary.py).
+rule markdup_summary:
+    input:
+        stats=expand(os.path.join(BAM_DIR, "{sample}.markdup_stats.txt"), sample=SAMPLES),
+        bams=expand(os.path.join(BAM_DIR, "{sample}.bam"), sample=SAMPLES),
+    output:
+        tsv=os.path.join(FLAGSTAT_DIR, "markdup_summary.tsv"),
+    params:
+        script=os.path.join(workflow.basedir, config["markdup_summary_script"]),
+    shell:
+        """
+        mkdir -p $(dirname {output.tsv})
+        python {params.script} \
+            --layout {LAYOUT} \
+            --stats {input.stats} \
+            --bams {input.bams} \
+            --out {output.tsv}
+        """
+
+
+# -----------------------------------------------------
 # WGA metrics (через calculate_wga_metrics.py)
 # -----------------------------------------------------
 # ВНИМАНИЕ: скрипт использует ХАРДКОДНЫЙ префикс "mosdepth_out".

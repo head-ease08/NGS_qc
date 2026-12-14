@@ -4,6 +4,7 @@ build_final_table.py
 
 Собирает финальную таблицу метрик из:
   - alignment_summary.tsv (samtools flagstat)
+  - markdup_summary.tsv (samtools markdup stats, опционально; см. markdup_summary.py)
   - all_wga_metrics.tsv (calculate_wga_metrics.py)
   - madp_summary.tsv (MADP analysis)
   - insert_size_summary.tsv (insert size analysis)
@@ -20,7 +21,11 @@ build_final_table.py
   Alignment reads_%
   Average read length (after filtering)
   Insert size peak
-  Reads duplicated_%
+  Reads duplicated_%      (fastp, по последовательности, сырые риды)
+  Dup_markdup_%           (samtools markdup, по выравниванию)
+  Optical_dup_%           (из них оптические, markdup -d)
+  Expected_random_dup_%   (SE: ожидаемые случайные совпадения при данной глубине)
+  Excess_dup_%            (SE: Dup_markdup_% - Expected_random_dup_%)
   Adapter dimers_%
   Primer dimers_% (индексные праймер-димеры, см. adapter_dimers_summary.tsv;
                     пока без QC-порога в evaluate_result)
@@ -58,6 +63,10 @@ FINAL_COLS = [
     "Average read length (after filtering)",
     "Insert size peak",
     "Reads duplicated_%",
+    "Dup_markdup_%",
+    "Optical_dup_%",
+    "Expected_random_dup_%",
+    "Excess_dup_%",
     "Adapter dimers_%",
     "Primer dimers_%",
     "GC_R1_%",
@@ -134,8 +143,14 @@ def _to_float(v):
         return None
 
 
-def evaluate_result(row):
-    """Check QC thresholds and return 'OK' or 'AND'-joined violation string."""
+def evaluate_result(row, pcr_free_se=False, pcr_free_excess_dup_max=10.0):
+    """Check QC thresholds and return 'OK' or 'AND'-joined violation string.
+
+    pcr_free_se: PCR-free протокол в SE-режиме. Доля дубликатов fastp там
+    растёт с глубиной из-за случайных совпадений начал ридов и не отражает
+    качество библиотеки, поэтому вместо "Reads duplicated_% < 30" проверяется
+    Excess_dup_% (дубликаты сверх ожидаемых случайных) < pcr_free_excess_dup_max.
+    """
     violations = []
 
     # column -> (comparison, threshold)
@@ -147,6 +162,9 @@ def evaluate_result(row):
         ("Adapter dimers_%", "lt", 5),
         ("CV_%", "lt", 30),
     ]
+    if pcr_free_se:
+        simple_checks = [c for c in simple_checks if c[0] != "Reads duplicated_%"]
+        simple_checks.append(("Excess_dup_%", "lt", pcr_free_excess_dup_max))
     for col, op, threshold in simple_checks:
         v = _to_float(row.get(col))
         if v is None:
@@ -187,6 +205,11 @@ def evaluate_result(row):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--flagstat", required=True)
+    ap.add_argument("--markdup", required=False, default=None)
+    ap.add_argument("--layout", choices=["PE", "SE"], default="PE")
+    ap.add_argument("--pcr_free", action="store_true",
+                    help="PCR-free протокол (protocols.*.pcr_free в config.yaml)")
+    ap.add_argument("--pcr_free_excess_dup_max", type=float, default=10.0)
     ap.add_argument("--wga", required=True)
     ap.add_argument("--madp", required=True)
     ap.add_argument("--insert_size", required=False, default=None)
@@ -199,6 +222,8 @@ def main():
     args = ap.parse_args()
 
     flagstat = load_tsv(args.flagstat)
+    markdup = load_tsv(args.markdup) if args.markdup else {}
+    pcr_free_se = args.pcr_free and args.layout == "SE"
     wga = load_tsv(args.wga)
     madp = load_tsv(args.madp)
     insert_size = load_tsv(args.insert_size) if args.insert_size else {}
@@ -210,7 +235,7 @@ def main():
 
     # Union всех образцов
     all_samples = set()
-    for d in (flagstat, wga, madp, insert_size, overlap, dimers, gc, ffpe, fastp):
+    for d in (flagstat, markdup, wga, madp, insert_size, overlap, dimers, gc, ffpe, fastp):
         all_samples.update(d.keys())
     all_samples = sorted(all_samples)
 
@@ -237,6 +262,12 @@ def main():
                     row["Reads duplicated_%"] = f"{float(dup) * 100:.2f}"
                 except Exception:
                     row["Reads duplicated_%"] = dup
+
+            # --- markdup (дубликаты по выравниванию) ---
+            md = markdup.get(s, {})
+            for col in ("Dup_markdup_%", "Optical_dup_%",
+                        "Expected_random_dup_%", "Excess_dup_%"):
+                row[col] = md.get(col, "NA")
 
             # --- flagstat ---
             fs = flagstat.get(s, {})
@@ -297,7 +328,7 @@ def main():
             row["FFPE_QC"] = fp.get("FFPE_QC", "NA")
             row["FFPE_PassFail"] = fp.get("FFPE_PassFail", "NA")
 
-            row["Result"] = evaluate_result(row)
+            row["Result"] = evaluate_result(row, pcr_free_se, args.pcr_free_excess_dup_max)
 
             writer.writerow([row[c] for c in FINAL_COLS])
 

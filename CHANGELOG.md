@@ -9,6 +9,20 @@
 
 ### Добавлено
 
+- Дубликаты по выравниванию и PCR-free (протокол `SG`):
+  - `samtools markdup` в align-скриптах пишет статистику
+    (`bam_output/{sample}.markdup_stats.txt`, `-f`) и выделяет оптические
+    дубликаты (`-d markdup.optical_distance`, по умолчанию 2500 для
+    patterned flow cell). Требует samtools >= 1.10. Существующие раны
+    перевыравниваются (новый выход правила `alignment`).
+  - Правило `markdup_summary` + `scripts/markdup_summary.py` ->
+    `flagstat_output/markdup_summary.tsv`.
+  - Новые колонки `final_metrics.tsv`: `Dup_markdup_%`, `Optical_dup_%`,
+    `Expected_random_dup_%`, `Excess_dup_%` (последние две - только SE).
+  - `protocols.SG.pcr_free: true`. Для PCR-free + SE порог
+    `Reads duplicated_% < 30` (fastp) заменён на
+    `Excess_dup_% < markdup.pcr_free_excess_dup_max` (по умолчанию 10,
+    предварительный). Для PE и остальных протоколов пороги прежние.
 - `scripts/webui.py` — минимальный веб-интерфейс (stdlib, без новых
   зависимостей) для запуска пайплайна на сервере: опциональное копирование
   исходной папки из `/mnt/RnD` (`cp -r`) в указанный путь, форма с основными

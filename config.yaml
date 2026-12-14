@@ -101,6 +101,12 @@ protocols:
     fastp_extra: "--detect_adapter_for_pe"
     dimer_adapter_seq: "AGATCGGAAGAGC"
     index_primer_seq: ""
+    # PCR-free библиотека: настоящих ПЦР-дубликатов почти нет, "дубликаты" -
+    # это случайные совпадения начал фрагментов (растут с глубиной, особенно
+    # в SE) + оптические. Влияет на QC-порог дубликатов в final_metrics.tsv
+    # (см. build_final_table.py / evaluate_result). У остальных протоколов
+    # ключа нет = false.
+    pcr_free: true
 
   PTA:
     fastp_extra: "--detect_adapter_for_pe"
@@ -137,6 +143,21 @@ threads:
 # им теперь рулит Snakemake (--cores).
 align_script: "scripts/run_alignment_4run_names.sh"
 align_script_se: "scripts/run_alignment_se.sh"
+
+# samtools markdup (внутри align-скриптов).
+# optical_distance: макс. расстояние между кластерами (в пикселях), при
+#   котором дубликат считается оптическим (-d). 2500 - patterned flow cell
+#   (NovaSeq/NextSeq 2000/HiSeq X), 100 - непаттерновые (MiSeq, NextSeq 500).
+#   0 = оптические не выделяются.
+# pcr_free_excess_dup_max: QC-порог для PCR-free + SE (ПРЕДВАРИТЕЛЬНЫЙ,
+#   подобрать по ранам): Excess_dup_% = Dup_markdup_% - Expected_random_dup_%
+#   должен быть меньше этого значения. Для PCR-free + SE обычный порог
+#   "Reads duplicated_% < 30" (fastp) не применяется - он отражает глубину,
+#   а не качество библиотеки.
+markdup:
+  optical_distance: 2500
+  pcr_free_excess_dup_max: 10
+markdup_summary_script: "scripts/markdup_summary.py"
 
 # Calculate WGA metrics - python-скрипт (тот же что был).
 wga_script: "scripts/calculate_wga_metrics.py"

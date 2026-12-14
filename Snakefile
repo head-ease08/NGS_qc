@@ -121,6 +121,12 @@ DIMER_ADAPTER_SEQ = PROTOCOL_CFG["dimer_adapter_seq"]
 # геномный рид, а не димер.
 INDEX_PRIMER_SEQ = PROTOCOL_CFG.get("index_primer_seq", "")
 PRIMER_DIMER_WINDOW_BP = PROTOCOL_CFG.get("primer_dimer_window_bp", 60)
+# PCR-free протокол (см. protocols.*.pcr_free): меняет QC-порог дубликатов
+# в final_metrics.tsv для SE (ожидаемые случайные совпадения вместо fastp 30%).
+PCR_FREE = str(PROTOCOL_CFG.get("pcr_free", False)).strip().lower() in ("true", "1", "yes")
+_MARKDUP_CFG = config.get("markdup", {}) or {}
+MARKDUP_OPTICAL_DISTANCE = int(_MARKDUP_CFG.get("optical_distance", 0))
+PCR_FREE_EXCESS_DUP_MAX = float(_MARKDUP_CFG.get("pcr_free_excess_dup_max", 10))
 
 # -----------------------------------------------------
 # Genome preset (аналогично protocol выше - выбор референса/бинов/regex)

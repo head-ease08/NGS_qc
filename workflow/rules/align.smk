@@ -10,6 +10,10 @@
 #     params) — теперь bwa-mem2 запускается инлайн.
 #     ВНИМАНИЕ: раньше bam_output/ уходил в metrics БЕЗ dedup вообще —
 #     markdup добавляет его впервые, WGA/coverage числа сдвинутся.
+#     markdup пишет статистику в bam_output/{sample}.markdup_stats.txt
+#     (-f) и выделяет оптические дубликаты (-d markdup.optical_distance) -
+#     из неё metrics.smk/markdup_summary собирает Dup_markdup_% и др.
+#     Требует samtools >= 1.10 (-f, -d).
 # =====================================================
 
 
@@ -45,6 +49,7 @@ if LAYOUT == "PE":
         output:
             bam=os.path.join(BAM_DIR, "{sample}.bam"),
             bai=os.path.join(BAM_DIR, "{sample}.bam.bai"),
+            markdup_stats=os.path.join(BAM_DIR, "{sample}.markdup_stats.txt"),
         params:
             script=os.path.join(workflow.basedir, config["align_script"]),
             reference=REFERENCE,
@@ -52,7 +57,8 @@ if LAYOUT == "PE":
         shell:
             """
             mkdir -p {BAM_DIR}
-            bash {params.script} {params.reference} {input.r1} {input.r2} {output.bam} {wildcards.sample} {threads}
+            bash {params.script} {params.reference} {input.r1} {input.r2} {output.bam} {wildcards.sample} {threads} \
+                {output.markdup_stats} {MARKDUP_OPTICAL_DISTANCE}
             """
 else:
     rule alignment:
@@ -67,6 +73,7 @@ else:
         output:
             bam=os.path.join(BAM_DIR, "{sample}.bam"),
             bai=os.path.join(BAM_DIR, "{sample}.bam.bai"),
+            markdup_stats=os.path.join(BAM_DIR, "{sample}.markdup_stats.txt"),
         params:
             script=os.path.join(workflow.basedir, config["align_script_se"]),
             reference=REFERENCE,
@@ -74,5 +81,6 @@ else:
         shell:
             """
             mkdir -p {BAM_DIR}
-            bash {params.script} {params.reference} {input.r1} {output.bam} {wildcards.sample} {threads}
+            bash {params.script} {params.reference} {input.r1} {output.bam} {wildcards.sample} {threads} \
+                {output.markdup_stats} {MARKDUP_OPTICAL_DISTANCE}
             """

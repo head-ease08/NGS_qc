@@ -266,107 +266,134 @@ HTML_PAGE = r"""<!doctype html>
 <head>
   <meta charset="utf-8">
   <title>NGS_QC Web UI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
-    body { font-family: sans-serif; margin: 16px; max-width: 1200px; }
-    h2 { margin-top: 24px; }
-    label { display: inline-block; min-width: 220px; margin: 4px 0; }
-    input[type=text], input[type=number], select { width: 420px; padding: 4px; }
-    textarea { width: 100%; height: 70px; }
-    .row { margin: 6px 0; }
-    .box { border: 1px solid #ccc; padding: 12px; margin: 10px 0; border-radius: 4px; }
-    #log { background: #111; color: #ddd; padding: 10px; height: 360px; overflow: auto; white-space: pre-wrap; font-family: monospace; font-size: 12px; }
-    button { padding: 6px 14px; margin-right: 8px; }
-    .muted { color: #666; font-size: 13px; }
-    .ok { color: #0a0; font-weight: bold; }
-    .bad { color: #c00; font-weight: bold; }
+    :root{--bg:#eaf4ec;--card:rgba(252,255,252,.88);--line:#cfe3d3;--ink:#1f3b2d;--soft:#5d7a68;--leaf:#3f8a64;--mint:#a9d5b8;--rose:#b4533f}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif;background:radial-gradient(circle at 15% 0,#f7fcf5,transparent 45%),radial-gradient(circle at 90% 100%,#d3ecdc,transparent 50%),var(--bg);background-attachment:fixed}
+    .wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:24px}
+    header{padding:8px 4px 20px}
+    h1{margin:0;font:600 34px/1.15 "Iowan Old Style","Palatino Linotype",Georgia,serif}
+    h2{margin:0 0 14px;font:600 19px "Iowan Old Style","Palatino Linotype",Georgia,serif}
+    h3{margin:20px 0 10px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--leaf)}
+    header p{margin:6px 0 0}
+    .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px;align-items:start}
+    .side{position:sticky;top:16px}
+    .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 12px 32px -20px rgba(31,90,58,.45)}
+    .fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+    .wide{grid-column:1/-1}
+    label{display:block;margin-bottom:4px;font-size:12px;font-weight:600;color:var(--soft)}
+    input[type=text],select,textarea{width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:#fbfefb;color:var(--ink);font:inherit}
+    textarea{height:74px;resize:vertical}
+    input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--mint);outline-offset:1px}
+    .checks{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .check{display:flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:99px;background:#f3faf4}
+    .check label{margin:0;cursor:pointer}
+    input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:var(--leaf)}
+    .actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+    button{padding:9px 18px;border:1px solid var(--mint);border-radius:99px;background:#e3f3e7;color:var(--ink);font:600 13px "Segoe UI",system-ui,sans-serif;cursor:pointer;transition:background .2s}
+    button:hover{background:var(--mint)}
+    button.main{width:100%;padding:13px;margin-top:6px;border:0;font-size:15px;color:#fff;background:#347553}
+    button.main:hover{background:#285c41}
+    .muted{color:var(--soft);font-size:12.5px;overflow-wrap:anywhere}
+    #status{display:inline-block;margin-left:6px;padding:3px 12px;border-radius:99px;background:#e6efe8;font-weight:700}
+    #status.ok{background:#c8ead2;color:#1d6b3f}
+    #status.bad{background:#f8e1da;color:var(--rose)}
+    #cmd_show{font-family:ui-monospace,Consolas,monospace}
+    #log{margin-top:10px;height:420px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;border-radius:12px;background:#17301f;color:#d5f0dc;font:12px/1.55 ui-monospace,Consolas,monospace}
+    .dna{position:fixed;top:-10px;bottom:-10px;width:150px;display:flex;flex-direction:column;justify-content:space-between;opacity:.5;pointer-events:none}
+    .dna.l{left:-35px}.dna.r{right:-35px}
+    .dna i{position:relative;display:block;height:12px}
+    .dna b,.dna u,.dna s{position:absolute;left:50%;animation:8s cubic-bezier(.37,0,.63,1) infinite alternate;animation-delay:inherit}
+    .dna b,.dna u{top:0;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#4f9e75;animation-name:spin}
+    .dna u{background:#9ccfae;animation-name:spin2}
+    .dna s{top:5px;width:124px;height:2px;margin-left:-62px;background:linear-gradient(90deg,#4f9e75 50%,#9ccfae 50%);animation-name:turn}
+    @keyframes spin{from{transform:translateX(-62px)}to{transform:translateX(62px)}}
+    @keyframes spin2{from{transform:translateX(62px)}to{transform:translateX(-62px)}}
+    @keyframes turn{from{transform:scaleX(1)}to{transform:scaleX(-1)}}
+    @media(max-width:1500px){.dna{opacity:.25}}
+    @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static}.wrap{padding:14px}}
+    @media(prefers-reduced-motion:reduce){.dna *{animation-play-state:paused!important}}
   </style>
 </head>
 <body>
+<div class="dna l" aria-hidden="true"><i style="animation-delay:-0.0s"><s></s><b></b><u></u></i><i style="animation-delay:-0.7s"><s></s><b></b><u></u></i><i style="animation-delay:-1.4s"><s></s><b></b><u></u></i><i style="animation-delay:-2.1s"><s></s><b></b><u></u></i><i style="animation-delay:-2.8s"><s></s><b></b><u></u></i><i style="animation-delay:-3.5s"><s></s><b></b><u></u></i><i style="animation-delay:-4.2s"><s></s><b></b><u></u></i><i style="animation-delay:-4.9s"><s></s><b></b><u></u></i><i style="animation-delay:-5.6s"><s></s><b></b><u></u></i><i style="animation-delay:-6.3s"><s></s><b></b><u></u></i><i style="animation-delay:-7.0s"><s></s><b></b><u></u></i><i style="animation-delay:-7.7s"><s></s><b></b><u></u></i><i style="animation-delay:-8.4s"><s></s><b></b><u></u></i><i style="animation-delay:-9.1s"><s></s><b></b><u></u></i><i style="animation-delay:-9.8s"><s></s><b></b><u></u></i><i style="animation-delay:-10.5s"><s></s><b></b><u></u></i><i style="animation-delay:-11.2s"><s></s><b></b><u></u></i><i style="animation-delay:-11.9s"><s></s><b></b><u></u></i><i style="animation-delay:-12.6s"><s></s><b></b><u></u></i><i style="animation-delay:-13.3s"><s></s><b></b><u></u></i><i style="animation-delay:-14.0s"><s></s><b></b><u></u></i><i style="animation-delay:-14.7s"><s></s><b></b><u></u></i><i style="animation-delay:-15.4s"><s></s><b></b><u></u></i><i style="animation-delay:-16.1s"><s></s><b></b><u></u></i><i style="animation-delay:-16.8s"><s></s><b></b><u></u></i><i style="animation-delay:-17.5s"><s></s><b></b><u></u></i><i style="animation-delay:-18.2s"><s></s><b></b><u></u></i><i style="animation-delay:-18.9s"><s></s><b></b><u></u></i><i style="animation-delay:-19.6s"><s></s><b></b><u></u></i><i style="animation-delay:-20.3s"><s></s><b></b><u></u></i><i style="animation-delay:-21.0s"><s></s><b></b><u></u></i><i style="animation-delay:-21.7s"><s></s><b></b><u></u></i><i style="animation-delay:-22.4s"><s></s><b></b><u></u></i><i style="animation-delay:-23.1s"><s></s><b></b><u></u></i></div>
+<div class="dna r" aria-hidden="true"><i style="animation-delay:-3.0s"><s></s><b></b><u></u></i><i style="animation-delay:-3.7s"><s></s><b></b><u></u></i><i style="animation-delay:-4.4s"><s></s><b></b><u></u></i><i style="animation-delay:-5.1s"><s></s><b></b><u></u></i><i style="animation-delay:-5.8s"><s></s><b></b><u></u></i><i style="animation-delay:-6.5s"><s></s><b></b><u></u></i><i style="animation-delay:-7.2s"><s></s><b></b><u></u></i><i style="animation-delay:-7.9s"><s></s><b></b><u></u></i><i style="animation-delay:-8.6s"><s></s><b></b><u></u></i><i style="animation-delay:-9.3s"><s></s><b></b><u></u></i><i style="animation-delay:-10.0s"><s></s><b></b><u></u></i><i style="animation-delay:-10.7s"><s></s><b></b><u></u></i><i style="animation-delay:-11.4s"><s></s><b></b><u></u></i><i style="animation-delay:-12.1s"><s></s><b></b><u></u></i><i style="animation-delay:-12.8s"><s></s><b></b><u></u></i><i style="animation-delay:-13.5s"><s></s><b></b><u></u></i><i style="animation-delay:-14.2s"><s></s><b></b><u></u></i><i style="animation-delay:-14.9s"><s></s><b></b><u></u></i><i style="animation-delay:-15.6s"><s></s><b></b><u></u></i><i style="animation-delay:-16.3s"><s></s><b></b><u></u></i><i style="animation-delay:-17.0s"><s></s><b></b><u></u></i><i style="animation-delay:-17.7s"><s></s><b></b><u></u></i><i style="animation-delay:-18.4s"><s></s><b></b><u></u></i><i style="animation-delay:-19.1s"><s></s><b></b><u></u></i><i style="animation-delay:-19.8s"><s></s><b></b><u></u></i><i style="animation-delay:-20.5s"><s></s><b></b><u></u></i><i style="animation-delay:-21.2s"><s></s><b></b><u></u></i><i style="animation-delay:-21.9s"><s></s><b></b><u></u></i><i style="animation-delay:-22.6s"><s></s><b></b><u></u></i><i style="animation-delay:-23.3s"><s></s><b></b><u></u></i><i style="animation-delay:-24.0s"><s></s><b></b><u></u></i><i style="animation-delay:-24.7s"><s></s><b></b><u></u></i><i style="animation-delay:-25.4s"><s></s><b></b><u></u></i><i style="animation-delay:-26.1s"><s></s><b></b><u></u></i></div>
+<div class="wrap">
+<header>
   <h1>NGS_QC — запуск пайплайна</h1>
   <p class="muted">Серверный веб-интерфейс (stdlib). Копирование из /mnt/RnD опционально.</p>
-
-  <div class="box">
-    <h2>1. Копирование данных (опционально)</h2>
-    <div class="row"><label>Источник из /mnt/RnD</label>
-      <select id="rnd_src"><option value="">(загрузка...)</option></select>
-      <button type="button" onclick="refreshRnd()">Обновить</button>
-    </div>
-    <div class="row"><label>Куда копировать (путь на сервере)</label>
-      <input type="text" id="copy_dst" placeholder="/path/to/destination">
-    </div>
-    <div class="row">
-      <button type="button" onclick="doCopy()">Скопировать (cp -r)</button>
-      <span class="muted">Копирует выбранную папку внутрь указанного пути. Можно пропустить.</span>
-    </div>
-    <div id="copy_status" class="muted"></div>
+</header>
+<div class="grid">
+<main>
+<section class="box">
+  <h2>1. Копирование данных (опционально)</h2>
+  <div class="fields">
+<div><label for="rnd_src">Источник из /mnt/RnD</label><select id="rnd_src"><option value="">(загрузка...)</option></select></div>
+<div class=""><label for="copy_dst">Куда копировать (путь на сервере)</label><input type="text" id="copy_dst" placeholder="/path/to/destination"></div>
   </div>
-
-  <div class="box">
-    <h2>2. Параметры запуска</h2>
-    <div class="row"><label>run_dir</label><input type="text" id="run_dir" placeholder="/path/to/run_dir"></div>
-    <div class="row"><label>sample_dir_glob</label><input type="text" id="sample_dir_glob" value="*"></div>
-    <div class="row"><label>r1_glob</label><input type="text" id="r1_glob" value="*_R1.fq.gz"></div>
-    <div class="row"><label>r2_glob</label><input type="text" id="r2_glob" value="*_R2.fq.gz"></div>
-    <div class="row"><label>layout</label>
-      <select id="layout"><option>PE</option><option>SE</option></select></div>
-    <div class="row"><label>sample_source</label>
-      <select id="sample_source"><option value="fastq">fastq</option><option value="bam">bam</option></select></div>
-    <div class="row"><label>genome (preset)</label>
-      <select id="genome"><option>human</option><option>lambda</option></select></div>
-    <div class="row"><label>protocol (preset)</label>
-      <select id="protocol"><option>SRSLY</option><option>PGTNG</option><option>SG</option><option>PTA</option><option>MALBAC</option><option>TN5</option></select></div>
-    <div class="row"><label>biomaterial</label>
-      <select id="biomaterial"><option value="">(не задан)</option><option value="FFPE">FFPE</option></select></div>
-    <div class="row"><label>chr_coverage</label>
-      <select id="chr_coverage"><option value="auto">auto</option><option value="True">True</option><option value="False">False</option></select></div>
-    <div class="row"><label>lorenz</label>
-      <select id="lorenz"><option value="False">False</option><option value="True">True</option></select></div>
-    <div class="row"><label>bismark</label>
-      <select id="bismark"><option value="False">False</option><option value="True">True</option></select></div>
-    <div class="row"><label>regions</label>
-      <select id="regions"><option value="False">False</option><option value="True">True</option></select></div>
-
-    <h3>UMI</h3>
-    <div class="row"><label>umi enabled</label><input type="checkbox" id="umi_enabled"></div>
-    <div class="row"><label>umi mode</label>
-      <select id="umi_mode"><option value="per_umi">per_umi</option><option value="consensus">consensus</option></select></div>
-    <div class="row"><label>umi extract_with_fastp</label><input type="checkbox" id="umi_extract" checked></div>
-
-    <h3>Variant calling</h3>
-    <div class="row"><label>somatic</label><input type="checkbox" id="vc_somatic"></div>
-    <div class="row"><label>germline</label><input type="checkbox" id="vc_germline"></div>
-
-    <h3>Команда / доп. конфиг</h3>
-    <div class="row"><label>Базовая команда</label>
-      <input type="text" id="smk_cmd" value="snakemake --cores 64 --latency-wait 60 --rerun-incomplete"></div>
-    <div class="row"><label>Доп. --config / аргументы (сырой текст)</label><br>
-      <textarea id="extra_config" placeholder="например: --config enable_genome_qc=False"></textarea></div>
-    <div class="row"><label>E-mail для уведомления (опц.)</label>
-      <input type="text" id="notify_email" placeholder="user@example.com"></div>
-    <p class="muted">Для e-mail на сервере должен быть настроен SMTP (env WEBUI_SMTP_HOST/PORT/FROM/USER/PASSWORD).</p>
-
-    <div class="row">
-      <button type="button" onclick="startRun()">Запустить пайплайн</button>
-    </div>
+  <div class="actions">
+    <button type="button" onclick="doCopy()">Скопировать (cp -r)</button>
+    <button type="button" onclick="refreshRnd()">Обновить</button>
   </div>
-
-  <div class="box">
-    <h2>3. Статус / лог</h2>
-    <div>Статус: <span id="status">-</span></div>
-    <div class="muted">Команда: <span id="cmd_show"></span></div>
-    <div id="log"></div>
+  <p class="muted">Копирует выбранную папку внутрь указанного пути. Можно пропустить.</p>
+  <div id="copy_status" class="muted"></div>
+</section>
+<section class="box">
+  <h2>2. Параметры запуска</h2>
+  <div class="fields">
+<div class="wide"><label for="run_dir">run_dir</label><input type="text" id="run_dir" placeholder="/path/to/run_dir"></div>
+<div class=""><label for="sample_dir_glob">sample_dir_glob</label><input type="text" id="sample_dir_glob" value="*"></div>
+<div class=""><label for="r1_glob">r1_glob</label><input type="text" id="r1_glob" value="*_R1.fq.gz"></div>
+<div class=""><label for="r2_glob">r2_glob</label><input type="text" id="r2_glob" value="*_R2.fq.gz"></div>
+<div><label for="layout">layout</label><select id="layout"><option>PE</option><option>SE</option></select></div>
+<div><label for="sample_source">sample_source</label><select id="sample_source"><option value="fastq">fastq</option><option value="bam">bam</option></select></div>
+<div><label for="genome">genome (preset)</label><select id="genome"><option>human</option><option>lambda</option></select></div>
+<div><label for="protocol">protocol (preset)</label><select id="protocol"><option>SRSLY</option><option>PGTNG</option><option>SG</option><option>PTA</option><option>MALBAC</option><option>TN5</option></select></div>
+<div><label for="biomaterial">biomaterial</label><select id="biomaterial"><option value="">(не задан)</option><option value="FFPE">FFPE</option></select></div>
+<div><label for="chr_coverage">chr_coverage</label><select id="chr_coverage"><option value="auto">auto</option><option value="True">True</option><option value="False">False</option></select></div>
+<div><label for="lorenz">lorenz</label><select id="lorenz"><option value="False">False</option><option value="True">True</option></select></div>
+<div><label for="bismark">bismark</label><select id="bismark"><option value="False">False</option><option value="True">True</option></select></div>
+<div><label for="regions">regions</label><select id="regions"><option value="False">False</option><option value="True">True</option></select></div>
+</div>
+<h3>UMI</h3>
+<div class="fields"><div><label for="umi_mode">umi mode</label><select id="umi_mode"><option value="per_umi">per_umi</option><option value="consensus">consensus</option></select></div>
+</div>
+<div class="checks"><div class="check"><input type="checkbox" id="umi_enabled"><label for="umi_enabled">umi enabled</label></div>
+<div class="check"><input type="checkbox" id="umi_extract" checked><label for="umi_extract">umi extract_with_fastp</label></div>
+</div>
+<h3>Variant calling</h3>
+<div class="checks"><div class="check"><input type="checkbox" id="vc_somatic"><label for="vc_somatic">somatic</label></div>
+<div class="check"><input type="checkbox" id="vc_germline"><label for="vc_germline">germline</label></div>
+</div>
+<h3>Команда / доп. конфиг</h3>
+<div class="fields"><div class="wide"><label for="smk_cmd">Базовая команда</label><input type="text" id="smk_cmd" value="snakemake --cores 64 --latency-wait 60 --rerun-incomplete"></div>
+<div class="wide"><label for="extra_config">Доп. --config / аргументы (сырой текст)</label><textarea id="extra_config" placeholder="например: --config enable_genome_qc=False"></textarea></div>
+<div class="wide"><label for="notify_email">E-mail для уведомления (опц.)</label><input type="text" id="notify_email" placeholder="user@example.com"></div>
+</div>
+  <p class="muted">Для e-mail на сервере должен быть настроен SMTP (env WEBUI_SMTP_HOST/PORT/FROM/USER/PASSWORD).</p>
+  <button type="button" class="main" onclick="startRun()">Запустить пайплайн</button>
+</section>
+</main>
+<aside class="side">
+<section class="box">
+  <h2>3. Статус / лог</h2>
+  <div>Статус: <span id="status">-</span></div>
+  <div class="muted">Команда: <span id="cmd_show"></span></div>
+  <div id="log"></div>
+</section>
+<section class="box">
+  <h2>4. Скачать результаты</h2>
+<div class=""><label for="dl_run_dir">run_dir для скачивания</label><input type="text" id="dl_run_dir" placeholder="тот же run_dir"></div>
+  <div class="actions">
+    <button type="button" onclick="downloadFinal()">Скачать final/ (zip)</button>
+    <button type="button" onclick="downloadUmi()">Скачать UMI отчёт (html)</button>
   </div>
-
-  <div class="box">
-    <h2>4. Скачать результаты</h2>
-    <div class="row"><label>run_dir для скачивания</label>
-      <input type="text" id="dl_run_dir" placeholder="тот же run_dir"></div>
-    <div class="row">
-      <button type="button" onclick="downloadFinal()">Скачать final/ (zip)</button>
-      <button type="button" onclick="downloadUmi()">Скачать UMI отчёт (html)</button>
-    </div>
-    <p class="muted">UMI-отчёт: umi_output/*_aggregate_report_v3_3.html (кнопка сработает, если файл есть).</p>
-  </div>
+  <p class="muted">UMI-отчёт: umi_output/*_aggregate_report_v3_3.html (кнопка сработает, если файл есть).</p>
+</section>
+</aside>
+</div>
+</div>
 
 <script>
 let logNext = 0;
