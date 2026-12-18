@@ -124,7 +124,7 @@ protocols:
 threads:
   fastqc: 16
   fastp: 32
-  align: 32        # blackbox-скрипт сам решает - параметр для совместимости
+  align: 32        # потоки bwa-mem2 (-t) на один образец
   samtools: 16
   bismark: 32
   mutect2: 8
@@ -143,6 +143,18 @@ threads:
 # им теперь рулит Snakemake (--cores).
 align_script: "scripts/run_alignment_4run_names.sh"
 align_script_se: "scripts/run_alignment_se.sh"
+
+# Память для alignment. samtools sort резервирует threads * mem_per_thread_mb
+# ОДНИМ блоком при старте - если столько не выделить, sort падает сразу
+# ("couldn't allocate memory for bam_mem"). Раньше было захардкожено -@4 -m 4G
+# (16 ГБ на образец). Меньше mem -> больше temp-файлов на диске, не ошибка.
+# bwa_mem_mb - оценка памяти bwa-mem2 (hg38 ~16 ГБ, lambda - копейки); вместе
+# с sort идёт в resources.mem_mb правила alignment. Лимит включается так:
+#   snakemake ... --resources mem_mb=<RAM сервера в МБ>
+align_sort:
+  threads: 4
+  mem_per_thread_mb: 2048
+align_bwa_mem_mb: 16000
 
 # samtools markdup (внутри align-скриптов).
 # optical_distance: макс. расстояние между кластерами (в пикселях), при

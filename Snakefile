@@ -127,6 +127,12 @@ PCR_FREE = str(PROTOCOL_CFG.get("pcr_free", False)).strip().lower() in ("true", 
 _MARKDUP_CFG = config.get("markdup", {}) or {}
 MARKDUP_OPTICAL_DISTANCE = int(_MARKDUP_CFG.get("optical_distance", 0))
 PCR_FREE_EXCESS_DUP_MAX = float(_MARKDUP_CFG.get("pcr_free_excess_dup_max", 10))
+# samtools sort внутри align-скриптов (см. align_sort в config.yaml)
+_ALIGN_SORT_CFG = config.get("align_sort", {}) or {}
+ALIGN_SORT_THREADS = int(_ALIGN_SORT_CFG.get("threads", 4))
+ALIGN_SORT_MEM_MB = int(_ALIGN_SORT_CFG.get("mem_per_thread_mb", 2048))
+# Пиковая память одного alignment: sort (резервируется целиком) + bwa-mem2
+ALIGN_MEM_MB = ALIGN_SORT_THREADS * ALIGN_SORT_MEM_MB + int(config.get("align_bwa_mem_mb", 16000))
 
 # -----------------------------------------------------
 # Genome preset (аналогично protocol выше - выбор референса/бинов/regex)

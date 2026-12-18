@@ -14,6 +14,7 @@
 #     (-f) и выделяет оптические дубликаты (-d markdup.optical_distance) -
 #     из неё metrics.smk/markdup_summary собирает Dup_markdup_% и др.
 #     Требует samtools >= 1.10 (-f, -d).
+#     Память sort (-@/-m) и resources.mem_mb - из config align_sort.
 # =====================================================
 
 
@@ -54,11 +55,14 @@ if LAYOUT == "PE":
             script=os.path.join(workflow.basedir, config["align_script"]),
             reference=REFERENCE,
         threads: config["threads"]["align"]
+        resources:
+            mem_mb=ALIGN_MEM_MB,  # лимитируется только при --resources mem_mb=N
         shell:
             """
             mkdir -p {BAM_DIR}
             bash {params.script} {params.reference} {input.r1} {input.r2} {output.bam} {wildcards.sample} {threads} \
-                {output.markdup_stats} {MARKDUP_OPTICAL_DISTANCE}
+                {output.markdup_stats} {MARKDUP_OPTICAL_DISTANCE} \
+                {ALIGN_SORT_THREADS} {ALIGN_SORT_MEM_MB}M
             """
 else:
     rule alignment:
@@ -78,9 +82,12 @@ else:
             script=os.path.join(workflow.basedir, config["align_script_se"]),
             reference=REFERENCE,
         threads: config["threads"]["align"]
+        resources:
+            mem_mb=ALIGN_MEM_MB,  # лимитируется только при --resources mem_mb=N
         shell:
             """
             mkdir -p {BAM_DIR}
             bash {params.script} {params.reference} {input.r1} {output.bam} {wildcards.sample} {threads} \
-                {output.markdup_stats} {MARKDUP_OPTICAL_DISTANCE}
+                {output.markdup_stats} {MARKDUP_OPTICAL_DISTANCE} \
+                {ALIGN_SORT_THREADS} {ALIGN_SORT_MEM_MB}M
             """

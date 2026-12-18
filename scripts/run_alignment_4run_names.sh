@@ -3,9 +3,11 @@
 # align.smk (rule alignment). Fused pipe, no intermediate BAM on disk:
 # bwa-mem2 mem -> fixmate -> coord sort -> markdup (dedup + index in one pass).
 #
-# Usage: run_alignment_4run_names.sh <reference> <r1.fq.gz> <r2.fq.gz> <output.bam> <sample> <threads> [markdup_stats.txt] [optical_distance]
+# Usage: run_alignment_4run_names.sh <reference> <r1.fq.gz> <r2.fq.gz> <output.bam> <sample> <threads> [markdup_stats.txt] [optical_distance] [sort_threads] [sort_mem]
 #   markdup_stats.txt - статистика samtools markdup (-f); пусто = не писать.
 #   optical_distance  - samtools markdup -d (0 = не выделять оптические).
+#   sort_threads/sort_mem - samtools sort -@/-m; sort резервирует их произведение
+#     сразу целиком, поэтому оба берутся из config (align_sort), а не хардкодятся.
 set -euo pipefail
 
 REFERENCE="$1"
@@ -16,6 +18,8 @@ SAMPLE="$5"
 THREADS="$6"
 MARKDUP_STATS="${7:-}"
 OPTICAL_DISTANCE="${8:-0}"
+SORT_THREADS="${9:-4}"
+SORT_MEM="${10:-2048M}"
 
 MARKDUP_ARGS=()
 if [[ -n "$MARKDUP_STATS" ]]; then
@@ -30,5 +34,5 @@ RG="@RG\tID:${SAMPLE}\tSM:${SAMPLE}\tPL:ILLUMINA"
 
 bwa-mem2 mem -M -t "$THREADS" -R "$RG" "$REFERENCE" "$R1" "$R2" \
     | samtools fixmate -m -u -@ 2 - - \
-    | samtools sort -u -@ 4 -m 4G -T "$TMP_PREFIX" - \
+    | samtools sort -u -@ "$SORT_THREADS" -m "$SORT_MEM" -T "$TMP_PREFIX" - \
     | samtools markdup -@ 4 ${MARKDUP_ARGS[@]+"${MARKDUP_ARGS[@]}"} --write-index - "${OUTPUT_BAM}##idx##${OUTPUT_BAM}.bai"

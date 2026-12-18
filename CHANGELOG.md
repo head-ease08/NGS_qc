@@ -9,6 +9,8 @@
 
 ### Добавлено
 
+- В README добавлено подробное описание всех колонок `final_metrics.tsv`,
+  включая источники, единицы измерения, условия применимости и пороги QC.
 - Дубликаты по выравниванию и PCR-free (протокол `SG`):
   - `samtools markdup` в align-скриптах пишет статистику
     (`bam_output/{sample}.markdup_stats.txt`, `-f`) и выделяет оптические
@@ -48,6 +50,20 @@
   `Fold_80` считались по числу интервалов, а не по основаниям.
 
 ### Изменено
+
+- `alignment`: память `samtools sort` вынесена в config (`align_sort.threads`,
+  `align_sort.mem_per_thread_mb`) вместо захардкоженных `-@ 4 -m 4G`. sort
+  резервирует `threads * mem` одним блоком при старте (было 16 ГБ на образец),
+  при нехватке падал с `couldn't allocate memory for bam_mem`. По умолчанию
+  4 x 2048 МБ. Правило получило `resources.mem_mb` (sort + `align_bwa_mem_mb`),
+  ограничивается через `--resources mem_mb=N`.
+- FastQC вызывается с `--outdir` вместо `-o` (`workflow/rules/qc.smk`): в
+  FastQC 0.13 (в pixi.lock) короткий `-o` убран, правила падали с
+  `unrecognized arguments: -o`.
+- Мок-ран `resources/lambda/mock_run/` (2 образца, 2000 пар ридов на lambda)
+  для быстрой проверки (PE; для SE добавить `layout=SE`):
+  `pixi run snakemake --cores 8 --config run_dir=resources/lambda/mock_run genome=lambda picard_jar=.pixi/envs/default/share/picard-2.20.4-0/picard.jar`
+  (`picard_jar` по умолчанию - серверный путь, локально берём jar из pixi).
 
 - Сводный график insert size (`insert_size_all_samples.png`, PE) теперь
   сохраняется в `final/` (вместо `insert_size_output/`); правило

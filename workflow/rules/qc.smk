@@ -2,6 +2,8 @@
 # QC rules: FastQC + MultiQC (до и после fastp)
 # =====================================================
 # SE-режим: fastqc_raw и fastqc_filt_v2 обрабатывают только R1.
+# fastqc вызывается с --outdir, а не -o: в FastQC 0.13 (новый python-лаунчер)
+# короткого -o больше нет, --outdir понимают и старые, и новые версии.
 # MultiQC-правила закомментированы (отключены) в конце файла.
 
 
@@ -18,7 +20,7 @@ if LAYOUT == "SE":
         shell:
             """
             mkdir -p {params.outdir}
-            fastqc -t {threads} -o {params.outdir} {input.r1}
+            fastqc -t {threads} --outdir {params.outdir} {input.r1}
             cd {params.outdir}
             r1base=$(basename {input.r1} .fq.gz)_fastqc
             [ -e ${{r1base}}.html ] && ln -sf ${{r1base}}.html {wildcards.sample}_R1_fastqc.html || true
@@ -40,7 +42,7 @@ else:
         shell:
             """
             mkdir -p {params.outdir}
-            fastqc -t {threads} -o {params.outdir} {input.r1} {input.r2}
+            fastqc -t {threads} --outdir {params.outdir} {input.r1} {input.r2}
 
             # FastQC берёт имя из basename файла, поэтому делаем симлинки.
             cd {params.outdir}
@@ -67,7 +69,7 @@ rule fastqc_filt:
     shell:
         """
         mkdir -p {params.outdir}
-        fastqc -t {threads} -o {params.outdir} {input.r1} {input.r2}
+        fastqc -t {threads} --outdir {params.outdir} {input.r1} {input.r2}
         """
 
 
@@ -84,7 +86,7 @@ if LAYOUT == "SE":
         shell:
             """
             mkdir -p {params.outdir}
-            fastqc -t {threads} -o {params.outdir} {input.r1}
+            fastqc -t {threads} --outdir {params.outdir} {input.r1}
             """
 
 else:
@@ -101,7 +103,7 @@ else:
         shell:
             """
             mkdir -p {params.outdir}
-            fastqc -t {threads} -o {params.outdir} {input.r1} {input.r2}
+            fastqc -t {threads} --outdir {params.outdir} {input.r1} {input.r2}
             """
 
 
